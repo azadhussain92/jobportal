@@ -1,0 +1,1132 @@
+{% load rest_framework %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | JobPortal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #101827;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 15px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 0 12px 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+        }
+
+        .stat-card,
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .04);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            font-size: 23px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 15px;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .table th {
+            background: #f8fafc;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding: 0 10px 30px;
+            }
+
+            .brand i {
+                font-size: 25px;
+            }
+
+            .sidebar a {
+                text-align: center;
+                font-size: 0;
+                padding: 13px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 20px;
+                margin: 0;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <i class="bi bi-briefcase-fill"></i> JobPortal
+        </a>
+        <a href="#" class="active" data-section="dashboard">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a href="#" data-section="profile">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+        <a href="#" data-section="postJob">
+            <i class="bi bi-plus-circle"></i> Post a Job
+        </a>
+        <a href="#" data-section="manageJobs">
+            <i class="bi bi-briefcase"></i> Manage Jobs
+        </a>
+        <a href="#" data-section="applications">
+            <i class="bi bi-people"></i> Applications
+        </a>
+        <a href="#" data-section="interviews" onclick="showSection('interviews')">
+            <i class="bi bi-calendar-check"></i>
+            Scheduled Interviews
+        </a>
+        <a href="#" id="logoutButton">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="fw-bold mb-1" id="welcomeHeading">
+                    Recruiter Dashboard
+                </h4>
+                <small class="text-muted">
+                    Manage jobs and candidate applications.
+                </small>
+            </div>
+            <div class="profile-avatar" style="width:45px;height:45px;font-size:21px;">
+                <i class="bi bi-person"></i>
+            </div>
+        </div> <!-- DASHBOARD -->
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <h4 class="fw-bold mb-4">Dashboard Overview</h4>
+            <!-- STATISTICS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div class="stat-number" id="totalJobs">0</div>
+                        <p class="text-muted mb-0">Total Jobs</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div class="stat-number" id="activeJobs">0</div>
+                        <p class="text-muted mb-0">Active Jobs</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-pause-circle"></i>
+                        </div>
+                        <div class="stat-number" id="inactiveJobs">0</div>
+                        <p class="text-muted mb-0">Inactive Jobs</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="stat-number" id="totalApplications">0</div>
+                        <p class="text-muted mb-0">Total Applications</p>
+                    </div>
+                </div>
+            </div>
+            <!-- QUICK ACTIONS -->
+            <div class="content-card mb-4">
+                <h5 class="fw-bold mb-3">Quick Actions</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary" onclick="showSection('postJob')">
+                        <i class="bi bi-plus-circle"></i> Post a Job
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="showSection('manageJobs')">
+                        <i class="bi bi-briefcase"></i> Manage Jobs
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="showSection('applications')">
+                        <i class="bi bi-people"></i> View Applications
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="showSection('interviews')">
+                        <i class="bi bi-calendar-check"></i> Manage Interviews
+                    </button>
+                </div>
+            </div>
+            <!-- RECENT JOBS -->
+            <div class="content-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Recent Job Postings</h5>
+                    <button class="btn btn-sm btn-outline-primary" onclick="showSection('manageJobs')">
+                        View All
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardRecentJobs">
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    Loading jobs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- RECENT APPLICATIONS -->
+            <div class="content-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Recent Applications</h5>
+                    <button class="btn btn-sm btn-outline-primary" onclick="showSection('applications')">
+                        View All
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Job</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardRecentApplications">
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    Loading applications...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- PROFILE -->
+        <section id="profile" class="section">
+            <h4 class="fw-bold mb-4">My Profile</h4>
+            <div class="content-card">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1" id="profileUsername">
+                            Loading...
+                        </h5>
+                        <span class="badge bg-primary">Recruiter</span>
+                    </div>
+                </div>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small">Username</label>
+                        <p class="fw-bold" id="username">Loading...</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Email</label>
+                        <p class="fw-bold" id="email">Loading...</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Phone</label>
+                        <p class="fw-bold" id="phone">Not available</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Role</label>
+                        <p class="fw-bold">Recruiter</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- POST JOB -->
+        <section id="postJob" class="section">
+            <h4 class="fw-bold mb-4">Post a New Job</h4>
+            <div class="content-card">
+                <form id="jobForm">
+                    {% render_form job_form %}
+                    <button type="submit" class="btn btn-primary mt-3">
+                        <i class="bi bi-plus-circle"></i> Publish Job
+                    </button>
+                </form>
+                <div id="jobMessage" class="mt-3"></div>
+            </div>
+        </section>
+
+        <!-- MANAGE JOBS -->
+        <section id="manageJobs" class="section">
+            <h4 class="fw-bold mb-4">Manage Jobs</h4>
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Job Type</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTable">
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    Loading jobs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- MANAGE JOBS CLOSED -->
+        <section id="interviews" class="section">
+            <h4 class="fw-bold mb-4">Interview Management</h4>
+            <!-- SCHEDULE INTERVIEW -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Schedule Interview</h5>
+                    <form id="scheduleInterviewForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Application ID</label>
+                                <input type="number" class="form-control" id="interviewApplication" required min="1"
+                                    placeholder="Enter application ID">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Interview Date</label>
+                                <input type="date" class="form-control" id="interviewDate" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Interview Time</label>
+                                <input type="time" class="form-control" id="interviewTime" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Interview Type</label>
+                                <select class="form-select" id="interviewType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="online">Online</option>
+                                    <option value="offline">Offline</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6" id="meetingLinkGroup">
+                                <label class="form-label">Meeting Link</label>
+                                <input type="url" class="form-control" id="meetingLink"
+                                    placeholder="https://meet.google.com/...">
+                            </div>
+
+                            <div class="col-md-6" id="locationGroup">
+                                <label class="form-label">Interview Location</label>
+                                <input type="text" class="form-control" id="interviewLocation"
+                                    placeholder="Enter interview location">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Interview Note</label>
+                                <textarea class="form-control" id="interviewNote" rows="3"
+                                    placeholder="Optional note"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">
+                                    Schedule Interview
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="interviewMessage" class="mt-3"></div>
+                </div>
+            </div>
+            <!-- SCHEDULED INTERVIEWS -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Scheduled Interviews</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Candidate</th>
+                                    <th>Job</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="interviewsTable">
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        Loading interviews...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- INTERVIEWS CLOSED -->
+        </section>
+        <!-- APPLICATIONS -->
+        <section id="applications" class="section">
+            <h4 class="fw-bold mb-4">Candidate Applications</h4>
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Candidate</th>
+                                <th>Job</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTable">
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    Loading applications...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- INTERVIEW SUCCESS MODAL -->
+    <div class="modal fade" id="interviewSuccessModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 60px;"></i>
+
+                <h4 class="mt-3">Interview Scheduled!</h4>
+
+                <p class="text-muted">
+                    The interview has been scheduled successfully.
+                </p>
+
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                    OK
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- java script -->
+    <script>
+        // CHECK LOGIN
+        const token = localStorage.getItem('access_token');
+        if (!token) {
+            window.location.href = "{% url 'login_page' %}";
+        }
+        // API HELPER
+        async function apiRequest(url, options = {}) {
+            const headers = {
+                'Authorization': 'Bearer ' + token,
+                ...options.headers
+            };
+            const response = await fetch(url, {
+                ...options,
+                headers: headers
+            });
+            if (response.status === 401) {
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                window.location.href = "{% url 'login_page' %}";
+                throw new Error('Session expired. Please login again.');
+            }
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || data.message || 'API request failed.'
+                );
+            }
+            return data;
+        }
+        // NAVIGATION
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('[data-section]').forEach(link => {
+                link.classList.remove('active');
+            });
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            section.classList.add('active');
+            const activeLink = document.querySelector(
+                '[data-section="' + sectionId + '"]'
+            );
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            if (sectionId === 'manageJobs') loadJobs();
+            if (sectionId === 'applications') loadApplications();
+            if (section === 'interviews') {
+                loadInterviews();
+            }
+        }
+        // SIDEBAR EVENTS
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                showSection(this.dataset.section);
+            });
+        });
+        // LOAD PROFILE
+        async function loadProfile() {
+            try {
+                const data = await apiRequest("{% url 'profile_api' %}");
+                if (data.role !== 'recruiter') {
+                    window.location.href = "{% url 'home' %}";
+                    return;
+                }
+                document.getElementById('welcomeHeading').textContent =
+                    'Welcome, ' + data.username;
+                document.getElementById('profileUsername').textContent =
+                    data.username || 'Recruiter';
+                document.getElementById('username').textContent =
+                    data.username || 'Not available';
+                document.getElementById('email').textContent =
+                    data.email || 'Not available';
+                document.getElementById('phone').textContent =
+                    data.phone || 'Not available';
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        // GET ALL PAGINATED ROWS
+        async function getAllRows(url) {
+            let results = [];
+            while (url) {
+                const data = await apiRequest(url);
+                if (Array.isArray(data)) {
+                    results = results.concat(data);
+                    break;
+                }
+                results = results.concat(data.results || []);
+                url = data.next;
+            }
+            return results;
+        }
+        // LOAD RECRUITER JOBS
+        async function loadJobs() {
+            const table = document.getElementById('jobsTable');
+            table.textContent = 'Loading jobs...';
+            try {
+                const jobs = await getAllRows(
+                    "{% url 'recruiter_jobs' %}"
+                );
+                table.replaceChildren();
+                // DASHBOARD STATISTICS
+                const activeCount = jobs.filter(
+                    job => job.is_active !== false
+                ).length;
+                const inactiveCount = jobs.filter(
+                    job => job.is_active === false
+                ).length;
+                document.getElementById('totalJobs').textContent =
+                    jobs.length;
+                document.getElementById('activeJobs').textContent =
+                    activeCount;
+                document.getElementById('inactiveJobs').textContent =
+                    inactiveCount;
+                // RECENT JOBS ON DASHBOARD
+                const recentJobsTable =
+                    document.getElementById('dashboardRecentJobs');
+                recentJobsTable.replaceChildren();
+                if (jobs.length === 0) {
+                    recentJobsTable.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No jobs posted yet.
+                        </td>
+                    </tr>
+                `;
+                } else {
+                    jobs.slice(0, 5).forEach(job => {
+                        const row = recentJobsTable.insertRow();
+                        row.insertCell().textContent =
+                            job.title || 'N/A';
+                        row.insertCell().textContent =
+                            job.location || 'N/A';
+                        const statusCell = row.insertCell();
+                        const badge = document.createElement('span');
+                        badge.className =
+                            job.is_active === false
+                                ? 'badge bg-secondary'
+                                : 'badge bg-success';
+                        badge.textContent =
+                            job.is_active === false
+                                ? 'Inactive'
+                                : 'Active';
+                        statusCell.appendChild(badge);
+                    });
+                }
+                // MANAGE JOBS EMPTY CHECK
+                if (jobs.length === 0) {
+                    const row = table.insertRow();
+                    const cell = row.insertCell();
+                    cell.colSpan = 5;
+                    cell.textContent = 'No jobs posted yet.';
+                    return;
+                }
+                // MANAGE JOBS TABLE
+                jobs.forEach(job => {
+                    const row = table.insertRow();
+                    const title = row.insertCell();
+                    title.textContent = job.title || 'N/A';
+                    const location = row.insertCell();
+                    location.textContent = job.location || 'N/A';
+                    const type = row.insertCell();
+                    type.textContent = job.job_type || 'N/A';
+                    const status = row.insertCell();
+                    const badge = document.createElement('span');
+                    badge.className =
+                        job.is_active === false
+                            ? 'badge bg-secondary'
+                            : 'badge bg-success';
+                    badge.textContent =
+                        job.is_active === false
+                            ? 'Inactive'
+                            : 'Active';
+                    status.appendChild(badge);
+                    const action = row.insertCell();
+                    // VIEW BUTTON
+                    const viewButton = document.createElement('button');
+                    viewButton.className =
+                        'btn btn-sm btn-outline-primary me-1';
+                    viewButton.textContent = 'View';
+                    viewButton.addEventListener('click', async () => {
+                        try {
+                            const jobDetails = await apiRequest(
+                                `/api/jobs/detail/${job.id}/`
+                            );
+                            alert(
+                                "Job Title: " + jobDetails.title + "\n" +
+                                "Company: " + jobDetails.company_name + "\n" +
+                                "Location: " + jobDetails.location + "\n" +
+                                "Job Type: " + jobDetails.job_type + "\n" +
+                                "Salary: " + jobDetails.salary + "\n" +
+                                "Vacancies: " + jobDetails.vacancies + "\n" +
+                                "Required Skills: " + jobDetails.required_skills + "\n" +
+                                "Description: " + jobDetails.description
+                            );
+                        } catch (error) {
+
+                            alert(error.message);
+
+                        }
+                    });
+                    action.appendChild(viewButton);
+                    // EDIT BUTTON
+                    const editButton = document.createElement('button');
+                    editButton.className =
+                        'btn btn-sm btn-warning me-1';
+                    editButton.textContent = 'Edit';
+                    editButton.addEventListener('click', () => {
+                        window.location.href = `/edit-job/${job.id}/`;
+                    });
+                    action.appendChild(editButton);
+                    // DELETE BUTTON
+                    const deleteButton = document.createElement('button');
+                    deleteButton.className = 'btn btn-sm btn-danger';
+                    deleteButton.textContent = 'Delete';
+                    deleteButton.addEventListener('click', async () => {
+                        if (!confirm('Are you sure you want to delete this job?')) {
+                            return;
+                        }
+                        try {
+                            await apiRequest(
+                                `/api/jobs/delete/${job.id}/`,
+                                {
+                                    method: 'DELETE'
+                                }
+                            );
+                            alert('Job deleted successfully!');
+                            await loadJobs();
+                            await loadApplications();
+                        } catch (error) {
+                            alert(error.message);
+                        }
+                    });
+                    action.appendChild(deleteButton);
+                });
+            } catch (error) {
+                table.textContent = error.message;
+                document.getElementById('dashboardRecentJobs').innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-center">
+                        Unable to load jobs.
+                    </td>
+                </tr>
+            `;
+                console.error(error);
+            }
+        }
+        // LOAD APPLICATIONS
+        async function loadApplications() {
+            const table = document.getElementById('applicationsTable');
+            table.textContent = 'Loading applications...';
+            try {
+                const applications = await getAllRows(
+                    "{% url 'recruiter_applications' %}"
+                );
+                table.replaceChildren();
+                // TOTAL APPLICATIONS
+                document.getElementById('totalApplications').textContent =
+                    applications.length;
+                // RECENT APPLICATIONS ON DASHBOARD
+                const recentApplicationsTable =
+                    document.getElementById('dashboardRecentApplications');
+                recentApplicationsTable.replaceChildren();
+                if (applications.length === 0) {
+                    recentApplicationsTable.innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-center">
+                        No applications received yet.
+                    </td>
+                </tr>
+            `;
+                } else {
+                    applications.slice(0, 5).forEach(application => {
+                        const row = recentApplicationsTable.insertRow();
+                        row.insertCell().textContent =
+                            application.candidate_username || 'Candidate';
+                        row.insertCell().textContent =
+                            application.job_title || 'Job';
+                        row.insertCell().textContent =
+                            application.status || 'Pending';
+                    });
+                }
+                // APPLICATIONS EMPTY CHECK
+                if (applications.length === 0) {
+                    const row = table.insertRow();
+                    const cell = row.insertCell();
+                    cell.colSpan = 4;
+                    cell.textContent = 'No applications received yet.';
+                    return;
+                }
+                // APPLICATIONS TABLE
+                applications.forEach(application => {
+                    const row = table.insertRow();
+                    // APPLICATION ID
+                    const idCell = row.insertCell();
+                    idCell.textContent = application.id;
+                    // CANDIDATE
+                    const candidate = row.insertCell();
+                    candidate.textContent =
+                        application.candidate_username || 'Candidate';
+                    // JOB TITLE
+                    const job = row.insertCell();
+                    job.textContent =
+                        application.job_title || 'Job';
+                    // STATUS
+                    const status = row.insertCell();
+                    status.textContent =
+                        application.status || 'Pending';
+                    // ACTION
+                    const action = row.insertCell();
+                    const select = document.createElement('select');
+                    select.className = 'form-select form-select-sm';
+                    const statuses = [
+                        'pending',
+                        'reviewed',
+                        'shortlisted',
+                        'rejected',
+                        'accepted'
+                    ];
+                    statuses.forEach(value => {
+                        const option = document.createElement('option');
+                        option.value = value;
+                        option.textContent =
+                            value.charAt(0).toUpperCase() + value.slice(1);
+                        if (value === application.status) {
+                            option.selected = true;
+                        }
+                        select.appendChild(option);
+                    });
+                    // UPDATE APPLICATION STATUS
+                    select.addEventListener('change', async function () {
+                        const newStatus = this.value;
+                        this.disabled = true;
+                        try {
+                            const response = await apiRequest(
+                                '/api/jobs/application-status/' +
+                                application.id + '/',
+                                {
+                                    method: 'PATCH',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        status: newStatus
+                                    })
+                                }
+                            );
+                            if (!response.ok) {
+                                const error = await response.json();
+                                throw new Error(JSON.stringify(error));
+                            }
+                            status.textContent = newStatus;
+                            alert('Application status updated successfully!');
+                            await loadApplications();
+                            await loadJobs();
+                        } catch (error) {
+                            alert('Unable to update status: ' + error.message);
+                            await loadApplications();
+                        }
+                    });
+                    action.appendChild(select);
+                });
+            } catch (error) {
+                table.textContent = error.message;
+                document.getElementById(
+                    'dashboardRecentApplications'
+                ).innerHTML = `
+            <tr>
+                <td colspan="3" class="text-center">
+                    Unable to load applications.
+                </td>
+            </tr>
+        `;
+                console.error(error);
+            }
+        }
+        // POST JOB
+        document.getElementById('jobForm').addEventListener(
+            'submit',
+            async function (event) {
+                event.preventDefault();
+                const message = document.getElementById('jobMessage');
+                const formData = new FormData(this);
+                try {
+                    await apiRequest(
+                        "{% url 'post_job' %}",
+                        {
+                            method: 'POST',
+                            body: formData
+                        }
+                    );
+                    message.className = 'alert alert-success';
+                    message.textContent =
+                        'Job posted successfully!';
+                    this.reset();
+                    await loadJobs();
+                    showSection('manageJobs');
+                } catch (error) {
+                    message.className = 'alert alert-danger';
+                    message.textContent = error.message;
+                }
+            }
+        );
+        // LOGOUT
+        document.getElementById('logoutButton').addEventListener(
+            'click',
+            function (event) {
+                event.preventDefault();
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                window.location.href = "{% url 'login_page' %}";
+            }
+        );
+        // INITIAL LOAD
+        async function initializeDashboard() {
+            await loadProfile();
+            await loadJobs();
+            await loadApplications();
+        }
+        initializeDashboard();
+        // Show or hide fields based on interview type
+        const interviewType = document.getElementById('interviewType');
+        interviewType.addEventListener('change', function () {
+            const type = this.value;
+            document.getElementById('meetingLinkGroup').style.display =
+                type === 'online' ? 'block' : 'none';
+            document.getElementById('locationGroup').style.display =
+                type === 'offline' ? 'block' : 'none';
+        });
+        // Initial field visibility
+        document.getElementById('meetingLinkGroup').style.display = 'none';
+        document.getElementById('locationGroup').style.display = 'none';
+        // Load recruiter interviews
+        async function loadInterviews() {
+            const table = document.getElementById('interviewsTable');
+            table.innerHTML = `
+        <tr>
+            <td colspan="8" class="text-center">Loading...</td>
+        </tr>
+    `;
+            try {
+                const interviews = await getAllRows(
+                    "{% url 'recruiter_interviews' %}"
+                );
+                table.replaceChildren();
+                if (!interviews.length) {
+                    table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No interviews scheduled yet.
+                    </td>
+                </tr>
+            `;
+                    return;
+                }
+                interviews.forEach(interview => {
+                    const row = document.createElement('tr');
+                    const status = interview.status || 'scheduled';
+                    row.innerHTML = `
+                <td>${interview.id}</td>
+                <td>${interview.candidate_username || 'N/A'}</td>
+                <td>${interview.job_title || 'N/A'}</td>
+                <td>${interview.interview_date}</td>
+                <td>${interview.interview_time}</td>
+                <td>${interview.interview_type}</td>
+
+                <td>
+                    <span class="badge bg-info">
+                        ${status}
+                    </span>
+                </td>
+                <td>
+                    <select class="form-select form-select-sm"
+                        onchange="updateInterviewStatus(${interview.id}, this.value)">
+                        <option value="scheduled" ${status === 'scheduled' ? 'selected' : ''}>Scheduled</option>
+                        <option value="completed" ${status === 'completed' ? 'selected' : ''}>Completed</option>
+                        <option value="cancelled" ${status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                    </select>
+                </td>
+            `;
+                    table.appendChild(row);
+                });
+            } catch (error) {
+                console.error(error);
+                table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Unable to load interviews.
+                </td>
+            </tr>
+        `;
+            }
+        }
+        // Schedule interview
+        loadInterviews();
+        document.getElementById('scheduleInterviewForm')
+            .addEventListener('submit', async function (e) {
+                e.preventDefault();
+                console.log('Schedule Interview form submitted');
+                const type = document.getElementById('interviewType').value;
+
+                const data = {
+                    application: Number(document.getElementById('interviewApplication').value),
+                    interview_date: document.getElementById('interviewDate').value,
+                    interview_time: document.getElementById('interviewTime').value,
+                    interview_type: type,
+                    meeting_link: type === 'online'
+                        ? document.getElementById('meetingLink').value
+                        : null,
+                    location: type === 'offline'
+                        ? document.getElementById('interviewLocation').value
+                        : null,
+                    note: document.getElementById('interviewNote').value
+                };
+
+                console.log('Interview data:', data);
+                const message = document.getElementById('interviewMessage');
+                try {
+                    const response = await apiRequest(
+                        "{% url 'create_interview' %}",
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(data)
+                        }
+                    );
+                    message.className = 'text-success mt-3';
+                    // message.textContent = 'Interview scheduled successfully!';
+                    const successModal = new bootstrap.Modal(
+                        document.getElementById("interviewSuccessModal")
+                    );
+                    successModal.show();
+                    this.reset();
+                    document.getElementById('meetingLinkGroup').style.display = 'none';
+                    document.getElementById('locationGroup').style.display = 'none';
+                    loadInterviews();
+                } catch (error) {
+                    message.className = 'text-danger mt-3';
+                    message.textContent = error.message;
+                    console.error('Interview Error:', error);
+                }
+            });
+        // Update interview status
+        async function updateInterviewStatus(id, newStatus) {
+            try {
+                await apiRequest(
+                    `/api/interviews/update/${id}/`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+                alert('Interview status updated successfully!');
+                loadInterviews();
+            } catch (error) {
+                console.error(error);
+                alert(error.message);
+                loadInterviews();
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

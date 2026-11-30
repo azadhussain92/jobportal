@@ -1,0 +1,585 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Jobs | JobPortal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #ffffff;
+        }
+
+        .brand {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 55px 0;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+            transition: .2s;
+            height: 100%;
+        }
+
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+        }
+
+        .job-title {
+            pointer-events: auto;
+        }
+
+        .job-title {
+            color: #1d4ed8;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .job-title:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        .job-title-link {
+            color: #1d4ed8;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .job-title-link:hover {
+            text-decoration: underline;
+        }
+
+        .job-info {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .job-description {
+            color: #475569;
+            min-height: 45px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .separator {
+            color: #999;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-save {
+            background: #fff;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-save:hover {
+            background: #eff6ff;
+        }
+
+        .btn-save.saved {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg shadow-sm">
+        <div class="container">
+            <a class="navbar-brand brand" href="/">JobPortal</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/jobs/">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/applications/">My Applications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-lg-3" href="/login/">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 class="fw-bold">Find Your Dream Job</h1>
+            <p class="mb-4">Explore job opportunities and take the next step in your career.</p>
+
+            <div class="search-box text-start">
+                <div class="row g-3">
+                    <div class="col-md-9">
+                        <input type="text" id="searchInput" class="form-control form-control-lg"
+                            placeholder="Search by job title, company or location">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary btn-lg w-100" onclick="searchJobs()">
+                            <i class="bi bi-search"></i> Search Jobs
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Jobs -->
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold mb-1">Latest Jobs</h3>
+                <p class="text-secondary mb-0">
+                    Explore available opportunities
+                </p>
+            </div>
+            <span class="badge text-bg-primary fs-6" id="jobCount">
+                0 Jobs
+            </span>
+        </div>
+
+        <div id="message" class="text-center text-secondary py-4">
+            Loading jobs...
+        </div>
+        <div class="row g-4" id="jobsContainer"></div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
+            <button id="prevPage" class="btn btn-outline-primary" disabled>
+                Previous
+            </button>
+            <span id="pageInfo" class="fw-bold">Page 1</span>
+            <button id="nextPage" class="btn btn-outline-primary" disabled>
+                Next
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">© 2026 JobPortal. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        let allJobs = [];
+        let currentPage = 1;
+        let nextPageUrl = null;
+        let previousPageUrl = null;
+
+        const token = localStorage.getItem("access_token");
+        let savedJobsMap = {};
+
+        // LOAD SAVED JOBS
+        async function loadSavedJobs() {
+            if (!token) return;
+
+            try {
+                const response = await fetch("/api/jobs/my-saved-jobs/", {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                const savedJobs = Array.isArray(data)
+                    ? data
+                    : (data.results || []);
+
+                savedJobsMap = {};
+
+                savedJobs.forEach(item => {
+                    const jobId = typeof item.job === "object"
+                        ? item.job.id
+                        : item.job;
+
+                    savedJobsMap[jobId] = item.id;
+                });
+
+            } catch (error) {
+                console.error("Saved jobs error:", error);
+            }
+        }
+
+        // SAVE JOB
+        async function saveJob(jobId, button) {
+            if (!token) {
+                alert("Please login to save jobs.");
+                window.location.href = "/login/";
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/jobs/save-job/", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        job: jobId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail || data.message || "Unable to save job."
+                    );
+                }
+
+                savedJobsMap[jobId] = data.id;
+
+                button.innerHTML =
+                    '<i class="bi bi-bookmark-fill"></i> Saved';
+
+                button.classList.add("saved");
+
+                alert("Job saved successfully!");
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        // REMOVE SAVED JOB
+        async function removeSavedJob(jobId, button) {
+            const savedJobId = savedJobsMap[jobId];
+
+            if (!savedJobId) return;
+
+            try {
+                const response = await fetch(
+                    `/api/jobs/unsave-job/${savedJobId}/`,
+                    {
+                        method: "DELETE",
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                if (!response.ok && response.status !== 204) {
+                    throw new Error("Unable to remove job.");
+                }
+
+                delete savedJobsMap[jobId];
+
+                button.innerHTML =
+                    '<i class="bi bi-bookmark"></i> Save Job';
+
+                button.classList.remove("saved");
+
+                alert("Job removed from saved jobs!");
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        // LOAD JOBS WITH PAGINATION
+        async function loadJobs(url = null) {
+            const message = document.getElementById("message");
+            const container = document.getElementById("jobsContainer");
+
+            if (!url) {
+                const params = new URLSearchParams(window.location.search);
+                const category = params.get("category");
+
+                url = category
+                    ? `/api/jobs/list/?category=${encodeURIComponent(category)}`
+                    : "/api/jobs/list/";
+            }
+
+            message.textContent = "Loading jobs...";
+
+            try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("Unable to load jobs.");
+                }
+
+                const data = await response.json();
+
+                allJobs = Array.isArray(data)
+                    ? data
+                    : (data.results || []);
+
+                nextPageUrl = Array.isArray(data) ? null : data.next;
+                previousPageUrl = Array.isArray(data) ? null : data.previous;
+
+                displayJobs(allJobs);
+
+                document.getElementById("jobCount").textContent =
+                    `${data.count ?? allJobs.length} Jobs`;
+
+                document.getElementById("prevPage").disabled =
+                    !previousPageUrl;
+
+                document.getElementById("nextPage").disabled =
+                    !nextPageUrl;
+
+                document.getElementById("pageInfo").textContent =
+                    `Page ${currentPage}`;
+
+            } catch (error) {
+                message.textContent = error.message;
+                container.innerHTML = "";
+            }
+        }
+
+        // NEXT PAGE
+        document.getElementById("nextPage").addEventListener("click", function () {
+            if (nextPageUrl) {
+                currentPage++;
+                loadJobs(nextPageUrl);
+            }
+        });
+
+        // PREVIOUS PAGE
+        document.getElementById("prevPage").addEventListener("click", function () {
+            if (previousPageUrl) {
+                currentPage--;
+                loadJobs(previousPageUrl);
+            }
+        });
+
+        // DISPLAY JOBS
+        function displayJobs(jobs) {
+            const container = document.getElementById("jobsContainer");
+            const message = document.getElementById("message");
+
+            container.innerHTML = "";
+
+            if (jobs.length === 0) {
+                message.textContent = "No jobs found.";
+                return;
+            }
+
+            message.textContent = "";
+
+            jobs.forEach(job => {
+                const card = document.createElement("div");
+
+                card.className = "col-md-6 col-lg-4";
+
+                const title = job.title || "Untitled Job";
+                const location = job.location || "Location not specified";
+                const jobType = job.job_type || "Not specified";
+                const salary = job.salary || "Not specified";
+
+                const description =
+                    job.description || "No description available.";
+
+                card.innerHTML = `
+                <div class="job-card">
+
+                    <h5 class="job-title"></h5>
+
+                    <div class="job-meta">
+                        <span class="location"></span>
+                        <span class="separator">·</span>
+                        <span class="job-type"></span>
+                        <span class="separator">·</span>
+                        <span>Salary: <span class="salary"></span></span>
+                    </div>
+
+                    <p class="job-info mb-2">
+                        <i class="bi bi-people"></i>
+                        <strong>Vacancies:</strong>
+                        <span class="vacancies"></span>
+                    </p>
+
+                    <p class="job-info mb-2">
+                        <i class="bi bi-tools"></i>
+                        <strong>Required Skills:</strong>
+                        <span class="required-skills"></span>
+                    </p>
+
+                    <p class="job-description"></p>
+
+                    <div class="d-flex gap-2 mt-3">
+
+                        <button class="btn btn-primary flex-grow-1 details-btn">
+                            <i class="bi bi-eye"></i> View Details
+                        </button>
+
+                        <button class="btn btn-save save-btn">
+                            <i class="bi bi-bookmark"></i> Save Job
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+                // CLICKABLE JOB TITLE
+                const jobTitle = card.querySelector(".job-title");
+
+                if (job.id !== undefined && job.id !== null) {
+                    const titleLink = document.createElement("a");
+
+                    titleLink.href = `/job-detail/${job.id}/`;
+                    titleLink.textContent = title;
+                    titleLink.className = "job-title-link";
+
+                    jobTitle.appendChild(titleLink);
+                } else {
+                    jobTitle.textContent = title;
+                    console.error("Job ID is missing:", job);
+                }
+
+                // JOB INFORMATION
+                card.querySelector(".location").textContent = location;
+
+                card.querySelector(".job-type").textContent = jobType;
+
+                card.querySelector(".salary").textContent = salary;
+
+                card.querySelector(".vacancies").textContent =
+                    job.vacancies || 1;
+
+                card.querySelector(".required-skills").textContent =
+                    job.required_skills || "Not specified";
+
+                card.querySelector(".job-description").textContent =
+                    description.length > 100
+                        ? description.substring(0, 100) + "..."
+                        : description;
+
+                // VIEW JOB DETAILS - PUBLIC ACCESS
+                card.querySelector(".details-btn").addEventListener("click", function () {
+                    if (job.id === undefined || job.id === null) {
+                        alert("Job ID not found.");
+                        return;
+                    }
+
+                    window.location.href = `/job-detail/${job.id}/`;
+                });
+
+                // SAVE BUTTON
+                const saveButton = card.querySelector(".save-btn");
+
+                if (!token) {
+                    saveButton.addEventListener("click", function () {
+                        alert("Please login to save jobs.");
+                        window.location.href = "/login/";
+                    });
+                } else {
+                    if (savedJobsMap[job.id]) {
+                        saveButton.innerHTML =
+                            '<i class="bi bi-bookmark-fill"></i> Saved';
+
+                        saveButton.classList.add("saved");
+                    }
+
+                    saveButton.addEventListener("click", function () {
+                        if (savedJobsMap[job.id]) {
+                            removeSavedJob(job.id, saveButton);
+                        } else {
+                            saveJob(job.id, saveButton);
+                        }
+                    });
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        // SEARCH JOBS
+        function searchJobs() {
+            const keyword = document
+                .getElementById("searchInput")
+                .value.trim()
+                .toLowerCase();
+
+            const filteredJobs = allJobs.filter(job => {
+                const searchableText = [
+                    job.title,
+                    job.location,
+                    job.job_type,
+                    job.company_name,
+                    job.description,
+                    job.required_skills
+                ].join(" ").toLowerCase();
+
+                return searchableText.includes(keyword);
+            });
+
+            displayJobs(filteredJobs);
+        }
+
+        // SEARCH INPUT
+        document
+            .getElementById("searchInput")
+            .addEventListener("input", searchJobs);
+
+        // INITIALIZE PAGE
+        async function initializeJobsPage() {
+            await loadSavedJobs();
+            await loadJobs();
+        }
+
+        initializeJobsPage();
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

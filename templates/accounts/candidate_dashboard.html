@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard | JobPortal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #101827;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 15px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 0 12px 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+        }
+
+        .stat-card,
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .04);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            font-size: 23px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 15px;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+            height: 100%;
+            transition: .2s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .07);
+        }
+
+        .job-title {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .job-info {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-accepted {
+            background: #198754 !important;
+            color: white !important;
+        }
+
+        .status-shortlisted {
+            background: #0d6efd !important;
+            color: white !important;
+        }
+
+        .status-rejected {
+            background: #dc3545 !important;
+            color: white !important;
+        }
+
+        .status-review {
+            background: #6f42c1 !important;
+            color: white !important;
+        }
+
+        .status-pending {
+            background: #f7923f !important;
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding: 0 10px 30px;
+            }
+
+            .brand i {
+                font-size: 25px;
+            }
+
+            .sidebar a {
+                text-align: center;
+                font-size: 0;
+                padding: 13px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 20px;
+                margin: 0;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <i class="bi bi-briefcase-fill"></i> JobPortal
+        </a>
+        <a href="#" class="active" data-section="dashboard">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a href="#" data-section="profile">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+        <a href="/jobs/">
+            <i class="bi bi-search"></i> Find Jobs
+        </a>
+        <a href="#" data-section="savedJobs">
+            <i class="bi bi-bookmark"></i> Saved Jobs
+        </a>
+        <a href="#" data-section="applications">
+            <i class="bi bi-file-earmark-check"></i>
+            My Applications
+        </a>
+        <a href="#" data-section="interviews">
+            <i class="bi bi-calendar-check"></i>
+            My Interviews
+        </a>
+        <a href="#" data-section="notifications">
+            <i class="bi bi-bell"></i>
+            Notifications
+        </a>
+        <a href="#" id="logoutButton">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="fw-bold mb-1" id="welcomeHeading">
+                    Candidate Dashboard
+                </h4>
+                <small class="text-muted">
+                    Manage your job search and applications.
+                </small>
+            </div>
+            <div class="profile-avatar" style="width:45px;height:45px;font-size:21px;">
+                <i class="bi bi-person"></i>
+            </div>
+        </div>
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <h4 class="fw-bold mb-4">Dashboard Overview</h4>
+            <!-- STATISTICS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div class="stat-number" id="availableJobsCount">0</div>
+                        <p class="text-muted mb-0">Available Jobs</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-file-earmark-check"></i>
+                        </div>
+                        <div class="stat-number" id="applicationsCount">0</div>
+                        <p class="text-muted mb-0">My Applications</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-bookmark"></i>
+                        </div>
+                        <div class="stat-number" id="savedJobsCount">0</div>
+                        <p class="text-muted mb-0">Saved Jobs</p>
+                    </div>
+                </div>
+            </div>
+            <!-- WELCOME CARD -->
+            <div class="content-card mb-4">
+                <h5 class="fw-bold">Welcome to JobPortal!</h5>
+                <p class="text-muted mt-2">
+                    Find jobs that match your skills, apply for opportunities
+                    and track your applications from one place.
+                </p>
+                <a href="/jobs/" class="btn btn-primary mt-2">
+                    <i class="bi bi-search"></i> Explore All Jobs
+                </a>
+            </div>
+            <!-- LATEST JOBS -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="fw-bold mb-1">Latest Available Jobs</h4>
+                    <p class="text-muted mb-0">
+                        Explore the latest job opportunities.
+                    </p>
+                </div>
+                <a href="/jobs/" class="btn btn-outline-primary">
+                    View All Jobs
+                </a>
+            </div>
+            <div id="jobsMessage" class="text-center text-muted py-4">
+                Loading jobs...
+            </div>
+            <div class="row g-4" id="latestJobsContainer"></div>
+        </section>
+        <!-- MY APPLICATIONS SECTION -->
+        <section id="applications" class="section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">My Applications</h4>
+                    <p class="text-muted mb-0">
+                        Track all your job applications.
+                    </p>
+                </div>
+                <span class="badge bg-primary fs-6" id="totalApplications">
+                    0 Applications
+                </span>
+            </div>
+            <div id="applicationsMessage" class="text-center text-muted py-4">
+                Loading applications...
+            </div>
+            <div id="applicationsContainer" class="row g-4">
+            </div>
+        </section>
+        <!-- MY INTERVIEWS SECTION -->
+        <section id="interviews" class="section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">My Interviews</h4>
+                    <p class="text-muted mb-0">
+                        View your scheduled interviews and interview details.
+                    </p>
+                </div>
+                <span class="badge bg-primary fs-6" id="totalInterviews">
+                    0 Interviews
+                </span>
+            </div>
+            <div id="interviewsMessage" class="text-center text-muted py-4">
+                Loading interviews...
+            </div>
+            <div id="interviewsContainer" class="row g-4">
+            </div>
+
+        </section>
+        <!-- PROFILE SECTION -->
+        <section id="profile" class="section">
+            <h4 class="fw-bold mb-4">My Profile</h4>
+            <div class="content-card">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1" id="profileUsername">
+                            Loading...
+                        </h5>
+                        <span class="badge bg-primary">Candidate</span>
+                    </div>
+                </div>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small">Username</label>
+                        <p class="fw-bold" id="username">Loading...</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Email Address</label>
+                        <p class="fw-bold" id="email">Loading...</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Phone Number</label>
+                        <p class="fw-bold" id="phone">Not available</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Account Role</label>
+                        <p class="fw-bold" id="role">Candidate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SAVED JOBS SECTION -->
+        <section id="savedJobs" class="section">
+            <h4 class="fw-bold mb-4">Saved Jobs</h4>
+            <div class="content-card">
+                <div id="savedJobsContainer" class="row g-3"></div>
+                <p id="savedJobsMessage" class="text-center text-muted py-4">
+                    Loading saved jobs...
+                </p>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS SECTION -->
+        <section id="notifications" class="section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">My Notifications</h4>
+                    <p class="text-muted mb-0">
+                        View your interview updates and notifications.
+                    </p>
+                </div>
+            </div>
+            <div id="notificationsMessage" class="text-center text-muted py-4">
+                Loading notifications...
+            </div>
+            <div id="notificationsContainer" class="row g-3"></div>
+        </section>
+
+        <!-- MARK NOTIFICATION AS READ MODAL -->
+        <div class="modal fade" id="markReadModal" tabindex="-1" aria-labelledby="markReadModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="markReadModalLabel">
+                            Mark Notification as Read
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        Are you sure you want to mark this notification as read?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-primary" id="confirmMarkReadBtn">
+                            Yes, Mark as Read
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS MUST come before your dashboard JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // CHECK LOGIN TOKEN
+        const token = localStorage.getItem('access_token');
+        if (!token) {
+            window.location.href = "{% url 'login_page' %}";
+        }
+        // COMMON API FUNCTION
+        async function apiRequest(url) {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.status === 401) {
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                window.location.href = "{% url 'login_page' %}";
+                throw new Error('Please login again.');
+            }
+            if (!response.ok) {
+                throw new Error('Unable to load data.');
+            }
+            return await response.json();
+        }
+        // HANDLE NORMAL AND PAGINATED API DATA
+        function getRows(data) {
+            if (Array.isArray(data)) {
+                return data;
+            }
+            return data.results || [];
+        }
+        // SIDEBAR NAVIGATION
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                const sectionId = this.dataset.section;
+                const selectedSection = document.getElementById(sectionId);
+                if (!selectedSection) {
+                    console.error('Section not found:', sectionId);
+                    return;
+                }
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                // Remove active from all sidebar links
+                document.querySelectorAll('[data-section]').forEach(item => {
+                    item.classList.remove('active');
+                });
+                // Show selected section
+                selectedSection.classList.add('active');
+                this.classList.add('active');
+                // Load section data
+                if (sectionId === 'applications') {
+                    loadMyApplications();
+                }
+                if (sectionId === 'savedJobs') {
+                    loadSavedJobs();
+                }
+                if (sectionId === 'interviews') {
+                    loadMyInterviews();
+                }
+                if (sectionId === 'notifications') {
+                    loadNotifications();
+                }
+            });
+        });
+        // PROFILE API
+        async function loadProfile() {
+            try {
+                const data = await apiRequest(
+                    "{% url 'profile_api' %}"
+                );
+                if (data.role !== 'candidate') {
+                    window.location.href = "{% url 'home' %}";
+                    return;
+                }
+                const welcome = document.getElementById('welcomeHeading');
+                const profileUsername = document.getElementById('profileUsername');
+                const username = document.getElementById('username');
+                const email = document.getElementById('email');
+                const phone = document.getElementById('phone');
+                const role = document.getElementById('role');
+
+                if (welcome) {
+                    welcome.textContent = 'Welcome, ' + (data.username || 'Candidate');
+                }
+                if (profileUsername) {
+                    profileUsername.textContent = data.username || 'Candidate';
+                }
+                if (username) {
+                    username.textContent = data.username || 'Not available';
+                }
+                if (email) {
+                    email.textContent = data.email || 'Not available';
+                }
+                if (phone) {
+                    phone.textContent = data.phone || 'Not available';
+                }
+                if (role) {
+                    role.textContent = data.role || 'Candidate';
+                }
+            } catch (error) {
+                console.error('Profile error:', error);
+            }
+        }
+        // LOAD LATEST JOBS
+        async function loadLatestJobs() {
+            const container = document.getElementById('latestJobsContainer');
+            const message = document.getElementById('jobsMessage');
+            if (!container || !message) return;
+            try {
+                const data = await apiRequest('/api/jobs/list/');
+                const jobs = getRows(data);
+                const count = document.getElementById('availableJobsCount');
+                if (count) {
+                    count.textContent = data.count ?? jobs.length;
+                }
+                container.innerHTML = '';
+                if (jobs.length === 0) {
+                    message.textContent = 'No jobs are currently available.';
+                    return;
+                }
+                message.textContent = '';
+                jobs.slice(0, 6).forEach(job => {
+                    const cardColumn = document.createElement('div');
+                    cardColumn.className = 'col-md-6 col-lg-4';
+                    const card = document.createElement('div');
+                    card.className = 'job-card';
+                    const title = document.createElement('h5');
+                    title.className = 'job-title';
+                    title.textContent = job.title || 'Untitled Job';
+                    const location = document.createElement('p');
+                    location.className = 'job-info mb-2';
+                    location.innerHTML = '<i class="bi bi-geo-alt"></i> ';
+                    location.append(
+                        document.createTextNode(
+                            job.location || 'Location not specified'
+                        )
+                    );
+
+                    const jobType = document.createElement('p');
+                    jobType.className = 'job-info mb-2';
+                    jobType.innerHTML = '<i class="bi bi-briefcase"></i> ';
+                    jobType.append(
+                        document.createTextNode(
+                            job.job_type || 'Not specified'
+                        )
+                    );
+
+                    const salary = document.createElement('p');
+                    salary.className = 'job-info mb-3';
+                    salary.innerHTML = '<i class="bi bi-cash"></i> ';
+                    salary.append(
+                        document.createTextNode(
+                            job.salary || 'Not specified'
+                        )
+                    );
+
+                    const description = document.createElement('p');
+                    description.className = 'text-muted small';
+                    const descriptionText = job.description || 'No description available.';
+                    description.textContent =
+                        descriptionText.length > 100
+                            ? descriptionText.substring(0, 100) + '...'
+                            : descriptionText;
+                    const button = document.createElement('a');
+                    button.href = `/job-detail/${job.id}/`;
+                    button.className = 'btn btn-primary w-100 mt-2';
+                    button.textContent = 'View Job';
+                    card.append(
+                        title,
+                        location,
+                        jobType,
+                        salary,
+                        description,
+                        button
+                    );
+                    cardColumn.appendChild(card);
+                    container.appendChild(cardColumn);
+                });
+            } catch (error) {
+                console.error('Jobs error:', error);
+                message.textContent = 'Unable to load jobs. Please try again.';
+            }
+        }
+        // APPLICATIONS COUNT
+        async function loadApplicationsCount() {
+            try {
+                const data = await apiRequest(
+                    '/api/jobs/my-applications/'
+                );
+                const applications = getRows(data);
+                const element = document.getElementById('applicationsCount');
+                if (element) {
+                    element.textContent =
+                        data.count ?? applications.length;
+                }
+            } catch (error) {
+                console.error('Applications error:', error);
+            }
+        }
+        // SAVED JOBS COUNT
+        async function loadSavedJobsCount() {
+            try {
+                const data = await apiRequest(
+                    '/api/jobs/my-saved-jobs/'
+                );
+                const savedJobs = getRows(data);
+                const element = document.getElementById('savedJobsCount');
+                if (element) {
+                    element.textContent = data.count ?? savedJobs.length;
+                }
+            } catch (error) {
+                console.error('Saved jobs error:', error);
+            }
+        }
+        // LOGOUT
+        const logoutButton =
+            document.getElementById('logoutButton');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                window.location.href = "{% url 'login_page' %}";
+            });
+        }
+        // FORMAT DATE
+        function formatDate(dateString) {
+            if (!dateString) {
+                return 'Not available';
+            }
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) {
+                return 'Not available';
+            }
+            return date.toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+        // LOAD MY APPLICATIONS
+        async function loadMyApplications() {
+            const container = document.getElementById('applicationsContainer');
+            const message = document.getElementById('applicationsMessage');
+            const total = document.getElementById('totalApplications');
+            if (!container || !message) return;
+            container.innerHTML = '';
+            message.textContent = 'Loading applications...';
+            try {
+                const data = await apiRequest(
+                    '/api/jobs/my-applications/'
+                );
+                const applications = getRows(data);
+                if (total) {
+                    total.textContent = applications.length + ' Applications';
+                }
+                const count = document.getElementById('applicationsCount');
+                if (count) {
+                    count.textContent = applications.length;
+                }
+                if (applications.length === 0) {
+                    message.textContent = 'You have not applied for any jobs yet.';
+                    return;
+                }
+                message.textContent = '';
+                for (const application of applications) {
+                    let job = application.job;
+                    if (typeof job !== 'object' || job === null) {
+                        const jobResponse = await fetch(
+                            `/api/jobs/detail/${job}/`,
+                            {
+                                headers: {
+                                    'Authorization': 'Bearer ' + token
+                                }
+                            }
+                        );
+                        if (jobResponse.ok) {
+                            job = await jobResponse.json();
+                        } else {
+                            job = {};
+                        }
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'col-md-6';
+                    const title = document.createElement('h5');
+                    title.className = 'fw-bold mb-2';
+                    title.textContent = job.title || 'Job Application';
+                    const company = document.createElement('p');
+                    company.className = 'text-muted mb-2';
+                    company.textContent = 'Company: ' + (job.company || 'Not specified');
+                    const location = document.createElement('p');
+                    location.className = 'text-muted mb-2';
+                    location.textContent = 'Location: ' + (job.location || 'Not specified');
+                    const date = document.createElement('p');
+                    date.className = 'mb-2';
+                    date.textContent = 'Applied At: ' + formatDate(application.applied_at);
+                    const status = document.createElement('span');
+                    const applicationStatus = application.status || 'Pending';
+                    status.className = 'status-badge ' + getStatusClass(applicationStatus);
+                    status.textContent = 'Status: ' + applicationStatus;
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+                    body.append(
+                        title,
+                        company,
+                        location,
+                        date,
+                        status
+                    );
+                    const innerCard = document.createElement('div');
+                    innerCard.className = 'card shadow-sm h-100';
+                    innerCard.appendChild(body);
+                    card.appendChild(innerCard);
+                    container.appendChild(card);
+                }
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = 'text-danger text-center py-4';
+            }
+        }
+        // LOAD SAVED JOBS
+        async function loadSavedJobs() {
+            const container = document.getElementById('savedJobsContainer');
+            const message = document.getElementById('savedJobsMessage');
+            if (!container || !message) return;
+            container.innerHTML = '';
+            message.textContent = 'Loading saved jobs...';
+            message.className = 'text-center text-muted py-4';
+            try {
+                const data = await apiRequest(
+                    '/api/jobs/my-saved-jobs/'
+                );
+                const savedJobs = getRows(data);
+                const count = document.getElementById('savedJobsCount');
+                if (count) {
+                    count.textContent = data.count ?? savedJobs.length;
+                }
+                if (savedJobs.length === 0) {
+                    message.textContent = 'You have not saved any jobs yet.';
+                    return;
+                }
+                message.textContent = '';
+                for (const item of savedJobs) {
+                    let job = item.job;
+                    if (typeof job !== 'object' || job === null) {
+                        const jobResponse = await fetch(
+                            `/api/jobs/detail/${job}/`,
+                            {
+                                headers: {
+                                    'Authorization': 'Bearer ' + token
+                                }
+                            }
+                        );
+                        if (!jobResponse.ok) {
+                            continue;
+                        }
+                        job = await jobResponse.json();
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'col-md-6';
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+                    const title = document.createElement('h5');
+                    title.className = 'fw-bold';
+                    title.textContent = job.title || 'Untitled Job';
+                    const location = document.createElement('p');
+                    location.textContent = 'Location: ' + (job.location || 'Not specified');
+                    const salary = document.createElement('p');
+                    salary.textContent = 'Salary: ' + (job.salary || 'Not specified');
+                    const viewButton = document.createElement('button');
+                    viewButton.className = 'btn btn-primary btn-sm me-2';
+                    viewButton.textContent = 'View Job';
+                    viewButton.addEventListener('click', () => {
+                        window.location.href =
+                            `/job-detail/${job.id}/`;
+                    });
+
+                    const removeButton = document.createElement('button');
+                    removeButton.className = 'btn btn-danger btn-sm';
+                    removeButton.textContent = 'Remove';
+                    removeButton.addEventListener('click', async () => {
+                        try {
+                            const deleteResponse = await fetch(
+                                `/api/jobs/unsave-job/${item.id}/`,
+                                {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'Authorization': 'Bearer ' + token
+                                    }
+                                }
+                            );
+                            if (deleteResponse.ok) {
+                                card.remove();
+                                loadSavedJobsCount();
+                                if (container.children.length === 0) {
+                                    message.textContent = 'You have not saved any jobs yet.';
+                                }
+                            } else {
+                                alert('Unable to remove saved job.');
+                            }
+                        } catch (error) {
+                            alert(error.message);
+                        }
+                    });
+                    body.append(
+                        title,
+                        location,
+                        salary,
+                        viewButton,
+                        removeButton
+                    );
+
+                    const innerCard = document.createElement('div');
+                    innerCard.className = 'card shadow-sm h-100';
+                    innerCard.appendChild(body);
+                    card.appendChild(innerCard);
+                    container.appendChild(card);
+                }
+
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = 'text-danger text-center py-4';
+            }
+        }
+        // APPLICATION STATUS CLASS
+        function getStatusClass(status) {
+            status = (status || '').trim().toLowerCase();
+            if (status === 'accepted') return 'status-accepted';
+            if (status === 'shortlisted') return 'status-shortlisted';
+            if (status === 'rejected') return 'status-rejected';
+            if (status === 'review' || status === 'under review') {
+                return 'status-review';
+            }
+            return 'status-pending';
+        }
+        // LOAD MY INTERVIEWS
+        async function loadMyInterviews() {
+            console.log('Loading candidate interviews...');
+            const container =
+                document.getElementById('interviewsContainer');
+            const message =
+                document.getElementById('interviewsMessage');
+            const total =
+                document.getElementById('totalInterviews');
+            if (!container || !message) return;
+            container.innerHTML = '';
+            message.textContent = 'Loading interviews...';
+            message.className = 'text-center text-muted py-4';
+            try {
+                const data = await apiRequest(
+                    "{% url 'candidate_interviews' %}"
+                );
+                console.log('Interview API Response:', data);
+                const interviews = getRows(data);
+                console.log('Interview Records:', interviews);
+                if (total) {
+                    total.textContent = interviews.length + ' Interviews';
+                }
+                if (interviews.length === 0) {
+                    message.textContent = 'You do not have any scheduled interviews yet.';
+                    return;
+                }
+                message.textContent = '';
+                interviews.forEach(interview => {
+                    const column = document.createElement('div');
+                    column.className = 'col-md-6';
+                    const card = document.createElement('div');
+                    card.className = 'card shadow-sm h-100';
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+                    const title = document.createElement('h5');
+                    title.className = 'fw-bold mb-3';
+                    title.textContent =
+                        interview.job_title || 'Job Interview';
+                    // COMPANY NAME
+                    const company = document.createElement('p');
+                    company.className = 'text-muted mb-3';
+                    company.innerHTML =
+                        '<i class="bi bi-building me-2"></i>';
+                    company.appendChild(
+                        document.createTextNode(
+                            interview.company_name || 'Company not available'
+                        )
+                    );
+                    const date = document.createElement('p');
+                    date.className = 'mb-2';
+                    const dateValue = interview.interview_date
+                        ? new Date(interview.interview_date + 'T00:00:00')
+                        : null;
+                    date.textContent = 'Date: ' + (
+                        dateValue && !isNaN(dateValue.getTime())
+                            ? dateValue.toLocaleDateString('en-IN', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric'
+                            })
+                            : 'Not available'
+                    );
+                    const time = document.createElement('p');
+                    time.className = 'mb-2';
+                    const timeValue = interview.interview_time
+                        ? new Date('1970-01-01T' + interview.interview_time)
+                        : null;
+                    time.textContent = 'Time: ' + (
+                        timeValue && !isNaN(timeValue.getTime())
+                            ? timeValue.toLocaleTimeString('en-IN', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            })
+                            : 'Not available'
+                    );
+                    const type = document.createElement('p');
+                    type.className = 'mb-2';
+                    type.textContent =
+                        'Type: ' +
+                        (interview.interview_type || 'Not specified').toUpperCase();
+                    const details = document.createElement('div');
+                    details.className = 'mb-3';
+
+                    if (interview.interview_type === 'online') {
+                        if (interview.meeting_link) {
+                            const link = document.createElement('a');
+                            link.href = interview.meeting_link;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.className = 'btn btn-outline-primary btn-sm';
+                            link.textContent = 'Join Interview';
+                            details.appendChild(link);
+                        } else {
+                            details.textContent = 'Meeting link not available.';
+                        }
+                    } else if (interview.interview_type === 'offline') {
+                        details.textContent =
+                            'Location: ' +
+                            (interview.location || 'Not specified');
+                    }
+                    const note = document.createElement('p');
+                    note.className = 'text-muted small mb-3';
+                    note.textContent =
+                        'Note: ' +
+                        (interview.note || 'No additional notes.');
+                    const status = document.createElement('span');
+                    const interviewStatus =
+                        (interview.status || 'scheduled').toLowerCase();
+                    status.className = 'badge ';
+                    if (interviewStatus === 'scheduled') {
+                        status.className += 'bg-success';
+                    } else if (interviewStatus === 'completed') {
+                        status.className += 'bg-primary';
+                    } else {
+                        status.className += 'bg-danger';
+                    }
+                    status.textContent =
+                        interviewStatus.charAt(0).toUpperCase() +
+                        interviewStatus.slice(1);
+                    body.append(
+                        title,
+                        company,
+                        date,
+                        time,
+                        type,
+                        details,
+                        note,
+                        status
+                    );
+                    card.appendChild(body);
+                    column.appendChild(card);
+                    container.appendChild(column);
+                });
+            } catch (error) {
+                console.error('Interview error:', error);
+                message.textContent = error.message;
+                message.className = 'text-danger text-center py-4';
+            }
+        }
+        // NOTIFICATION MODAL INITIALIZATION
+        let selectedNotificationId = null;
+        const modalElement = document.getElementById('markReadModal');
+        let markReadModal = null;
+        if (modalElement && window.bootstrap) {
+            markReadModal = new bootstrap.Modal(modalElement);
+        } else {
+            console.error('Bootstrap or markReadModal HTML is missing.');
+        }
+        // OPEN MARK AS READ MODAL
+        function openMarkReadModal(notificationId) {
+            if (!markReadModal) {
+                alert('Notification modal is not available.');
+                return;
+            }
+            selectedNotificationId = notificationId;
+            markReadModal.show();
+        }
+        // LOAD MY NOTIFICATION
+        async function loadNotifications() {
+            const container =
+                document.getElementById('notificationsContainer');
+            const message =
+                document.getElementById('notificationsMessage');
+            if (!container || !message) {
+                console.error('Notification HTML elements are missing.');
+                return;
+            }
+            container.innerHTML = '';
+            message.textContent = 'Loading notifications...';
+            message.className = 'text-center text-muted py-4';
+            try {
+                const data = await apiRequest('/api/notifications/');
+                const notifications = getRows(data);
+                if (notifications.length === 0) {
+                    message.textContent = 'You have no notifications.';
+                    return;
+                }
+                message.textContent = '';
+                notifications.forEach(notification => {
+                    const column = document.createElement('div');
+                    column.className = 'col-12';
+                    const card = document.createElement('div');
+                    card.className = 'card shadow-sm';
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+                    const title = document.createElement('h5');
+                    title.className = 'fw-bold';
+                    title.textContent = notification.title;
+                    const text = document.createElement('p');
+                    text.className = 'text-muted mb-2';
+                    text.textContent = notification.message;
+                    const date = document.createElement('small');
+                    date.className = 'text-muted';
+                    date.textContent = notification.created_at
+                        ? new Date(
+                            notification.created_at
+                        ).toLocaleString('en-IN')
+                        : '';
+                    const status = document.createElement('span');
+                    status.className = notification.is_read
+                        ? 'badge bg-secondary'
+                        : 'badge bg-primary';
+                    status.textContent = notification.is_read
+                        ? 'Read'
+                        : 'Unread';
+                    body.append(
+                        title,
+                        text,
+                        date,
+                        document.createElement('br'),
+                        status
+                    );
+
+                    if (!notification.is_read) {
+                        const button = document.createElement('button');
+                        button.className = 'btn btn-outline-primary btn-sm mt-3';
+                        button.textContent = 'Mark as Read';
+                        button.addEventListener('click', () => {
+                            openMarkReadModal(notification.id);
+                        });
+                        body.appendChild(button);
+                    }
+                    card.appendChild(body);
+                    column.appendChild(card);
+                    container.appendChild(column);
+                });
+            } catch (error) {
+                console.error('Notification error:', error);
+                message.textContent = error.message;
+                message.className =
+                    'text-danger text-center py-4';
+            }
+        }
+        // CONFIRM MARK NOTIFICATION AS READ
+        const confirmMarkReadBtn = document.getElementById('confirmMarkReadBtn');
+        if (confirmMarkReadBtn) {
+            confirmMarkReadBtn.addEventListener(
+                'click',
+                async function () {
+                    if (!selectedNotificationId) {
+                        return;
+                    }
+                    const button = this;
+                    button.disabled = true;
+                    button.textContent = 'Updating...';
+                    try {
+                        const response = await fetch(
+                            `/api/notifications/${selectedNotificationId}/read/`,
+                            {
+                                method: 'PATCH',
+                                headers: {
+                                    'Authorization': 'Bearer ' + token,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    is_read: true
+                                })
+                            }
+                        );
+
+                        if (response.status === 401) {
+                            localStorage.removeItem('access_token');
+                            localStorage.removeItem('refresh_token');
+                            window.location.href =
+                                "{% url 'login_page' %}";
+                            return;
+                        }
+                        console.log('Status Code:', response.status);
+                        console.log('Status Text:', response.statusText);
+                        const errorData = await response.json().catch(() => ({}));
+                        console.log('API Response:', errorData);
+
+                        if (!response.ok) {
+                            throw new Error(
+                                errorData.detail ||
+                                JSON.stringify(errorData) ||
+                                `Request failed: ${response.status}`
+                            );
+                        }
+                        if (markReadModal) {
+                            markReadModal.hide();
+                        }
+                        selectedNotificationId = null;
+                        await loadNotifications();
+                    } catch (error) {
+                        console.error('Mark as read error:', error);
+                        alert(error.message);
+                    } finally {
+                        button.disabled = false;
+                        button.textContent = 'Yes, Mark as Read';
+                    }
+                }
+            );
+        }
+        // LOAD DASHBOARD DATA
+        if (token) {
+            loadProfile();
+            loadLatestJobs();
+            loadApplicationsCount();
+            loadSavedJobsCount();
+        }
+    </script>
+
+</body>
+
+</html>

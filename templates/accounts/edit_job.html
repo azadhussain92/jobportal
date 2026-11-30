@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job | JobPortal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Edit Job</h4>
+            </div>
+
+            <div class="card-body">
+                <form id="editJobForm">
+                    <div class="mb-3">
+                        <label class="form-label">Job Title</label>
+                        <input type="text" id="title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" id="company_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="location" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Job Type</label>
+                        <select id="job_type" class="form-select" required>
+                            <option value="full_time">Full Time</option>
+                            <option value="part_time">Part Time</option>
+                            <option value="internship">Internship</option>
+                            <option value="contract">Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Salary</label>
+                        <input type="text" id="salary" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vacancies</label>
+                        <input type="number" id="vacancies" class="form-control" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Required Skills</label>
+                        <textarea id="required_skills" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Job Description</label>
+                        <textarea id="description" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Job Category</label>
+
+                        <select id="category" name="category" class="form-select" required>
+                            <option value="">Select Job Category</option>
+                            <option value="software">Software Development</option>
+                            <option value="data">Data & Analytics</option>
+                            <option value="design">Design</option>
+                            <option value="hr">Human Resources</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" id="is_active" class="form-check-input">
+                        <label class="form-check-label" for="is_active">
+                            Active Job
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Update Job
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="history.back()">
+                        Cancel
+                    </button>
+                </form>
+                <div id="message" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const jobId = {{ job_id }};
+        const token = localStorage.getItem('access_token');
+        if (!token) {
+            window.location.href = "/login/";
+        }
+        // Load selected job details
+        async function loadJob() {
+            try {
+                const response = await fetch(`/api/jobs/detail/${jobId}/`, {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to load job details.");
+                }
+
+                const job = await response.json();
+                document.getElementById('title').value = job.title || '';
+                document.getElementById('company_name').value = job.company_name || '';
+                document.getElementById('location').value = job.location || '';
+                document.getElementById('job_type').value = job.job_type || 'full_time';
+                document.getElementById('salary').value = job.salary || '';
+                document.getElementById('vacancies').value = job.vacancies ?? 1;
+                document.getElementById('required_skills').value = job.required_skills || '';
+                document.getElementById('category').value = job.category || '';
+                document.getElementById('description').value = job.description || '';
+                document.getElementById('is_active').checked = job.is_active;
+            } catch (error) {
+                document.getElementById('message').innerHTML =
+                    `<div class="alert alert-danger">${error.message}</div>`;
+            }
+        }
+        // Update job details
+        document.getElementById('editJobForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const jobData = {
+                title: document.getElementById('title').value,
+                company_name: document.getElementById('company_name').value,
+                location: document.getElementById('location').value,
+                job_type: document.getElementById('job_type').value,
+                salary: document.getElementById('salary').value,
+                vacancies: Number(document.getElementById('vacancies').value),
+                required_skills: document.getElementById('required_skills').value,
+                description: document.getElementById('description').value,
+                is_active: document.getElementById('is_active').checked
+            };
+
+            try {
+                const response = await fetch(`/api/jobs/update/${jobId}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(jobData)
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(data));
+                }
+                document.getElementById('message').innerHTML =
+                    '<div class="alert alert-success">Job updated successfully!</div>';
+            } catch (error) {
+                document.getElementById('message').innerHTML =
+                    `<div class="alert alert-danger">${error.message}</div>`;
+            }
+        });
+        loadJob();
+    </script>
+
+</body>
+
+</html>
