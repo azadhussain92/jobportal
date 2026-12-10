@@ -1,7 +1,5 @@
 from rest_framework import serializers
 from .models import Notification
-
-
 class NotificationSerializar(serializers.ModelSerializer):
     class Meta:
         model = Notification
@@ -22,32 +20,14 @@ class NotificationSerializar(serializers.ModelSerializer):
             'message',
             'created_at'
         ]
-
-# class MarkNotificationReadSerialization(serializers.ModelSerializer):
-#     class Meta:
-#         model = Notification
-#         fields = ['id','is_read']
-#         read_only_fields = ['id']
-
 class MarkNotificationReadSerialization(serializers.ModelSerializer):
-
     class Meta:
         model = Notification
         fields = ['id', 'is_read']
         read_only_fields = ['id']
-
 class RecruiterNotificationSerializer(serializers.ModelSerializer):
-
-    candidate_username = serializers.CharField(
-        source='recipint.username',
-        read_only=True
-    )
-
-    job_title = serializers.CharField(
-        source='interview.application.job.title',
-        read_only=True
-    )
-
+    candidate_username = serializers.SerializerMethodField()
+    job_title = serializers.SerializerMethodField()
     class Meta:
         model = Notification
         fields = [
@@ -60,3 +40,15 @@ class RecruiterNotificationSerializer(serializers.ModelSerializer):
             'is_read',
             'created_at',
         ]
+    def get_candidate_username(self, obj):
+        if obj.application:
+            return obj.application.candidate.username
+        if obj.interview:
+            return obj.interview.application.candidate.username
+        return 'N/A'
+    def get_job_title(self, obj):
+        if obj.application:
+            return obj.application.job.title
+        if obj.interview:
+            return obj.interview.application.job.title
+        return 'N/A'

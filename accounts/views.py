@@ -77,7 +77,7 @@ def recruiter_dashboard_page(request):
     })
 
 class CandidateProfileAPIView(generics.RetrieveUpdateAPIView):
-    serializer_class = serializer_class = UserProfileSerializer
+    serializer_class = UserProfileSerializer
     permission_classes = [IsAuthenticated, IsCandidate]
 
     def get_object(self):

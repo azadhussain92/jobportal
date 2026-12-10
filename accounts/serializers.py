@@ -39,7 +39,6 @@ class CustomTokenSerializer(TokenObtainPairSerializer):
         token['role'] = user.role
         return token
 
-# Create Profile Serializer
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -51,8 +50,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'role',
             'profile_image'
         ]
+        read_only_fields = ['id', 'role']
 
-        read_only_fields = ['id','role','email']
 
 # This API allows candidates to view their own profile details.
 class CandidateProfileSerializer(serializers.ModelSerializer):

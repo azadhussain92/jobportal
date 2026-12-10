@@ -19,7 +19,7 @@ from django.urls import path,include
 from rest_framework_simplejwt.views import TokenRefreshView
 from django.conf import settings
 from django.conf.urls.static import static
-from jobs.views import (job_list_page,job_detail_page,edit_job_page,)
+from jobs.views import (job_list_page,job_detail_page,edit_job_page,apply_job_page)
 from drf_spectacular.views import (SpectacularAPIView,SpectacularSwaggerView)
 
 
@@ -38,7 +38,7 @@ urlpatterns = [
     path('api/docs/',SpectacularSwaggerView.as_view(url_name='schema'),name='swagger-ui'),
     path('jobs/', job_list_page, name='job_list_page'),
     path('job-detail/<int:pk>/', job_detail_page, name='job_detail_page'),
-
+    path('apply-job/<int:pk>/', apply_job_page, name='apply_job_page'),
     # Edit Job Page
     path('edit-job/<int:pk>/', edit_job_page, name='edit_job_page'),
 

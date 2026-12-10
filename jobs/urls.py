@@ -23,4 +23,5 @@ urlpatterns = [
     path('save-job/',SaveJobAPIView.as_view(),name='save_job'),
     path('unsave-job/<int:pk>/',UnsaveJobAPIView.as_view(),name='unsave_job'),
     path('my-saved-jobs/',MySavedJobAPIview.as_view(),name='my_saved_jobs')
+    # path('jobs/', job_list_page, name='job_list_page'),
 ]

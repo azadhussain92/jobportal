@@ -8,6 +8,7 @@ class Notification(models.Model):
     ('interview_updated', 'Interview Updated'),
     ('interview_cancelled', 'Interview Cancelled'),
     ('interview_completed', 'Interview Completed'),
+    ('application_received', 'New Application'),
 ]
 
     recipint = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='notifications')
@@ -15,6 +16,7 @@ class Notification(models.Model):
     notification_type = models.CharField(max_length=30,choices=NOTIFICATION_TYPE)
     title = models.CharField(max_length=255)
     message = models.TextField()
+    application = models.ForeignKey('jobs.JobApplication', on_delete=models.SET_NULL,null=True,blank=True,related_name='notifications')
     is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 

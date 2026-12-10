@@ -1,585 +1,611 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Available Jobs | JobPortal</title>
+    <title>Find Jobs | JobPortal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
     <style>
+        :root {
+            --primary: #2457e6;
+            --dark: #17213b;
+            --muted: #718096;
+            --border: #e8edf5;
+        }
         body {
-            background: #f5f7fb;
+            margin: 0;
+            background: #f6f8fc;
             font-family: Arial, sans-serif;
+            color: var(--dark);
         }
-
         .navbar {
-            background: #ffffff;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
         }
-
         .brand {
-            color: #2563eb;
-            font-weight: bold;
             font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
         }
-
-        .hero {
-            background: linear-gradient(120deg, #1d4ed8, #2563eb);
+        .brand i {
+            background: var(--primary);
             color: white;
-            padding: 55px 0;
+            padding: 8px;
+            border-radius: 9px;
         }
-
+        .nav-link {
+            color: #536078;
+            font-weight: 600;
+        }
+        .page-header {
+            background: linear-gradient(120deg, #2049c9, #3978f5);
+            padding: 45px 0;
+            color: white;
+        }
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 34px;
+        }
         .search-box {
             background: white;
-            padding: 20px;
             border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .1);
         }
-
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-primary-custom:hover {
+            background: #173db5;
+            color: white;
+        }
+        .content-area {
+            padding: 35px 0 60px;
+        }
+        .filter-card,
         .job-card {
             background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 22px;
-            transition: .2s;
-            height: 100%;
+            border: 1px solid var(--border);
+            border-radius: 13px;
         }
-
+        .filter-card {
+            padding: 23px;
+            position: sticky;
+            top: 20px;
+        }
+        .filter-title {
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .filter-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+        .form-control,
+        .form-select {
+            border: 1px solid #dfe5ef;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+        }
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(36, 87, 230, .1);
+        }
+        .job-card {
+            padding: 22px;
+            margin-bottom: 16px;
+            transition: .2s;
+        }
         .job-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+            box-shadow: 0 8px 25px rgba(30, 50, 90, .07);
         }
-
-        .job-title {
-            pointer-events: auto;
+        .company-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #edf2ff;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            flex-shrink: 0;
         }
-
         .job-title {
-            color: #1d4ed8;
-            font-weight: 700;
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 800;
             text-decoration: none;
-            cursor: pointer;
         }
-
         .job-title:hover {
-            color: #1e40af;
-            text-decoration: underline;
+            color: var(--primary);
         }
-
-        .job-title-link {
-            color: #1d4ed8;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
+        .job-company {
+            color: var(--muted);
+            font-size: 13px;
         }
-
-        .job-title-link:hover {
-            text-decoration: underline;
-        }
-
-        .job-info {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .job-description {
-            color: #475569;
-            min-height: 45px;
-        }
-
         .job-meta {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 10px;
+            gap: 17px;
+            color: #65738a;
+            font-size: 13px;
+            margin-top: 17px;
+        }
+        .job-meta i {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+        .job-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #edf2ff;
+            color: #2457e6;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 3px 3px 0 0;
+        }
+        .salary {
+            color: #15945b;
+            font-weight: 800;
             font-size: 14px;
         }
-
-        .separator {
-            color: #999;
+        .save-btn {
+            border: 1px solid #dce3ef;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #536078;
         }
-
-        .btn-primary {
-            background: #2563eb;
-            border-color: #2563eb;
+        .save-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
         }
-
-        .btn-save {
-            background: #fff;
-            border: 1px solid #2563eb;
-            color: #2563eb;
+        .result-count {
+            color: var(--muted);
+            font-size: 14px;
         }
-
-        .btn-save:hover {
-            background: #eff6ff;
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 55px 20px;
+            text-align: center;
         }
-
-        .btn-save.saved {
-            background: #2563eb;
+        .empty-state i {
+            font-size: 45px;
+            color: #9aa8bd;
+        }
+        .pagination button {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 8px 13px;
+            border-radius: 7px;
+            margin: 3px;
+        }
+        .pagination button.active {
+            background: var(--primary);
             color: white;
+        }
+        footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        @media(max-width: 767px) {
+            .search-box {
+                flex-direction: column;
+            }
+            .search-box button {
+                width: 100%;
+            }
+            .page-header h1 {
+                font-size: 27px;
+            }
+            .filter-card {
+                position: static;
+                margin-bottom: 20px;
+            }
         }
     </style>
 </head>
-
 <body>
-
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg shadow-sm">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand brand" href="/">JobPortal</a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <a href="/" class="brand">
+                <i class="bi bi-briefcase-fill"></i>
+                JobPortal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarMenu">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/jobs/">Find Jobs</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/applications/">My Applications</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-outline-primary ms-lg-3" href="/login/">Login</a>
-                    </li>
-                </ul>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/jobs/" class="nav-link">Find Jobs</a>
+                    <a href="/candidate-dashboard/" class="nav-link">Dashboard</a>
+                    <a href="/login/" class="btn btn-primary-custom ms-lg-2">
+                        Login
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container text-center">
-            <h1 class="fw-bold">Find Your Dream Job</h1>
-            <p class="mb-4">Explore job opportunities and take the next step in your career.</p>
-
-            <div class="search-box text-start">
-                <div class="row g-3">
-                    <div class="col-md-9">
-                        <input type="text" id="searchInput" class="form-control form-control-lg"
-                            placeholder="Search by job title, company or location">
-                    </div>
-                    <div class="col-md-3">
-                        <button class="btn btn-primary btn-lg w-100" onclick="searchJobs()">
-                            <i class="bi bi-search"></i> Search Jobs
+    <!-- HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find Your Dream Job</h1>
+            <p class="mb-0 text-white-50">
+                Explore opportunities and take the next step in your career.
+            </p>
+            <form id="searchForm" class="search-box">
+                <input type="text" id="searchInput" placeholder="Job title, company or keyword">
+                <input type="text" id="locationInput" placeholder="Location">
+                <button class="btn-primary-custom" type="submit">
+                    <i class="bi bi-search"></i> Search Jobs
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- MAIN CONTENT -->
+    <main class="content-area">
+        <div class="container">
+            <div class="row g-4">
+                <!-- FILTER SIDEBAR -->
+                <div class="col-lg-3">
+                    <div class="filter-card">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5 class="filter-title mb-0">
+                                <i class="bi bi-sliders"></i> Filters
+                            </h5>
+                            <button type="button" id="clearFilters" class="btn btn-sm btn-link text-decoration-none">
+                                Clear All
+                            </button>
+                        </div>
+                        <div class="mb-4">
+                            <label class="filter-label">Job Category</label>
+                            <select id="categoryFilter" class="form-select">
+                                <option value="">All Categories</option>
+                                <option value="software">Software Development</option>
+                                <option value="data">Data & Analytics</option>
+                                <option value="design">Design</option>
+                                <option value="hr">Human Resources</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="filter-label">Job Type</label>
+                            <select id="jobTypeFilter" class="form-select">
+                                <option value="">All Types</option>
+                                <option value="full_time">Full Time</option>
+                                <option value="part_time">Part Time</option>
+                                <option value="internship">Internship</option>
+                                <option value="contract">Contract</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="filter-label">Minimum Salary</label>
+                            <input type="number" id="minSalary" class="form-control" placeholder="Minimum salary">
+                        </div>
+                        <div class="mb-4">
+                            <label class="filter-label">Maximum Salary</label>
+                            <input type="number" id="maxSalary" class="form-control" placeholder="Maximum salary">
+                        </div>
+                        <div class="mb-4">
+                            <label class="filter-label">Sort By</label>
+                            <select id="sortFilter" class="form-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="salary_high">Highest Salary</option>
+                                <option value="salary_low">Lowest Salary</option>
+                            </select>
+                        </div>
+                        <button type="button" id="applyFilters" class="btn-primary-custom w-100">
+                            Apply Filters
                         </button>
+                    </div>
+                </div>
+                <!-- JOB RESULTS -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1">Available Jobs</h4>
+                            <p class="result-count mb-0" id="resultCount">
+                                Loading jobs...
+                            </p>
+                        </div>
+                        <span class="badge text-bg-light p-2">
+                            <i class="bi bi-briefcase"></i> Job Opportunities
+                        </span>
+                    </div>
+                    <div id="jobResults"></div>
+                    <div id="pagination" class="pagination justify-content-center mt-4">
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-    <!-- Jobs -->
-    <section class="container py-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h3 class="fw-bold mb-1">Latest Jobs</h3>
-                <p class="text-secondary mb-0">
-                    Explore available opportunities
-                </p>
-            </div>
-            <span class="badge text-bg-primary fs-6" id="jobCount">
-                0 Jobs
-            </span>
-        </div>
-
-        <div id="message" class="text-center text-secondary py-4">
-            Loading jobs...
-        </div>
-        <div class="row g-4" id="jobsContainer"></div>
-
-        <!-- Pagination -->
-        <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
-            <button id="prevPage" class="btn btn-outline-primary" disabled>
-                Previous
-            </button>
-            <span id="pageInfo" class="fw-bold">Page 1</span>
-            <button id="nextPage" class="btn btn-outline-primary" disabled>
-                Next
-            </button>
-        </div>
-    </section>
-
-    <footer class="bg-dark text-white text-center py-4">
-        <p class="mb-0">© 2026 JobPortal. All rights reserved.</p>
+    </main>
+    <footer>
+        © <span id="year"></span> JobPortal. All Rights Reserved.
     </footer>
-
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        let allJobs = [];
+        const API_URL = '/api/jobs/list/';
         let currentPage = 1;
-        let nextPageUrl = null;
-        let previousPageUrl = null;
-
-        const token = localStorage.getItem("access_token");
-        let savedJobsMap = {};
-
-        // LOAD SAVED JOBS
-        async function loadSavedJobs() {
-            if (!token) return;
-
+        let totalPages = 1;
+        const results = document.getElementById('jobResults');
+        const resultCount = document.getElementById('resultCount');
+        const pagination = document.getElementById('pagination');
+        // GET FILTER VALUES
+        function getFilters() {
+            return {
+                search: document.getElementById('searchInput').value.trim(),
+                location: document.getElementById('locationInput').value.trim(),
+                category: document.getElementById('categoryFilter').value,
+                job_type: document.getElementById('jobTypeFilter').value,
+                min_salary: document.getElementById('minSalary').value,
+                max_salary: document.getElementById('maxSalary').value,
+                sort: document.getElementById('sortFilter').value
+            };
+        }
+        // LOAD JOBS
+        async function loadJobs(page = 1) {
+            currentPage = page;
+            results.innerHTML = `
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2 text-secondary">Loading jobs...</p>
+            </div>
+        `;
+            const filters = getFilters();
+            const params = new URLSearchParams();
+            Object.entries(filters).forEach(([key, value]) => {
+                if (value !== '') {
+                    params.append(key, value);
+                }
+            });
+            params.append('page', currentPage);
             try {
-                const response = await fetch("/api/jobs/my-saved-jobs/", {
-                    headers: {
-                        "Authorization": "Bearer " + token
-                    }
-                });
-
-                if (!response.ok) return;
-
+                const response = await fetch(
+                    `${API_URL}?${params.toString()}`
+                );
+                if (!response.ok) {
+                    throw new Error('Unable to load jobs.');
+                }
                 const data = await response.json();
-
-                const savedJobs = Array.isArray(data)
+                // Supports normal Django REST Framework pagination
+                const jobs = Array.isArray(data)
                     ? data
-                    : (data.results || []);
-
-                savedJobsMap = {};
-
-                savedJobs.forEach(item => {
-                    const jobId = typeof item.job === "object"
-                        ? item.job.id
-                        : item.job;
-
-                    savedJobsMap[jobId] = item.id;
-                });
-
-            } catch (error) {
-                console.error("Saved jobs error:", error);
+                    : (data.results || data.jobs || []);
+                const total = Array.isArray(data)
+                    ? jobs.length
+                    : (data.count ?? jobs.length);
+                totalPages = Array.isArray(data)
+                    ? 1
+                    : Math.max(1, Math.ceil(total / jobs.length || 1));
+                // If DRF uses page_size=5, this count-based
+                // calculation gives the number of pages.
+                if (!Array.isArray(data) && data.count !== undefined) {
+                    const pageSize = jobs.length || 5;
+                    totalPages = Math.max(1, Math.ceil(data.count / pageSize));
+                }
+                resultCount.textContent = `${total} jobs found`;
+                displayJobs(jobs);
+                displayPagination();
+            }
+            catch (error) {
+                results.innerHTML = `
+                <div class="alert alert-danger">
+                    ${escapeHTML(error.message)}
+                    Please check the jobs API endpoint.
+                </div>
+            `;
             }
         }
-
-        // SAVE JOB
-        async function saveJob(jobId, button) {
-            if (!token) {
-                alert("Please login to save jobs.");
-                window.location.href = "/login/";
+        // DISPLAY JOB CARDS
+        function displayJobs(jobs) {
+            if (!jobs.length) {
+                results.innerHTML = `
+                <div class="empty-state">
+                    <i class="bi bi-search"></i>
+                    <h5 class="fw-bold mt-3">No Jobs Found</h5>
+                    <p class="text-secondary">
+                        Try changing your search or filters.
+                    </p>
+                    <button class="btn-primary-custom"
+                            onclick="resetFilters()">
+                        Clear Filters
+                    </button>
+                </div>
+            `;
                 return;
             }
-
+            results.innerHTML = jobs.map(job => {
+                const id = job.id;
+                const title = job.title || 'Job Opportunity';
+                const company = job.company_name || 'Company';
+                const location = job.location || 'Location not specified';
+                const salary = job.salary || 'Not disclosed';
+                const category = job.category || 'General';
+                const description = job.description || '';
+                const vacancies = job.vacancies ?? 'Not specified';
+                return `
+                <div class="job-card">
+                    <div class="d-flex justify-content-between gap-3">
+                        <div class="d-flex gap-3">
+                            <div class="company-logo">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div>
+                                <a href="/job-detail/${id}/"
+                                   class="job-title">
+                                    ${escapeHTML(title)}
+                                </a>
+                                <div class="job-company mt-1">
+                                    ${escapeHTML(company)}
+                                </div>
+                            </div>
+                        </div>
+                        <button class="save-btn align-self-start"
+                                onclick="saveJob(${Number(id)})"
+                                title="Save job">
+                            <i class="bi bi-bookmark"></i>
+                        </button>
+                    </div>
+                    <div class="job-meta">
+                        <span>
+                            <i class="bi bi-geo-alt"></i>
+                            ${escapeHTML(location)}
+                        </span>
+                        <span>
+                            <i class="bi bi-cash"></i>
+                            ${escapeHTML(String(salary))}
+                        </span>
+                        <span>
+                            <i class="bi bi-people"></i>
+                            ${escapeHTML(String(vacancies))} Vacancies
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="job-tag">
+                            ${escapeHTML(category)}
+                        </span>
+                    </div>
+                    <p class="text-secondary small mt-3 mb-3">
+                        ${escapeHTML(description.slice(0, 150))}
+                        ${description.length > 150 ? '...' : ''}
+                    </p>
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-2">
+                        <span class="salary">
+                            <i class="bi bi-wallet2"></i>
+                            ${escapeHTML(String(salary))}
+                        </span>
+                        <a href="/job-detail/${id}/"
+                           class="btn btn-primary-custom btn-sm">
+                            View Details
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+        // PAGINATION
+        function displayPagination() {
+            pagination.innerHTML = '';
+            if (totalPages <= 1) return;
+            const previous = document.createElement('button');
+            previous.textContent = 'Previous';
+            previous.disabled = currentPage <= 1;
+            previous.onclick = () => loadJobs(currentPage - 1);
+            pagination.appendChild(previous);
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.textContent = i;
+                if (i === currentPage) {
+                    button.classList.add('active');
+                }
+                button.onclick = () => loadJobs(i);
+                pagination.appendChild(button);
+            }
+            const next = document.createElement('button');
+            next.textContent = 'Next';
+            next.disabled = currentPage >= totalPages;
+            next.onclick = () => loadJobs(currentPage + 1);
+            pagination.appendChild(next);
+        }
+        // SEARCH
+        document.getElementById('searchForm')
+            .addEventListener('submit', function (event) {
+                event.preventDefault();
+                loadJobs(1);
+            });
+        // APPLY FILTERS
+        document.getElementById('applyFilters')
+            .addEventListener('click', () => loadJobs(1));
+        // CLEAR FILTERS
+        document.getElementById('clearFilters')
+            .addEventListener('click', resetFilters);
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('locationInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('jobTypeFilter').value = '';
+            document.getElementById('minSalary').value = '';
+            document.getElementById('maxSalary').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            loadJobs(1);
+        }
+        async function saveJob(jobId) {
+            const token = localStorage.getItem('access_token');
+            if (!token) {
+                window.location.href =
+                    '/login/?next=' + encodeURIComponent('/jobs/');
+                return;
+            }
             try {
-                const response = await fetch("/api/jobs/save-job/", {
-                    method: "POST",
+                const response = await fetch('/api/jobs/save-job/', {
+                    method: 'POST',
                     headers: {
-                        "Authorization": "Bearer " + token,
-                        "Content-Type": "application/json"
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
                     },
                     body: JSON.stringify({
                         job: jobId
                     })
                 });
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        data.detail || data.message || "Unable to save job."
-                    );
-                }
-
-                savedJobsMap[jobId] = data.id;
-
-                button.innerHTML =
-                    '<i class="bi bi-bookmark-fill"></i> Saved';
-
-                button.classList.add("saved");
-
-                alert("Job saved successfully!");
-
-            } catch (error) {
-                alert(error.message);
-            }
-        }
-
-        // REMOVE SAVED JOB
-        async function removeSavedJob(jobId, button) {
-            const savedJobId = savedJobsMap[jobId];
-
-            if (!savedJobId) return;
-
-            try {
-                const response = await fetch(
-                    `/api/jobs/unsave-job/${savedJobId}/`,
-                    {
-                        method: "DELETE",
-                        headers: {
-                            "Authorization": "Bearer " + token
-                        }
-                    }
-                );
-
-                if (!response.ok && response.status !== 204) {
-                    throw new Error("Unable to remove job.");
-                }
-
-                delete savedJobsMap[jobId];
-
-                button.innerHTML =
-                    '<i class="bi bi-bookmark"></i> Save Job';
-
-                button.classList.remove("saved");
-
-                alert("Job removed from saved jobs!");
-
-            } catch (error) {
-                alert(error.message);
-            }
-        }
-
-        // LOAD JOBS WITH PAGINATION
-        async function loadJobs(url = null) {
-            const message = document.getElementById("message");
-            const container = document.getElementById("jobsContainer");
-
-            if (!url) {
-                const params = new URLSearchParams(window.location.search);
-                const category = params.get("category");
-
-                url = category
-                    ? `/api/jobs/list/?category=${encodeURIComponent(category)}`
-                    : "/api/jobs/list/";
-            }
-
-            message.textContent = "Loading jobs...";
-
-            try {
-                const response = await fetch(url);
-
-                if (!response.ok) {
-                    throw new Error("Unable to load jobs.");
-                }
-
-                const data = await response.json();
-
-                allJobs = Array.isArray(data)
-                    ? data
-                    : (data.results || []);
-
-                nextPageUrl = Array.isArray(data) ? null : data.next;
-                previousPageUrl = Array.isArray(data) ? null : data.previous;
-
-                displayJobs(allJobs);
-
-                document.getElementById("jobCount").textContent =
-                    `${data.count ?? allJobs.length} Jobs`;
-
-                document.getElementById("prevPage").disabled =
-                    !previousPageUrl;
-
-                document.getElementById("nextPage").disabled =
-                    !nextPageUrl;
-
-                document.getElementById("pageInfo").textContent =
-                    `Page ${currentPage}`;
-
-            } catch (error) {
-                message.textContent = error.message;
-                container.innerHTML = "";
-            }
-        }
-
-        // NEXT PAGE
-        document.getElementById("nextPage").addEventListener("click", function () {
-            if (nextPageUrl) {
-                currentPage++;
-                loadJobs(nextPageUrl);
-            }
-        });
-
-        // PREVIOUS PAGE
-        document.getElementById("prevPage").addEventListener("click", function () {
-            if (previousPageUrl) {
-                currentPage--;
-                loadJobs(previousPageUrl);
-            }
-        });
-
-        // DISPLAY JOBS
-        function displayJobs(jobs) {
-            const container = document.getElementById("jobsContainer");
-            const message = document.getElementById("message");
-
-            container.innerHTML = "";
-
-            if (jobs.length === 0) {
-                message.textContent = "No jobs found.";
-                return;
-            }
-
-            message.textContent = "";
-
-            jobs.forEach(job => {
-                const card = document.createElement("div");
-
-                card.className = "col-md-6 col-lg-4";
-
-                const title = job.title || "Untitled Job";
-                const location = job.location || "Location not specified";
-                const jobType = job.job_type || "Not specified";
-                const salary = job.salary || "Not specified";
-
-                const description =
-                    job.description || "No description available.";
-
-                card.innerHTML = `
-                <div class="job-card">
-
-                    <h5 class="job-title"></h5>
-
-                    <div class="job-meta">
-                        <span class="location"></span>
-                        <span class="separator">·</span>
-                        <span class="job-type"></span>
-                        <span class="separator">·</span>
-                        <span>Salary: <span class="salary"></span></span>
-                    </div>
-
-                    <p class="job-info mb-2">
-                        <i class="bi bi-people"></i>
-                        <strong>Vacancies:</strong>
-                        <span class="vacancies"></span>
-                    </p>
-
-                    <p class="job-info mb-2">
-                        <i class="bi bi-tools"></i>
-                        <strong>Required Skills:</strong>
-                        <span class="required-skills"></span>
-                    </p>
-
-                    <p class="job-description"></p>
-
-                    <div class="d-flex gap-2 mt-3">
-
-                        <button class="btn btn-primary flex-grow-1 details-btn">
-                            <i class="bi bi-eye"></i> View Details
-                        </button>
-
-                        <button class="btn btn-save save-btn">
-                            <i class="bi bi-bookmark"></i> Save Job
-                        </button>
-
-                    </div>
-                </div>
-            `;
-
-                // CLICKABLE JOB TITLE
-                const jobTitle = card.querySelector(".job-title");
-
-                if (job.id !== undefined && job.id !== null) {
-                    const titleLink = document.createElement("a");
-
-                    titleLink.href = `/job-detail/${job.id}/`;
-                    titleLink.textContent = title;
-                    titleLink.className = "job-title-link";
-
-                    jobTitle.appendChild(titleLink);
+                if (response.ok) {
+                    alert('Job saved successfully!');
                 } else {
-                    jobTitle.textContent = title;
-                    console.error("Job ID is missing:", job);
+                    const data = await response.json();
+                    alert(data.detail || 'Unable to save job.');
                 }
-
-                // JOB INFORMATION
-                card.querySelector(".location").textContent = location;
-
-                card.querySelector(".job-type").textContent = jobType;
-
-                card.querySelector(".salary").textContent = salary;
-
-                card.querySelector(".vacancies").textContent =
-                    job.vacancies || 1;
-
-                card.querySelector(".required-skills").textContent =
-                    job.required_skills || "Not specified";
-
-                card.querySelector(".job-description").textContent =
-                    description.length > 100
-                        ? description.substring(0, 100) + "..."
-                        : description;
-
-                // VIEW JOB DETAILS - PUBLIC ACCESS
-                card.querySelector(".details-btn").addEventListener("click", function () {
-                    if (job.id === undefined || job.id === null) {
-                        alert("Job ID not found.");
-                        return;
-                    }
-
-                    window.location.href = `/job-detail/${job.id}/`;
-                });
-
-                // SAVE BUTTON
-                const saveButton = card.querySelector(".save-btn");
-
-                if (!token) {
-                    saveButton.addEventListener("click", function () {
-                        alert("Please login to save jobs.");
-                        window.location.href = "/login/";
-                    });
-                } else {
-                    if (savedJobsMap[job.id]) {
-                        saveButton.innerHTML =
-                            '<i class="bi bi-bookmark-fill"></i> Saved';
-
-                        saveButton.classList.add("saved");
-                    }
-
-                    saveButton.addEventListener("click", function () {
-                        if (savedJobsMap[job.id]) {
-                            removeSavedJob(job.id, saveButton);
-                        } else {
-                            saveJob(job.id, saveButton);
-                        }
-                    });
-                }
-
-                container.appendChild(card);
-            });
+            } catch (error) {
+                alert('Something went wrong.');
+            }
         }
-
-        // SEARCH JOBS
-        function searchJobs() {
-            const keyword = document
-                .getElementById("searchInput")
-                .value.trim()
-                .toLowerCase();
-
-            const filteredJobs = allJobs.filter(job => {
-                const searchableText = [
-                    job.title,
-                    job.location,
-                    job.job_type,
-                    job.company_name,
-                    job.description,
-                    job.required_skills
-                ].join(" ").toLowerCase();
-
-                return searchableText.includes(keyword);
-            });
-
-            displayJobs(filteredJobs);
+        // PREVENT HTML INJECTION IN JOB DATA
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[character]);
         }
-
-        // SEARCH INPUT
-        document
-            .getElementById("searchInput")
-            .addEventListener("input", searchJobs);
-
-        // INITIALIZE PAGE
-        async function initializeJobsPage() {
-            await loadSavedJobs();
-            await loadJobs();
-        }
-
-        initializeJobsPage();
-
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+        // INITIAL LOAD
+        loadJobs(1);
     </script>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

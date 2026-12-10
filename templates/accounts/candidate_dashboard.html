@@ -1,215 +1,1391 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Candidate Dashboard | JobPortal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
     <style>
-        body {
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-            color: #1e293b;
+        * {
+            box-sizing: border-box;
         }
-
+        body {
+            margin: 0;
+            background: #f0f2ff;
+            font-family: Arial, sans-serif;
+            color: #20243a;
+        }
+        /* SIDEBAR */
         .sidebar {
-            width: 250px;
+            width: 245px;
             min-height: 100vh;
-            background: #101827;
+            background: #111318;
             position: fixed;
             top: 0;
             left: 0;
-            padding: 25px 15px;
+            padding: 25px 16px;
             color: white;
+            z-index: 1000;
         }
-
         .brand {
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 800;
             color: white;
             text-decoration: none;
             display: block;
-            padding: 0 12px 30px;
+            padding: 0 12px 35px;
         }
-
-        .sidebar a {
-            display: block;
-            color: #cbd5e1;
+        .brand i {
+            color: #70a1ff;
+            margin-right: 8px;
+        }
+        .sidebar a:not(.brand) {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #aeb5c5;
             text-decoration: none;
             padding: 13px 15px;
-            border-radius: 8px;
-            margin-bottom: 7px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
         }
-
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #2563eb;
+        .sidebar a:not(.brand) i {
+            font-size: 17px;
+        }
+        .sidebar a:not(.brand):hover,
+        .sidebar a:not(.brand).active {
+            background: linear-gradient(110deg, #315edc, #1645a7);
             color: white;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, .2);
         }
-
-        .sidebar a i {
-            margin-right: 10px;
-        }
-
+        /* MAIN CONTENT */
         .main-content {
-            margin-left: 250px;
-            padding: 30px;
+            margin-left: 245px;
+            padding: 25px 30px;
+            min-height: 100vh;
         }
-
+        /* TOPBAR */
         .topbar {
-            background: white;
-            padding: 18px 22px;
-            border-radius: 12px;
-            margin-bottom: 28px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+            background: transparent;
+            padding: 5px 0 25px;
+            margin-bottom: 15px;
+            border-radius: 0;
+            box-shadow: none;
+            gap: 20px;
         }
-
-        .stat-card,
-        .content-card {
-            background: white;
-            border: none;
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, .04);
-        }
-
-        .stat-icon {
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #eff6ff;
-            color: #2563eb;
-            border-radius: 10px;
+        .topbar h4 {
             font-size: 23px;
+            color: #20243a;
         }
-
-        .stat-number {
-            font-size: 28px;
-            font-weight: 800;
-            margin-top: 15px;
+        .topbar small {
+            color: #858ba0 !important;
         }
-
+        .topbar-search {
+            max-width: 360px;
+            width: 100%;
+            position: relative;
+        }
+        .topbar-search i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9299a9;
+        }
+        .topbar-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: white;
+            padding: 13px 15px 13px 42px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(40, 50, 90, .04);
+            font-size: 13px;
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .topbar-icon {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            color: #53617c;
+            font-size: 18px;
+        }
         .profile-avatar {
-            width: 75px;
-            height: 75px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background: #dbeafe;
-            color: #2563eb;
+            background: #dce8ff;
+            color: #2863dc;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
+            font-size: 23px;
+            overflow: hidden;
         }
-
+        /* SECTIONS */
         .section {
             display: none;
         }
-
         .section.active {
             display: block;
         }
-
-        .btn-primary {
-            background: #2563eb;
-            border-color: #2563eb;
+        .section-heading {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 22px;
         }
-
-        .job-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 22px;
-            height: 100%;
+        /* DASHBOARD STATISTICS */
+        .stat-card {
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 135px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 7px 18px rgba(35, 45, 100, .09);
             transition: .2s;
         }
-
-        .job-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .07);
+        .stat-card:hover {
+            transform: translateY(-4px);
         }
-
-        .job-title {
-            color: #2563eb;
+        .stat-card:nth-child(1),
+        .stat-blue {
+            background: linear-gradient(120deg, #80a9fa, #2863e8);
+        }
+        .stat-orange {
+            background: linear-gradient(120deg, #ffae83, #f05b13);
+        }
+        .stat-green {
+            background: linear-gradient(120deg, #8cdbad, #159b58);
+        }
+        .stat-purple {
+            background: linear-gradient(120deg, #aaa1fa, #5945dc);
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .22);
+            color: white;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0 0 5px;
+            color: white;
+        }
+        .stat-card p {
+            color: rgba(255, 255, 255, .92) !important;
+            font-size: 13px;
+            margin: 0;
+        }
+        /* GENERAL CARDS */
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: 0 4px 18px rgba(40, 50, 90, .045);
+        }
+        .dashboard-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 4px 18px rgba(40, 50, 90, .045);
+        }
+        .panel-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+        /* CANDIDATE PROFILE PAGE */
+        .profile-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        .profile-page-header h4 {
+            font-size: 25px;
             font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
         }
-
-        .job-info {
+        .profile-page-header p {
             color: #64748b;
             font-size: 14px;
+            margin: 0;
         }
-
+        .profile-header-icon {
+            width: 48px;
+            height: 48px;
+            background: #e8f0ff;
+            color: #2563eb;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+        /* MAIN CARD */
+        .profile-main-card {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+        }
+        /* PROFILE BANNER */
+        .profile-banner {
+            position: relative;
+            overflow: hidden;
+            min-height: 230px;
+            padding: 30px 35px;
+            border-radius: 17px;
+            background: linear-gradient(115deg,
+                    #dceaff,
+                    #c7ddff,
+                    #72aaff);
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .profile-banner::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            right: 15%;
+            top: -300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .profile-banner-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .profile-image-wrapper {
+            width: 145px;
+            height: 145px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 7px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(37, 99, 235, 0.15);
+        }
+        .profile-main-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile-default-avatar {
+            width: 100%;
+            height: 100%;
+            background: #e8f1ff;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 85px;
+        }
+        .profile-banner-info h2 {
+            color: #14243d;
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .profile-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1765f5;
+            color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .profile-banner-info p {
+            color: #475569;
+            font-size: 16px;
+            margin: 12px 0 0;
+        }
+        .profile-banner-decoration {
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(37, 99, 235, 0.35);
+            display: flex;
+            align-items: center;
+            font-size: 100px;
+        }
+        .profile-banner-decoration .bi-search {
+            font-size: 75px;
+            margin-left: -20px;
+        }
+        /* PROFILE INFORMATION */
+        .profile-information-card {
+            padding: 5px 5px 0;
+        }
+        .profile-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .profile-section-heading>span {
+            width: 7px;
+            height: 30px;
+            border-radius: 10px;
+            background: #2563eb;
+        }
+        .profile-section-heading h5 {
+            color: #17243a;
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .profile-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .profile-detail-item {
+            min-width: 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.25s ease;
+        }
+        .profile-detail-item:hover {
+            border-color: #93baff;
+            background: #f8fbff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.06);
+        }
+        .profile-detail-icon {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            background: #e7f0ff;
+            color: #2165e9;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+        }
+        .profile-detail-item label {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .profile-detail-item p {
+            color: #17243a;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+        /* PROFILE FOOTER */
+        .profile-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-top: 1px solid #e9edf4;
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+        .profile-edit-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 13px;
+            background: #2163ed;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        .profile-edit-button:hover {
+            background: #164fc9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+        }
+        .profile-status {
+            color: #15945b;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-status i {
+            font-size: 21px;
+        }
+        /* EDIT PROFILE */
+        .profile-edit-card {
+            padding: 15px 5px 5px;
+        }
+        .profile-edit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .profile-form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .profile-form-group label {
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .profile-form-group .form-control {
+            min-height: 46px;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            padding: 10px 13px;
+        }
+        .profile-form-group .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+        .profile-form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .profile-save-button,
+        .profile-cancel-button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-save-button {
+            background: #16a36a;
+            color: #ffffff;
+        }
+        .profile-save-button:hover {
+            background: #128354;
+        }
+        .profile-cancel-button {
+            background: #e9edf3;
+            color: #334155;
+        }
+        .profile-cancel-button:hover {
+            background: #dce3ed;
+        }
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+            .profile-banner-decoration {
+                display: none;
+            }
+            .profile-banner {
+                min-height: 200px;
+            }
+        }
+        @media (max-width: 650px) {
+            .profile-main-card {
+                padding: 14px;
+            }
+            .profile-banner {
+                padding: 25px 15px;
+            }
+            .profile-banner-content {
+                gap: 16px;
+            }
+            .profile-image-wrapper {
+                width: 95px;
+                height: 95px;
+            }
+            .profile-default-avatar {
+                font-size: 55px;
+            }
+            .profile-banner-info h2 {
+                font-size: 25px;
+            }
+            .profile-banner-info p {
+                font-size: 13px;
+            }
+            .profile-role-badge {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+            .profile-details-grid,
+            .profile-edit-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-detail-item {
+                min-height: 85px;
+                padding: 13px;
+            }
+            .profile-detail-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 23px;
+            }
+            .profile-detail-item p {
+                font-size: 15px;
+            }
+            .profile-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .profile-form-group.full-width {
+                grid-column: auto;
+            }
+            .profile-page-header h4 {
+                font-size: 21px;
+            }
+        }
+        /* APPLICATION STATUS */
+        .status-chart-row {
+            margin-bottom: 17px;
+        }
+        .status-chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+        .status-track {
+            width: 100%;
+            height: 9px;
+            background: #edf0f8;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .status-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+        .status-fill.pending {
+            background: #f6a34a;
+        }
+        .status-fill.shortlisted {
+            background: #4385ed;
+        }
+        .status-fill.accepted {
+            background: #26ae70;
+        }
+        .status-fill.rejected {
+            background: #e75b65;
+        }
+        /* ACTIVITY SUMMARY */
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-item span {
+            color: #778096;
+            font-size: 13px;
+        }
+        .activity-item strong {
+            font-size: 15px;
+        }
+        /* RECOMMENDED JOB CARDS */
+        .recommended-job-card {
+            background: #ffffff;
+            border: 1px solid #e9eaf2;
+            border-radius: 16px;
+            padding: 22px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        .recommended-job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: #c7d2fe;
+        }
+        .company-icon {
+            width: 45px;
+            height: 45px;
+            background: #eef2ff;
+            color: #4f46e5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+        .job-type-badge {
+            background: #ecfdf5;
+            color: #059669;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .job-title {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .job-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .job-info i {
+            color: #6366f1;
+            margin-right: 6px;
+        }
+        .job-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .recommended-job-card .btn {
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 12px;
+        }
+        /* JOB CARDS */
+        .job-card {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 15px;
+            padding: 20px;
+            height: 100%;
+            transition: .25s;
+            box-shadow: 0 3px 12px rgba(30, 40, 80, .035);
+        }
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(30, 40, 80, .09);
+        }
+        .job-card .btn-primary {
+            background: #3268e8;
+            border: none;
+            border-radius: 8px;
+        }
+        /* APPLICATIONS, SAVED JOBS, INTERVIEWS */
+        .card {
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .card-body {
+            padding: 21px;
+        }
         .status-badge {
             display: inline-block;
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 7px 13px;
+            border-radius: 20px;
             font-size: 12px;
             font-weight: 700;
         }
-
+        /* SHARED APPLICATION STATUS COLORS */
         .status-accepted {
-            background: #198754 !important;
-            color: white !important;
+            background: #d1fae5 !important;
+            color: #047857 !important;
         }
-
         .status-shortlisted {
-            background: #0d6efd !important;
-            color: white !important;
+            background: #ede9fe !important;
+            color: #6d28d9 !important;
         }
-
         .status-rejected {
-            background: #dc3545 !important;
-            color: white !important;
+            background: #fee2e2 !important;
+            color: #dc2626 !important;
         }
-
         .status-review {
-            background: #6f42c1 !important;
-            color: white !important;
+            background: #eee5ff !important;
+            color: #7544c7 !important;
         }
-
         .status-pending {
-            background: #f7923f !important;
-            color: white !important;
+            background: #fef3c7 !important;
+            color: #b45309 !important;
         }
-
+        .status-applied {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .status-interview {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .status-default {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        /* BUTTONS */
+        .btn-primary {
+            background: #3268e8;
+            border-color: #3268e8;
+        }
+        .btn-primary:hover {
+            background: #2456ca;
+            border-color: #2456ca;
+        }
+        /* PROFILE FORM */
+        .form-control {
+            border-radius: 9px;
+            padding: 11px 13px;
+            border-color: #e2e6ef;
+        }
+        .form-control:focus {
+            border-color: #6c91ed;
+            box-shadow: 0 0 0 3px rgba(50, 104, 232, .1);
+        }
+        /* MY APPLICATIONS DESIGN */
+        .applications-card {
+            background: #ffffff;
+            border: 1px solid #e8eaf0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+        .application-count {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .applications-table {
+            min-width: 750px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .applications-table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 17px 15px;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+        .applications-table tbody td {
+            padding: 18px 15px;
+            color: #475569;
+            font-size: 13px;
+            border-bottom: 1px solid #edf0f5;
+            vertical-align: middle;
+        }
+        .applications-table tbody tr {
+            transition: background 0.2s ease;
+        }
+        .applications-table tbody tr:hover {
+            background: #f8faff;
+        }
+        .applications-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .application-job-title {
+            color: #1e293b;
+            font-weight: 700;
+            min-width: 150px;
+        }
+        .application-company {
+            color: #475569;
+            font-weight: 500;
+            min-width: 120px;
+        }
+        .application-date {
+            white-space: nowrap;
+            color: #64748b;
+        }
+        .application-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        /* SAVED JOBS DESIGN */
+        .saved-jobs-count {
+            background: #e0f7fa;
+            color: #0891b2;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .saved-job-card {
+            background: #ffffff;
+            border: 1px solid #e8edf3;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+        .saved-job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: #cbd5e1;
+        }
+        .saved-job-content {
+            padding: 20px;
+        }
+        .saved-job-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .saved-company-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+        .saved-job-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 6px;
+        }
+        .saved-job-company {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+        .saved-job-type {
+            background: #e0f7fa;
+            color: #0891b2;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .saved-job-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .saved-job-details i {
+            color: #6366f1;
+            margin-right: 5px;
+        }
+        .saved-job-date {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .saved-job-footer {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #edf0f5;
+        }
+        .saved-job-footer button {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            padding: 13px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        .saved-job-footer button:hover {
+            background: #f8fafc;
+        }
+        .saved-job-footer .saved-action {
+            color: #059669;
+            border-right: 1px solid #edf0f5;
+        }
+        .saved-job-footer .details-action {
+            color: #334155;
+        }
+        .saved-job-footer .remove-action {
+            color: #dc2626;
+            border-left: 1px solid #edf0f5;
+        }
+        /* MY INTERVIEWS DESIGN */
+        .interview-count {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .interview-card {
+            background: #ffffff;
+            border: 1px solid #e8edf3;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+        }
+        .interview-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: #c7d2fe;
+        }
+        .interview-card-body {
+            padding: 22px;
+        }
+        .interview-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+        .interview-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+        .interview-job-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .interview-company {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+        .interview-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-transform: capitalize;
+        }
+        .interview-scheduled {
+            background: #d1fae5;
+            color: #047857;
+        }
+        .interview-completed {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .interview-cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .interview-info-list {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .interview-info-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 13px;
+            font-size: 13px;
+            color: #475569;
+        }
+        .interview-info-item:last-child {
+            margin-bottom: 0;
+        }
+        .interview-info-item i {
+            color: #6366f1;
+            font-size: 16px;
+            width: 18px;
+        }
+        .interview-note {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .interview-card-footer {
+            border-top: 1px solid #edf0f5;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .interview-type {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .interview-join-btn {
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .interview-join-btn:hover {
+            background: #4338ca;
+            color: white;
+        }
+        /* NOTIFICATIONS DESIGN */
+        .notification-summary {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .notification-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 5px;
+        }
+        .notification-filter {
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #64748b;
+            border-radius: 9px;
+            padding: 9px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .notification-filter:hover {
+            background: #f8fafc;
+            color: #4f46e5;
+        }
+        .notification-filter.active {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #ffffff;
+        }
+        .notification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: #ffffff;
+            border: 1px solid #e8edf3;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+            transition: all 0.2s ease;
+        }
+        .notification-card:hover {
+            border-color: #c7d2fe;
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.05);
+        }
+        .notification-card.unread {
+            background: #f8faff;
+            border-left: 4px solid #6366f1;
+        }
+        .notification-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .notification-icon.scheduled {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .notification-icon.updated {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .notification-icon.cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .notification-icon.completed {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        .notification-icon.default {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .notification-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        .notification-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+        .notification-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 9px;
+        }
+        .notification-date {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+        .notification-unread-label {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .notification-read-label {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .notification-action {
+            border: 1px solid #e0e7ff;
+            background: #ffffff;
+            color: #4f46e5;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .notification-action:hover {
+            background: #eef2ff;
+        }
+        .notification-modal {
+            border: 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        #notificationsContainer .card {
+            border-radius: 13px;
+            box-shadow: 0 3px 14px rgba(30, 40, 80, .05);
+        }
+        /* RESPONSIVE: TABLETS */
+        @media (max-width: 992px) {
+            .main-content {
+                padding: 20px;
+                margin-left: 210px;
+            }
+            .sidebar {
+                width: 210px;
+            }
+            .topbar-search {
+                max-width: 260px;
+            }
+        }
+        /* RESPONSIVE: MOBILE */
         @media (max-width: 768px) {
             .sidebar {
                 width: 70px;
                 padding: 20px 8px;
             }
-
             .brand {
                 font-size: 0;
                 padding: 0 10px 30px;
             }
-
             .brand i {
                 font-size: 25px;
             }
-
-            .sidebar a {
-                text-align: center;
+            .sidebar a:not(.brand) {
+                justify-content: center;
                 font-size: 0;
-                padding: 13px 5px;
+                padding: 14px 5px;
             }
-
-            .sidebar a i {
+            .sidebar a:not(.brand) i {
                 font-size: 20px;
-                margin: 0;
             }
-
             .main-content {
                 margin-left: 70px;
                 padding: 15px;
             }
+            .topbar {
+                flex-wrap: wrap;
+            }
+            .topbar-search {
+                order: 3;
+                max-width: 100%;
+            }
+            .applications-card {
+                padding: 12px;
+            }
+            .applications-table thead th,
+            .applications-table tbody td {
+                padding: 13px 12px;
+            }
+        }
+        /* RESPONSIVE: SMALL MOBILE */
+        @media (max-width: 576px) {
+            .saved-job-content {
+                padding: 16px;
+            }
+            .interview-card-body {
+                padding: 17px;
+            }
+            .interview-card-footer {
+                padding: 12px 16px;
+            }
+            .notification-card {
+                padding: 15px;
+                gap: 11px;
+                flex-wrap: wrap;
+            }
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 17px;
+            }
+            .notification-content {
+                width: calc(100% - 55px);
+            }
+            .notification-action {
+                margin-left: auto;
+            }
+        }
+        /* RESPONSIVE: EXTRA SMALL MOBILE */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 12px;
+            }
+            .topbar h4 {
+                font-size: 18px;
+            }
+            .stat-card {
+                min-height: 110px;
+                padding: 15px;
+            }
+            .content-card,
+            .dashboard-panel {
+                padding: 16px;
+            }
+        }
+        .section-heading-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        .section-heading-icon {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf1ff;
+            color: #2563eb;
+            border-radius: 13px;
+            font-size: 26px;
+        }
+        .section-heading-card h4 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #172554;
+            margin: 0 0 6px;
+        }
+        .section-heading-card p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+        @media (max-width: 576px) {
+            .section-heading-card {
+                padding: 18px;
+                gap: 14px;
+            }
+            .section-heading-icon {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 22px;
+            }
         }
     </style>
 </head>
-
 <body>
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -218,9 +1394,6 @@
         </a>
         <a href="#" class="active" data-section="dashboard">
             <i class="bi bi-grid"></i> Dashboard
-        </a>
-        <a href="#" data-section="profile">
-            <i class="bi bi-person"></i> My Profile
         </a>
         <a href="/jobs/">
             <i class="bi bi-search"></i> Find Jobs
@@ -240,6 +1413,10 @@
             <i class="bi bi-bell"></i>
             Notifications
         </a>
+        <hr>
+        <a href="#" data-section="profile">
+            <i class="bi bi-person"></i> My Profile
+        </a>
         <a href="#" id="logoutButton">
             <i class="bi bi-box-arrow-right"></i> Logout
         </a>
@@ -247,74 +1424,144 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
         <!-- TOPBAR -->
-        <div class="topbar d-flex justify-content-between align-items-center">
-            <div>
-                <h4 class="fw-bold mb-1" id="welcomeHeading">
-                    Candidate Dashboard
-                </h4>
-                <small class="text-muted">
-                    Manage your job search and applications.
-                </small>
-            </div>
-            <div class="profile-avatar" style="width:45px;height:45px;font-size:21px;">
-                <i class="bi bi-person"></i>
+        <div id="candidateDashboardHeader" class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <!-- LEFT: DASHBOARD -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-heading-icon">
+                        <i class="bi bi-grid"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-1" id="welcomeHeading">
+                            Dashboard
+                        </h4>
+                        <p class="text-muted mb-0">
+                            Manage your job search and activities.
+                        </p>
+                    </div>
+                </div>
+                <!-- CENTER: SEARCH -->
+                <div class="topbar-search ms-auto me-3 rounded-3 px-3 py-2" style="background: #eaf1ff;">
+                    <i class="bi bi-search" style="color: #2563eb;"></i>
+                    <input type="text" class="bg-transparent border-0" placeholder="Search jobs and opportunities..."
+                        onclick="window.location.href='/jobs/'" readonly>
+                </div>
+                <!-- RIGHT: ACTIONS -->
+                <div class="topbar-actions">
+                    <button class="topbar-icon" type="button"
+                        onclick="document.querySelector('[data-section=notifications]').click()">
+                        <i class="bi bi-bell"></i>
+                    </button>
+                    <div class="profile-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
             </div>
         </div>
         <!-- DASHBOARD SECTION -->
         <section id="dashboard" class="section active">
-            <h4 class="fw-bold mb-4">Dashboard Overview</h4>
+            <h4 class="section-heading">Dashboard Overview</h4>
             <!-- STATISTICS -->
-            <div class="row g-4 mb-4">
-                <div class="col-md-4">
-                    <div class="stat-card">
+            <div class="row g-3 mb-4">
+                <div class="col-xl-3 col-sm-6">
+                    <div class="stat-card stat-blue">
                         <div class="stat-icon">
                             <i class="bi bi-briefcase"></i>
                         </div>
-                        <div class="stat-number" id="availableJobsCount">0</div>
-                        <p class="text-muted mb-0">Available Jobs</p>
+                        <div>
+                            <div class="stat-number" id="availableJobsCount">0</div>
+                            <p>Available Jobs</p>
+                        </div>
                     </div>
                 </div>
-
-                <div class="col-md-4">
-                    <div class="stat-card">
+                <div class="col-xl-3 col-sm-6">
+                    <div class="stat-card stat-orange">
                         <div class="stat-icon">
-                            <i class="bi bi-file-earmark-check"></i>
+                            <i class="bi bi-send"></i>
                         </div>
-                        <div class="stat-number" id="applicationsCount">0</div>
-                        <p class="text-muted mb-0">My Applications</p>
+                        <div>
+                            <div class="stat-number" id="applicationsCount">0</div>
+                            <p>Applications Sent</p>
+                        </div>
                     </div>
                 </div>
-
-                <div class="col-md-4">
-                    <div class="stat-card">
+                <div class="col-xl-3 col-sm-6">
+                    <div class="stat-card stat-green">
                         <div class="stat-icon">
-                            <i class="bi bi-bookmark"></i>
+                            <i class="bi bi-bookmark-check"></i>
                         </div>
-                        <div class="stat-number" id="savedJobsCount">0</div>
-                        <p class="text-muted mb-0">Saved Jobs</p>
+                        <div>
+                            <div class="stat-number" id="savedJobsCount">0</div>
+                            <p>Saved Jobs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-sm-6">
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div>
+                            <div class="stat-number" id="interviewsCount">0</div>
+                            <p>Interview Calls</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- PROFILE SUMMARY AND APPLICATION STATUS -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="dashboard-panel">
+                        <h5 class="panel-title">My Profile</h5>
+                        <div class="profile-summary">
+                            <div class="profile-avatar" id="dashboardAvatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div>
+                                <h6 id="dashboardUsername">Candidate</h6>
+                                <small>Candidate Account</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span><i class="bi bi-file-earmark-check me-2"></i>Applications</span>
+                            <strong id="profileApplications">0</strong>
+                        </div>
+                        <div class="activity-item">
+                            <span><i class="bi bi-bookmark me-2"></i>Saved Jobs</span>
+                            <strong id="profileSavedJobs">0</strong>
+                        </div>
+                        <div class="activity-item">
+                            <span><i class="bi bi-calendar-check me-2"></i>Interviews</span>
+                            <strong id="profileInterviews">0</strong>
+                        </div>
+                        <button class="btn btn-primary w-100 mt-3"
+                            onclick="document.querySelector('[data-section=profile]').click()">
+                            <i class="bi bi-person-gear me-2"></i>
+                            View My Profile
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="dashboard-panel">
+                        <h5 class="panel-title">Application Status</h5>
+                        <div id="applicationStatusOverview">
+                            <p class="text-muted small">
+                                Your application status summary will appear here.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
             <!-- WELCOME CARD -->
-            <div class="content-card mb-4">
-                <h5 class="fw-bold">Welcome to JobPortal!</h5>
-                <p class="text-muted mt-2">
-                    Find jobs that match your skills, apply for opportunities
-                    and track your applications from one place.
-                </p>
-                <a href="/jobs/" class="btn btn-primary mt-2">
-                    <i class="bi bi-search"></i> Explore All Jobs
-                </a>
-            </div>
             <!-- LATEST JOBS -->
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h4 class="fw-bold mb-1">Latest Available Jobs</h4>
+                    <h4 class="fw-bold mb-1">Recommended Jobs</h4>
                     <p class="text-muted mb-0">
                         Explore the latest job opportunities.
                     </p>
                 </div>
-                <a href="/jobs/" class="btn btn-outline-primary">
+                <a href="/jobs/" class="btn btn-primary">
                     View All Jobs
                 </a>
             </div>
@@ -325,113 +1572,277 @@
         </section>
         <!-- MY APPLICATIONS SECTION -->
         <section id="applications" class="section">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h4 class="fw-bold mb-1">My Applications</h4>
-                    <p class="text-muted mb-0">
-                        Track all your job applications.
-                    </p>
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <!-- My Applications Heading -->
+                <div class="section-heading-card d-flex justify-content-between align-items-center w-100">
+                    <!-- LEFT SIDE -->
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="section-heading-icon">
+                            <i class="bi bi-file-earmark-check"></i>
+                        </div>
+                        <div>
+                            <h4>My Applications</h4>
+                            <p>Track your job applications and application status.</p>
+                        </div>
+                    </div>
+                    <!-- RIGHT SIDE -->
+                    <span class="badge bg-primary-subtle text-primary p-3" id="totalApplications">
+                        0 Applications
+                    </span>
                 </div>
-                <span class="badge bg-primary fs-6" id="totalApplications">
-                    0 Applications
-                </span>
             </div>
-            <div id="applicationsMessage" class="text-center text-muted py-4">
-                Loading applications...
-            </div>
-            <div id="applicationsContainer" class="row g-4">
+            <div class="applications-card">
+                <div id="applicationsMessage" class="text-center text-muted py-4">
+                    Loading applications...
+                </div>
+                <div class="table-responsive" id="applicationsTableWrapper" style="display: none;">
+                    <table class="table applications-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Job Position</th>
+                                <th>Company</th>
+                                <th>Date Saved</th>
+                                <th>Status</th>
+                                <th>Date Applied</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsContainer">
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
         <!-- MY INTERVIEWS SECTION -->
         <section id="interviews" class="section">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h4 class="fw-bold mb-1">My Interviews</h4>
-                    <p class="text-muted mb-0">
-                        View your scheduled interviews and interview details.
-                    </p>
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">My Interviews</h4>
+                                <p class="text-muted mb-0">View your upcoming interviews and schedules.</p>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary p-3">Interview Schedule</span>
+                    </div>
                 </div>
-                <span class="badge bg-primary fs-6" id="totalInterviews">
-                    0 Interviews
-                </span>
             </div>
             <div id="interviewsMessage" class="text-center text-muted py-4">
                 Loading interviews...
             </div>
-            <div id="interviewsContainer" class="row g-4">
-            </div>
-
+            <div class="row g-4" id="interviewsContainer"></div>
         </section>
         <!-- PROFILE SECTION -->
         <section id="profile" class="section">
-            <h4 class="fw-bold mb-4">My Profile</h4>
-            <div class="content-card">
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="profile-avatar">
-                        <i class="bi bi-person"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-1" id="profileUsername">
-                            Loading...
-                        </h5>
-                        <span class="badge bg-primary">Candidate</span>
-                    </div>
-                </div>
-                <hr>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="text-muted small">Username</label>
-                        <p class="fw-bold" id="username">Loading...</p>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="text-muted small">Email Address</label>
-                        <p class="fw-bold" id="email">Loading...</p>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="text-muted small">Phone Number</label>
-                        <p class="fw-bold" id="phone">Not available</p>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="text-muted small">Account Role</label>
-                        <p class="fw-bold" id="role">Candidate</p>
+            <div class="profile-page-header">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="profile-header-icon">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">My Profile</h4>
+                                <p class="text-muted mb-0">View and update your personal information.</p>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary p-3">My Account</span>
                     </div>
                 </div>
+            </div>
+            <div class="profile-main-card">
+                <!-- PROFILE BANNER -->
+                <div class="profile-banner">
+                    <div class="profile-banner-content">
+                        <div class="profile-image-wrapper">
+                            <img id="profilePhoto" src="" alt="Profile Photo" class="profile-main-image" width="130"
+                                height="130" style="object-fit:cover; display:none;">
+                            <div id="defaultAvatar" class="profile-default-avatar">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        </div>
+                        <div class="profile-banner-info">
+                            <h2 id="profileUsername">Loading...</h2>
+                            <span class="profile-role-badge">
+                                <i class="bi bi-mortarboard-fill"></i>
+                                Candidate
+                            </span>
+                            <p>Job Seeker & Career Professional</p>
+                        </div>
+                    </div>
+                    <div class="profile-banner-decoration">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <i class="bi bi-search"></i>
+                    </div>
+                </div>
+                <!-- PROFILE INFORMATION -->
+                <div class="profile-information-card" id="profileView">
+                    <div class="profile-section-heading">
+                        <span></span>
+                        <h5>Profile Information</h5>
+                    </div>
+                    <div class="profile-details-grid">
+                        <!-- USERNAME -->
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div>
+                                <label>Username</label>
+                                <p id="username">Loading...</p>
+                            </div>
+                        </div>
+                        <!-- EMAIL -->
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">
+                                <i class="bi bi-envelope-fill"></i>
+                            </div>
+                            <div>
+                                <label>Email Address</label>
+                                <p id="email">Loading...</p>
+                            </div>
+                        </div>
+                        <!-- PHONE -->
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <div>
+                                <label>Phone Number</label>
+                                <p id="phone">Not available</p>
+                            </div>
+                        </div>
+                        <!-- ROLE -->
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div>
+                                <label>Account Role</label>
+                                <p id="role">Candidate</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- PROFILE ACTION -->
+                    <div class="profile-footer">
+                        <button type="button" class="profile-edit-button" onclick="editCandidateProfile()">
+                            <i class="bi bi-pencil-square"></i>
+                            Edit Profile
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                        <div class="profile-status">
+                            <i class="bi bi-shield-check"></i>
+                            Profile Information
+                        </div>
+                    </div>
+                </div>
+                <!-- EDIT PROFILE FORM -->
+                <form id="profileEditForm" class="profile-edit-card" style="display:none;">
+                    <div class="profile-section-heading">
+                        <span></span>
+                        <h5>Edit Profile Information</h5>
+                    </div>
+                    <div class="profile-edit-grid">
+                        <div class="profile-form-group full-width">
+                            <label class="form-label">Profile Photo</label>
+                            <input type="file" class="form-control" id="editProfileImage" accept="image/*">
+                        </div>
+                        <div class="profile-form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="editUsername" required>
+                        </div>
+                        <div class="profile-form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="editEmail" required>
+                        </div>
+                        <div class="profile-form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" class="form-control" id="editPhone">
+                        </div>
+                    </div>
+                    <div class="profile-form-actions">
+                        <button type="submit" class="profile-save-button">
+                            <i class="bi bi-check-circle"></i>
+                            Save Changes
+                        </button>
+                        <button type="button" class="profile-cancel-button" onclick="cancelProfileEdit()">
+                            <i class="bi bi-x-circle"></i>
+                            Cancel
+                        </button>
+                    </div>
+                    <p id="profileMessage" class="mt-3"></p>
+                </form>
             </div>
         </section>
         <!-- SAVED JOBS SECTION -->
         <section id="savedJobs" class="section">
-            <h4 class="fw-bold mb-4">Saved Jobs</h4>
-            <div class="content-card">
-                <div id="savedJobsContainer" class="row g-3"></div>
-                <p id="savedJobsMessage" class="text-center text-muted py-4">
-                    Loading saved jobs...
-                </p>
-            </div>
-        </section>
-
-        <!-- NOTIFICATIONS SECTION -->
-        <section id="notifications" class="section">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h4 class="fw-bold mb-1">My Notifications</h4>
-                    <p class="text-muted mb-0">
-                        View your interview updates and notifications.
-                    </p>
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-bookmark"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Saved Jobs</h4>
+                                <p class="text-muted mb-0">View and manage your saved job opportunities.</p>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary p-3">Saved Jobs</span>
+                    </div>
                 </div>
+            </div>
+            <div id="savedJobsMessage" class="text-center text-muted py-4">
+                Loading saved jobs...
+            </div>
+            <div class="row g-4" id="savedJobsContainer"></div>
+        </section>
+        <!-- MY NOTIFICATIONS SECTION -->
+        <section id="notifications" class="section">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-bell"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Notifications</h4>
+                                <p class="text-muted mb-0">Stay updated on applications and interview activities.</p>
+                            </div>
+                        </div>
+                        <div class="notification-summary">
+                            <span id="unreadNotificationsCount">0</span> Unread
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-filter-bar mb-4">
+                <button class="notification-filter active" data-filter="all">
+                    All Notifications
+                </button>
+                <button class="notification-filter" data-filter="unread">
+                    Unread
+                </button>
+                <button class="notification-filter" data-filter="read">
+                    Read
+                </button>
             </div>
             <div id="notificationsMessage" class="text-center text-muted py-4">
                 Loading notifications...
             </div>
-            <div id="notificationsContainer" class="row g-3"></div>
+            <div id="notificationsContainer" class="d-flex flex-column gap-3"></div>
         </section>
-
         <!-- MARK NOTIFICATION AS READ MODAL -->
         <div class="modal fade" id="markReadModal" tabindex="-1" aria-labelledby="markReadModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
+                <div class="modal-content notification-modal">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="markReadModalLabel">
+                        <h5 class="modal-title fw-bold" id="markReadModalLabel">
                             Mark Notification as Read
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -440,7 +1851,7 @@
                         Are you sure you want to mark this notification as read?
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                             Cancel
                         </button>
                         <button type="button" class="btn btn-primary" id="confirmMarkReadBtn">
@@ -451,10 +1862,8 @@
             </div>
         </div>
     </main>
-
     <!-- Bootstrap JS MUST come before your dashboard JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
         // CHECK LOGIN TOKEN
         const token = localStorage.getItem('access_token');
@@ -470,7 +1879,6 @@
                     'Content-Type': 'application/json'
                 }
             });
-
             if (response.status === 401) {
                 localStorage.removeItem('access_token');
                 localStorage.removeItem('refresh_token');
@@ -490,6 +1898,19 @@
             return data.results || [];
         }
         // SIDEBAR NAVIGATION
+        const dashboardHeader = document.getElementById(
+            'candidateDashboardHeader'
+        );
+        // Initially show header only on Dashboard
+        const activeSidebarLink = document.querySelector(
+            '.sidebar a.active[data-section]'
+        );
+        if (dashboardHeader) {
+            dashboardHeader.style.display =
+                activeSidebarLink?.dataset.section === 'dashboard'
+                    ? 'flex'
+                    : 'none';
+        }
         document.querySelectorAll('[data-section]').forEach(link => {
             link.addEventListener('click', function (event) {
                 event.preventDefault();
@@ -510,6 +1931,11 @@
                 // Show selected section
                 selectedSection.classList.add('active');
                 this.classList.add('active');
+                // SHOW HEADER ONLY ON DASHBOARD
+                if (dashboardHeader) {
+                    dashboardHeader.style.display =
+                        sectionId === 'dashboard' ? 'flex' : 'none';
+                }
                 // Load section data
                 if (sectionId === 'applications') {
                     loadMyApplications();
@@ -528,9 +1954,7 @@
         // PROFILE API
         async function loadProfile() {
             try {
-                const data = await apiRequest(
-                    "{% url 'profile_api' %}"
-                );
+                const data = await apiRequest("{% url 'profile_api' %}");
                 if (data.role !== 'candidate') {
                     window.location.href = "{% url 'home' %}";
                     return;
@@ -541,24 +1965,30 @@
                 const email = document.getElementById('email');
                 const phone = document.getElementById('phone');
                 const role = document.getElementById('role');
-
                 if (welcome) {
                     welcome.textContent = 'Welcome, ' + (data.username || 'Candidate');
                 }
-                if (profileUsername) {
-                    profileUsername.textContent = data.username || 'Candidate';
+                if (profileUsername) profileUsername.textContent = data.username || 'Candidate';
+                if (username) username.textContent = data.username || 'Not available';
+                if (email) email.textContent = data.email || 'Not available';
+                if (phone) phone.textContent = data.phone || 'Not available';
+                if (role) role.textContent = data.role || 'Candidate';
+                // Dashboard profile name
+                const dashboardUsername = document.getElementById('dashboardUsername');
+                if (dashboardUsername) {
+                    dashboardUsername.textContent = data.username || 'Candidate';
                 }
-                if (username) {
-                    username.textContent = data.username || 'Not available';
-                }
-                if (email) {
-                    email.textContent = data.email || 'Not available';
-                }
-                if (phone) {
-                    phone.textContent = data.phone || 'Not available';
-                }
-                if (role) {
-                    role.textContent = data.role || 'Candidate';
+                // Dashboard profile photo
+                const avatar = document.getElementById('dashboardAvatar');
+                if (avatar && data.profile_image) {
+                    avatar.innerHTML = '';
+                    const image = document.createElement('img');
+                    image.src = data.profile_image;
+                    image.alt = 'Profile';
+                    image.style.width = '100%';
+                    image.style.height = '100%';
+                    image.style.objectFit = 'cover';
+                    avatar.appendChild(image);
                 }
             } catch (error) {
                 console.error('Profile error:', error);
@@ -568,93 +1998,135 @@
         async function loadLatestJobs() {
             const container = document.getElementById('latestJobsContainer');
             const message = document.getElementById('jobsMessage');
-            if (!container || !message) return;
+            message.textContent = 'Loading recommended jobs...';
+            container.innerHTML = '';
             try {
-                const data = await apiRequest('/api/jobs/list/');
-                const jobs = getRows(data);
-                const count = document.getElementById('availableJobsCount');
-                if (count) {
-                    count.textContent = data.count ?? jobs.length;
-                }
+                const response = await apiRequest("/api/jobs/list/");
+                const jobs = getRows(response);
                 container.innerHTML = '';
-                if (jobs.length === 0) {
-                    message.textContent = 'No jobs are currently available.';
+                if (!jobs || jobs.length === 0) {
+                    message.textContent = 'No recommended jobs available right now.';
                     return;
                 }
-                message.textContent = '';
+                message.style.display = 'none';
                 jobs.slice(0, 6).forEach(job => {
-                    const cardColumn = document.createElement('div');
-                    cardColumn.className = 'col-md-6 col-lg-4';
+                    const company = job.company_name || job.company || 'Company not specified';
+                    const salary = job.salary || 'Not disclosed';
+                    const location = job.location || 'Location not specified';
+                    const jobType = (job.job_type || 'Not specified').replace('_', ' ');
+                    const description = job.description || 'No description available.';
+                    const jobId = Number(job.id);
                     const card = document.createElement('div');
-                    card.className = 'job-card';
-                    const title = document.createElement('h5');
-                    title.className = 'job-title';
-                    title.textContent = job.title || 'Untitled Job';
-                    const location = document.createElement('p');
-                    location.className = 'job-info mb-2';
-                    location.innerHTML = '<i class="bi bi-geo-alt"></i> ';
-                    location.append(
-                        document.createTextNode(
-                            job.location || 'Location not specified'
-                        )
-                    );
-
-                    const jobType = document.createElement('p');
-                    jobType.className = 'job-info mb-2';
-                    jobType.innerHTML = '<i class="bi bi-briefcase"></i> ';
-                    jobType.append(
-                        document.createTextNode(
-                            job.job_type || 'Not specified'
-                        )
-                    );
-
-                    const salary = document.createElement('p');
-                    salary.className = 'job-info mb-3';
-                    salary.innerHTML = '<i class="bi bi-cash"></i> ';
-                    salary.append(
-                        document.createTextNode(
-                            job.salary || 'Not specified'
-                        )
-                    );
-
-                    const description = document.createElement('p');
-                    description.className = 'text-muted small';
-                    const descriptionText = job.description || 'No description available.';
-                    description.textContent =
-                        descriptionText.length > 100
-                            ? descriptionText.substring(0, 100) + '...'
-                            : descriptionText;
-                    const button = document.createElement('a');
-                    button.href = `/job-detail/${job.id}/`;
-                    button.className = 'btn btn-primary w-100 mt-2';
-                    button.textContent = 'View Job';
-                    card.append(
-                        title,
-                        location,
-                        jobType,
-                        salary,
-                        description,
-                        button
-                    );
-                    cardColumn.appendChild(card);
-                    container.appendChild(cardColumn);
+                    card.className = 'col-lg-4 col-md-6';
+                    card.innerHTML = `
+                <div class="recommended-job-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="job-type-badge">
+                            ${jobType}
+                        </span>
+                    </div>
+                    <h5 class="job-title">
+                        ${company}
+                    </h5>
+                    <h6 class="fw-bold mb-3">
+                        ${job.title || 'Untitled Job'}
+                    </h6>
+                    <div class="job-info">
+                        <span>
+                            <i class="bi bi-geo-alt"></i>
+                            ${location}
+                        </span>
+                        <span>
+                            <i class="bi bi-currency-rupee"></i>
+                            ${salary}
+                        </span>
+                    </div>
+                    <p class="job-description">
+                        ${description}
+                    </p>
+                    <div class="d-flex gap-2 mt-auto">
+                        <a href="/job-detail/${jobId}/"
+                           class="btn btn-primary flex-grow-1">
+                            View Details
+                        </a>
+                        <button class="btn btn-outline-primary"
+                                onclick="saveJob(${jobId})"
+                                title="Save Job">
+                            <i class="bi bi-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+                    container.appendChild(card);
                 });
             } catch (error) {
-                console.error('Jobs error:', error);
-                message.textContent = 'Unable to load jobs. Please try again.';
+                console.error('Error loading recommended jobs:', error);
+                message.style.display = 'block';
+                message.textContent = 'Unable to load recommended jobs. Please try again.';
             }
         }
         // APPLICATIONS COUNT
         async function loadApplicationsCount() {
             try {
-                const data = await apiRequest(
-                    '/api/jobs/my-applications/'
-                );
+                const data = await apiRequest('/api/jobs/my-applications/');
                 const applications = getRows(data);
+                const count = applications.length;
                 const element = document.getElementById('applicationsCount');
-                if (element) {
-                    element.textContent =
-                        data.count ?? applications.length;
+                const profileElement = document.getElementById('profileApplications');
+                if (element) element.textContent = count;
+                if (profileElement) profileElement.textContent = count;
+                // Application status counts
+                const statuses = {
+                    pending: 0,
+                    shortlisted: 0,
+                    accepted: 0,
+                    rejected: 0
+                };
+                applications.forEach(application => {
+                    const status = (application.status || 'pending')
+                        .trim()
+                        .toLowerCase();
+                    if (status === 'shortlisted') {
+                        statuses.shortlisted++;
+                    } else if (status === 'accepted') {
+                        statuses.accepted++;
+                    } else if (status === 'rejected') {
+                        statuses.rejected++;
+                    } else {
+                        statuses.pending++;
+                    }
+                });
+                const chart = document.getElementById('applicationStatusOverview');
+                if (chart) {
+                    const statusItems = [
+                        { name: 'Pending', count: statuses.pending, className: 'pending' },
+                        { name: 'Shortlisted', count: statuses.shortlisted, className: 'shortlisted' },
+                        { name: 'Accepted', count: statuses.accepted, className: 'accepted' },
+                        { name: 'Rejected', count: statuses.rejected, className: 'rejected' }
+                    ];
+                    chart.innerHTML = '';
+                    statusItems.forEach(item => {
+                        const percentage = count
+                            ? (item.count / count) * 100
+                            : 0;
+                        const row = document.createElement('div');
+                        row.className = 'status-chart-row';
+                        row.innerHTML = `
+                    <div class="status-chart-label">
+                        <span>${item.name}</span>
+                        <span>${item.count}</span>
+                    </div>
+                    <div class="status-track">
+                        <div class="status-fill ${item.className}"
+                             style="width: ${percentage}%">
+                        </div>
+                    </div>
+                `;
+                        chart.appendChild(row);
+                    });
                 }
             } catch (error) {
                 console.error('Applications error:', error);
@@ -663,16 +2135,28 @@
         // SAVED JOBS COUNT
         async function loadSavedJobsCount() {
             try {
-                const data = await apiRequest(
-                    '/api/jobs/my-saved-jobs/'
-                );
+                const data = await apiRequest('/api/jobs/my-saved-jobs/');
                 const savedJobs = getRows(data);
+                const count = data.count ?? savedJobs.length;
                 const element = document.getElementById('savedJobsCount');
-                if (element) {
-                    element.textContent = data.count ?? savedJobs.length;
-                }
+                const profileElement = document.getElementById('profileSavedJobs');
+                if (element) element.textContent = count;
+                if (profileElement) profileElement.textContent = count;
             } catch (error) {
                 console.error('Saved jobs error:', error);
+            }
+        }
+        // ..........
+        async function loadInterviewCount() {
+            try {
+                const data = await apiRequest("{% url 'candidate_interviews' %}");
+                const interviews = getRows(data);
+                const element = document.getElementById('interviewsCount');
+                const profileElement = document.getElementById('profileInterviews');
+                if (element) element.textContent = interviews.length;
+                if (profileElement) profileElement.textContent = interviews.length;
+            } catch (error) {
+                console.error('Interview count error:', error);
             }
         }
         // LOGOUT
@@ -704,18 +2188,78 @@
                 hour12: true
             });
         }
+        // LOAD CANDIDATE PROFILE
+        async function loadCandidateProfile() {
+            try {
+                await loadProfile();
+            } catch (error) {
+                console.error('Error loading candidate profile:', error);
+            }
+        }
+        // Show Edit Form
+        function editCandidateProfile() {
+            document.getElementById("profileView").style.display = "none";
+            document.getElementById("profileEditForm").style.display = "block";
+            document.getElementById("profileMessage").textContent = "";
+        }
+        // Cancel Editing
+        function cancelProfileEdit() {
+            document.getElementById("profileEditForm").reset();
+            document.getElementById("profileEditForm").style.display = "none";
+            document.getElementById("profileView").style.display = "block";
+            loadCandidateProfile();
+        }
+        // Update Candidate Profile
+        document.getElementById("profileEditForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const token = localStorage.getItem("access_token");
+            const formData = new FormData();
+            formData.append("username", document.getElementById("editUsername").value);
+            formData.append("email", document.getElementById("editEmail").value);
+            formData.append("phone", document.getElementById("editPhone").value);
+            const image = document.getElementById("editProfileImage").files[0];
+            if (image) {
+                formData.append("profile_image", image);
+            }
+            const message = document.getElementById("profileMessage");
+            try {
+                const response = await fetch("/profile/", {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: formData
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(data));
+                }
+                message.className = "text-success mt-3";
+                message.textContent = "Profile updated successfully!";
+                await loadCandidateProfile();
+                document.getElementById("profileEditForm").style.display = "none";
+                document.getElementById("profileView").style.display = "block";
+            } catch (error) {
+                message.className = "text-danger mt-3";
+                message.textContent = error.message;
+            }
+        });
         // LOAD MY APPLICATIONS
         async function loadMyApplications() {
             const container = document.getElementById('applicationsContainer');
             const message = document.getElementById('applicationsMessage');
             const total = document.getElementById('totalApplications');
+            const tableWrapper = document.getElementById('applicationsTableWrapper');
             if (!container || !message) return;
             container.innerHTML = '';
+            message.style.display = 'block';
+            message.className = 'text-center text-muted py-4';
             message.textContent = 'Loading applications...';
+            if (tableWrapper) {
+                tableWrapper.style.display = 'none';
+            }
             try {
-                const data = await apiRequest(
-                    '/api/jobs/my-applications/'
-                );
+                const data = await apiRequest('/api/jobs/my-applications/');
                 const applications = getRows(data);
                 if (total) {
                     total.textContent = applications.length + ' Applications';
@@ -724,11 +2268,10 @@
                 if (count) {
                     count.textContent = applications.length;
                 }
-                if (applications.length === 0) {
+                if (!applications || applications.length === 0) {
                     message.textContent = 'You have not applied for any jobs yet.';
                     return;
                 }
-                message.textContent = '';
                 for (const application of applications) {
                     let job = application.job;
                     if (typeof job !== 'object' || job === null) {
@@ -746,43 +2289,89 @@
                             job = {};
                         }
                     }
-
-                    const card = document.createElement('div');
-                    card.className = 'col-md-6';
-                    const title = document.createElement('h5');
-                    title.className = 'fw-bold mb-2';
-                    title.textContent = job.title || 'Job Application';
-                    const company = document.createElement('p');
-                    company.className = 'text-muted mb-2';
-                    company.textContent = 'Company: ' + (job.company || 'Not specified');
-                    const location = document.createElement('p');
-                    location.className = 'text-muted mb-2';
-                    location.textContent = 'Location: ' + (job.location || 'Not specified');
-                    const date = document.createElement('p');
-                    date.className = 'mb-2';
-                    date.textContent = 'Applied At: ' + formatDate(application.applied_at);
-                    const status = document.createElement('span');
-                    const applicationStatus = application.status || 'Pending';
-                    status.className = 'status-badge ' + getStatusClass(applicationStatus);
-                    status.textContent = 'Status: ' + applicationStatus;
-                    const body = document.createElement('div');
-                    body.className = 'card-body';
-                    body.append(
-                        title,
-                        company,
-                        location,
-                        date,
-                        status
+                    // JOB DETAILS
+                    const title = job.title || 'Job Application';
+                    const company = job.company_name || job.company || 'Not specified';
+                    // DATES
+                    const savedDate = application.saved_at
+                        ? formatDate(application.saved_at)
+                        : 'N/A';
+                    const appliedDate = application.applied_at
+                        ? formatDate(application.applied_at)
+                        : 'N/A';
+                    // STATUS
+                    const applicationStatus = (
+                        application.status || 'Pending'
+                    ).toLowerCase();
+                    let statusClass = 'status-default';
+                    let statusIcon = 'bi-clock';
+                    if (applicationStatus === 'accepted') {
+                        statusClass = 'status-accepted';
+                        statusIcon = 'bi-flag-fill';
+                    }
+                    else if (applicationStatus === 'applied' || applicationStatus === 'pending') {
+                        statusClass = 'status-applied';
+                        statusIcon = 'bi-send-fill';
+                    }
+                    else if (applicationStatus === 'shortlisted') {
+                        statusClass = 'status-shortlisted';
+                        statusIcon = 'bi-bookmark-fill';
+                    }
+                    else if (
+                        applicationStatus.includes('interview')
+                    ) {
+                        statusClass = 'status-interview';
+                        statusIcon = 'bi-chat-dots-fill';
+                    }
+                    else if (applicationStatus === 'rejected') {
+                        statusClass = 'status-rejected';
+                        statusIcon = 'bi-x-circle-fill';
+                    }
+                    const displayStatus = applicationStatus
+                        .replaceAll('_', ' ')
+                        .replace(/\b\w/g, char => char.toUpperCase());
+                    // CREATE TABLE ROW
+                    const row = document.createElement('tr');
+                    const titleCell = document.createElement('td');
+                    titleCell.className = 'application-job-title';
+                    titleCell.textContent = title;
+                    const companyCell = document.createElement('td');
+                    companyCell.className = 'application-company';
+                    companyCell.textContent = company;
+                    const savedCell = document.createElement('td');
+                    savedCell.className = 'application-date';
+                    savedCell.textContent = savedDate;
+                    const statusCell = document.createElement('td');
+                    const statusBadge = document.createElement('span');
+                    statusBadge.className = `application-status ${statusClass}`;
+                    const icon = document.createElement('i');
+                    icon.className = `bi ${statusIcon}`;
+                    statusBadge.appendChild(icon);
+                    statusBadge.appendChild(
+                        document.createTextNode(' ' + displayStatus)
                     );
-                    const innerCard = document.createElement('div');
-                    innerCard.className = 'card shadow-sm h-100';
-                    innerCard.appendChild(body);
-                    card.appendChild(innerCard);
-                    container.appendChild(card);
+                    statusCell.appendChild(statusBadge);
+                    const appliedCell = document.createElement('td');
+                    appliedCell.className = 'application-date';
+                    appliedCell.textContent = appliedDate;
+                    row.append(
+                        titleCell,
+                        companyCell,
+                        savedCell,
+                        statusCell,
+                        appliedCell
+                    );
+                    container.appendChild(row);
+                }
+                message.style.display = 'none';
+                if (tableWrapper) {
+                    tableWrapper.style.display = 'block';
                 }
             } catch (error) {
-                message.textContent = error.message;
+                console.error('Applications loading error:', error);
+                message.style.display = 'block';
                 message.className = 'text-danger text-center py-4';
+                message.textContent = error.message || 'Unable to load applications.';
             }
         }
         // LOAD SAVED JOBS
@@ -791,22 +2380,25 @@
             const message = document.getElementById('savedJobsMessage');
             if (!container || !message) return;
             container.innerHTML = '';
-            message.textContent = 'Loading saved jobs...';
+            message.style.display = 'block';
             message.className = 'text-center text-muted py-4';
+            message.textContent = 'Loading saved jobs...';
             try {
-                const data = await apiRequest(
-                    '/api/jobs/my-saved-jobs/'
-                );
+                const data = await apiRequest('/api/jobs/my-saved-jobs/');
                 const savedJobs = getRows(data);
                 const count = document.getElementById('savedJobsCount');
+                const total = document.getElementById('savedJobsTotal');
                 if (count) {
-                    count.textContent = data.count ?? savedJobs.length;
+                    count.textContent = savedJobs.length;
                 }
-                if (savedJobs.length === 0) {
+                if (total) {
+                    total.textContent = savedJobs.length + ' Saved Jobs';
+                }
+                if (!savedJobs || savedJobs.length === 0) {
                     message.textContent = 'You have not saved any jobs yet.';
                     return;
                 }
-                message.textContent = '';
+                message.style.display = 'none';
                 for (const item of savedJobs) {
                     let job = item.job;
                     if (typeof job !== 'object' || job === null) {
@@ -818,34 +2410,78 @@
                                 }
                             }
                         );
-                        if (!jobResponse.ok) {
-                            continue;
-                        }
+                        if (!jobResponse.ok) continue;
                         job = await jobResponse.json();
                     }
-
+                    const company = job.company_name || job.company || 'Company not specified';
+                    const jobType = (job.job_type || 'Not specified').replaceAll('_', ' ');
+                    const savedDate = item.saved_at || item.created_at || item.date_saved;
+                    // MAIN COLUMN
+                    const column = document.createElement('div');
+                    column.className = 'col-lg-6 col-xl-4 col-md-6';
+                    // CARD
                     const card = document.createElement('div');
-                    card.className = 'col-md-6';
-                    const body = document.createElement('div');
-                    body.className = 'card-body';
-                    const title = document.createElement('h5');
-                    title.className = 'fw-bold';
+                    card.className = 'saved-job-card';
+                    const content = document.createElement('div');
+                    content.className = 'saved-job-content';
+                    // TOP SECTION
+                    const top = document.createElement('div');
+                    top.className = 'saved-job-top';
+                    const iconBox = document.createElement('div');
+                    iconBox.className = 'saved-company-icon';
+                    const icon = document.createElement('i');
+                    icon.className = 'bi bi-building';
+                    iconBox.appendChild(icon);
+                    const heading = document.createElement('div');
+                    heading.className = 'flex-grow-1';
+                    const title = document.createElement('h6');
+                    title.className = 'saved-job-title';
                     title.textContent = job.title || 'Untitled Job';
-                    const location = document.createElement('p');
-                    location.textContent = 'Location: ' + (job.location || 'Not specified');
-                    const salary = document.createElement('p');
-                    salary.textContent = 'Salary: ' + (job.salary || 'Not specified');
-                    const viewButton = document.createElement('button');
-                    viewButton.className = 'btn btn-primary btn-sm me-2';
-                    viewButton.textContent = 'View Job';
-                    viewButton.addEventListener('click', () => {
-                        window.location.href =
-                            `/job-detail/${job.id}/`;
+                    const companyName = document.createElement('p');
+                    companyName.className = 'saved-job-company';
+                    companyName.textContent = company;
+                    heading.append(title, companyName);
+                    const type = document.createElement('span');
+                    type.className = 'saved-job-type';
+                    type.textContent = jobType;
+                    top.append(iconBox, heading, type);
+                    // JOB DETAILS
+                    const details = document.createElement('div');
+                    details.className = 'saved-job-details';
+                    const location = document.createElement('span');
+                    location.innerHTML = '<i class="bi bi-geo-alt"></i> ';
+                    location.appendChild(
+                        document.createTextNode(job.location || 'Location not specified')
+                    );
+                    const salary = document.createElement('span');
+                    salary.innerHTML = '<i class="bi bi-currency-rupee"></i> ';
+                    salary.appendChild(
+                        document.createTextNode(job.salary || 'Salary not disclosed')
+                    );
+                    details.append(location, salary);
+                    // SAVED DATE
+                    const date = document.createElement('p');
+                    date.className = 'saved-job-date';
+                    date.textContent = savedDate
+                        ? 'Saved on: ' + formatDate(savedDate)
+                        : 'Saved date not available';
+                    content.append(top, details, date);
+                    // FOOTER
+                    const footer = document.createElement('div');
+                    footer.className = 'saved-job-footer';
+                    const savedButton = document.createElement('button');
+                    savedButton.className = 'saved-action';
+                    savedButton.innerHTML = '<i class="bi bi-bookmark-fill me-1"></i> Saved';
+                    savedButton.title = 'Remove from saved jobs';
+                    const detailsButton = document.createElement('button');
+                    detailsButton.className = 'details-action';
+                    detailsButton.innerHTML = '<i class="bi bi-eye me-1"></i> Details';
+                    detailsButton.addEventListener('click', () => {
+                        window.location.href = `/job-detail/${job.id}/`;
                     });
-
                     const removeButton = document.createElement('button');
-                    removeButton.className = 'btn btn-danger btn-sm';
-                    removeButton.textContent = 'Remove';
+                    removeButton.className = 'remove-action';
+                    removeButton.innerHTML = '<i class="bi bi-trash me-1"></i> Remove';
                     removeButton.addEventListener('click', async () => {
                         try {
                             const deleteResponse = await fetch(
@@ -858,9 +2494,19 @@
                                 }
                             );
                             if (deleteResponse.ok) {
-                                card.remove();
-                                loadSavedJobsCount();
+                                column.remove();
+                                if (count) {
+                                    count.textContent = container.children.length;
+                                }
+                                if (total) {
+                                    total.textContent = container.children.length + ' Saved Jobs';
+                                }
+                                if (typeof loadSavedJobsCount === 'function') {
+                                    loadSavedJobsCount();
+                                }
                                 if (container.children.length === 0) {
+                                    message.style.display = 'block';
+                                    message.className = 'text-center text-muted py-4';
                                     message.textContent = 'You have not saved any jobs yet.';
                                 }
                             } else {
@@ -870,24 +2516,23 @@
                             alert(error.message);
                         }
                     });
-                    body.append(
-                        title,
-                        location,
-                        salary,
-                        viewButton,
-                        removeButton
-                    );
-
-                    const innerCard = document.createElement('div');
-                    innerCard.className = 'card shadow-sm h-100';
-                    innerCard.appendChild(body);
-                    card.appendChild(innerCard);
-                    container.appendChild(card);
+                    savedButton.addEventListener('click', () => {
+                        removeButton.click();
+                    });
+                    footer.append(savedButton, detailsButton, removeButton);
+                    card.append(content, footer);
+                    column.appendChild(card);
+                    container.appendChild(column);
                 }
-
+                if (container.children.length === 0) {
+                    message.style.display = 'block';
+                    message.textContent = 'No saved jobs could be loaded.';
+                }
             } catch (error) {
-                message.textContent = error.message;
+                console.error('Saved jobs error:', error);
+                message.style.display = 'block';
                 message.className = 'text-danger text-center py-4';
+                message.textContent = error.message || 'Unable to load saved jobs.';
             }
         }
         // APPLICATION STATUS CLASS
@@ -901,144 +2546,169 @@
             }
             return 'status-pending';
         }
-        // LOAD MY INTERVIEWS
+        // load my interview
         async function loadMyInterviews() {
             console.log('Loading candidate interviews...');
-            const container =
-                document.getElementById('interviewsContainer');
-            const message =
-                document.getElementById('interviewsMessage');
-            const total =
-                document.getElementById('totalInterviews');
+            const container = document.getElementById('interviewsContainer');
+            const message = document.getElementById('interviewsMessage');
+            const total = document.getElementById('totalInterviews');
             if (!container || !message) return;
             container.innerHTML = '';
-            message.textContent = 'Loading interviews...';
+            message.style.display = 'block';
             message.className = 'text-center text-muted py-4';
+            message.textContent = 'Loading interviews...';
             try {
-                const data = await apiRequest(
-                    "{% url 'candidate_interviews' %}"
-                );
-                console.log('Interview API Response:', data);
+                const data = await apiRequest("{% url 'candidate_interviews' %}");
                 const interviews = getRows(data);
                 console.log('Interview Records:', interviews);
                 if (total) {
                     total.textContent = interviews.length + ' Interviews';
                 }
-                if (interviews.length === 0) {
+                if (!interviews || interviews.length === 0) {
                     message.textContent = 'You do not have any scheduled interviews yet.';
                     return;
                 }
-                message.textContent = '';
                 interviews.forEach(interview => {
                     const column = document.createElement('div');
-                    column.className = 'col-md-6';
+                    column.className = 'col-lg-6 col-xl-4 col-md-6';
                     const card = document.createElement('div');
-                    card.className = 'card shadow-sm h-100';
+                    card.className = 'interview-card';
                     const body = document.createElement('div');
-                    body.className = 'card-body';
-                    const title = document.createElement('h5');
-                    title.className = 'fw-bold mb-3';
-                    title.textContent =
-                        interview.job_title || 'Job Interview';
-                    // COMPANY NAME
+                    body.className = 'interview-card-body';
+                    // HEADER
+                    const header = document.createElement('div');
+                    header.className = 'interview-card-header';
+                    const iconBox = document.createElement('div');
+                    iconBox.className = 'interview-icon';
+                    iconBox.innerHTML = '<i class="bi bi-calendar-check"></i>';
+                    const heading = document.createElement('div');
+                    heading.className = 'flex-grow-1';
+                    const title = document.createElement('h6');
+                    title.className = 'interview-job-title';
+                    title.textContent = interview.job_title || 'Job Interview';
                     const company = document.createElement('p');
-                    company.className = 'text-muted mb-3';
-                    company.innerHTML =
-                        '<i class="bi bi-building me-2"></i>';
+                    company.className = 'interview-company';
+                    company.innerHTML = '<i class="bi bi-building me-1"></i> ';
                     company.appendChild(
                         document.createTextNode(
                             interview.company_name || 'Company not available'
                         )
                     );
-                    const date = document.createElement('p');
-                    date.className = 'mb-2';
+                    heading.append(title, company);
+                    // STATUS
+                    const interviewStatus = (interview.status || 'scheduled').toLowerCase();
+                    const status = document.createElement('span');
+                    status.className = 'interview-status';
+                    if (interviewStatus === 'scheduled') {
+                        status.classList.add('interview-scheduled');
+                    } else if (interviewStatus === 'completed') {
+                        status.classList.add('interview-completed');
+                    } else {
+                        status.classList.add('interview-cancelled');
+                    }
+                    status.textContent =
+                        interviewStatus.charAt(0).toUpperCase() +
+                        interviewStatus.slice(1);
+                    header.append(iconBox, heading, status);
+                    // INTERVIEW INFORMATION
+                    const infoList = document.createElement('div');
+                    infoList.className = 'interview-info-list';
+                    function addInfo(iconClass, text) {
+                        const item = document.createElement('div');
+                        item.className = 'interview-info-item';
+                        const icon = document.createElement('i');
+                        icon.className = 'bi ' + iconClass;
+                        const value = document.createElement('span');
+                        value.textContent = text;
+                        item.append(icon, value);
+                        infoList.appendChild(item);
+                    }
+                    // DATE
                     const dateValue = interview.interview_date
                         ? new Date(interview.interview_date + 'T00:00:00')
                         : null;
-                    date.textContent = 'Date: ' + (
+                    const formattedDate =
                         dateValue && !isNaN(dateValue.getTime())
                             ? dateValue.toLocaleDateString('en-IN', {
                                 day: '2-digit',
                                 month: 'short',
                                 year: 'numeric'
                             })
-                            : 'Not available'
-                    );
-                    const time = document.createElement('p');
-                    time.className = 'mb-2';
+                            : 'Not available';
+                    addInfo('bi-calendar-event', formattedDate);
+                    // TIME
                     const timeValue = interview.interview_time
                         ? new Date('1970-01-01T' + interview.interview_time)
                         : null;
-                    time.textContent = 'Time: ' + (
+                    const formattedTime =
                         timeValue && !isNaN(timeValue.getTime())
                             ? timeValue.toLocaleTimeString('en-IN', {
                                 hour: '2-digit',
                                 minute: '2-digit',
                                 hour12: true
                             })
-                            : 'Not available'
+                            : 'Not available';
+                    addInfo('bi-clock', formattedTime);
+                    // INTERVIEW TYPE
+                    const interviewType = (interview.interview_type || 'Not specified').toLowerCase();
+                    addInfo(
+                        interviewType === 'online' ? 'bi-camera-video' : 'bi-geo-alt',
+                        interviewType.charAt(0).toUpperCase() + interviewType.slice(1)
                     );
-                    const type = document.createElement('p');
-                    type.className = 'mb-2';
-                    type.textContent =
-                        'Type: ' +
-                        (interview.interview_type || 'Not specified').toUpperCase();
+                    // ONLINE OR OFFLINE DETAILS
                     const details = document.createElement('div');
                     details.className = 'mb-3';
-
-                    if (interview.interview_type === 'online') {
-                        if (interview.meeting_link) {
+                    const meetingLink = interview.meeting_link || interview.metting_link;
+                    if (interviewType === 'online') {
+                        if (meetingLink) {
                             const link = document.createElement('a');
-                            link.href = interview.meeting_link;
+                            link.href = meetingLink;
                             link.target = '_blank';
                             link.rel = 'noopener noreferrer';
-                            link.className = 'btn btn-outline-primary btn-sm';
-                            link.textContent = 'Join Interview';
-                            details.appendChild(link);
+                            link.className = 'interview-join-btn';
                         } else {
                             details.textContent = 'Meeting link not available.';
+                            details.className = 'text-muted small mb-3';
                         }
-                    } else if (interview.interview_type === 'offline') {
-                        details.textContent =
-                            'Location: ' +
-                            (interview.location || 'Not specified');
+                    } else if (interviewType === 'offline') {
+                        addInfo(
+                            'bi-geo-alt',
+                            interview.location || 'Location not specified'
+                        );
                     }
+                    // NOTE
                     const note = document.createElement('p');
-                    note.className = 'text-muted small mb-3';
-                    note.textContent =
-                        'Note: ' +
-                        (interview.note || 'No additional notes.');
-                    const status = document.createElement('span');
-                    const interviewStatus =
-                        (interview.status || 'scheduled').toLowerCase();
-                    status.className = 'badge ';
-                    if (interviewStatus === 'scheduled') {
-                        status.className += 'bg-success';
-                    } else if (interviewStatus === 'completed') {
-                        status.className += 'bg-primary';
-                    } else {
-                        status.className += 'bg-danger';
+                    note.className = 'interview-note';
+                    note.textContent = interview.note
+                        ? 'Note: ' + interview.note
+                        : 'No additional notes.';
+                    body.append(header, infoList, details, note);
+                    // FOOTER
+                    const footer = document.createElement('div');
+                    footer.className = 'interview-card-footer';
+                    const typeLabel = document.createElement('span');
+                    typeLabel.className = 'interview-type';
+                    typeLabel.innerHTML =
+                        '<i class="bi bi-calendar2-check me-1"></i> Interview Details';
+                    footer.appendChild(typeLabel);
+                    if (interviewType === 'online' && meetingLink) {
+                        const joinButton = document.createElement('a');
+                        joinButton.href = meetingLink;
+                        joinButton.target = '_blank';
+                        joinButton.rel = 'noopener noreferrer';
+                        joinButton.className = 'interview-join-btn';
+                        joinButton.innerHTML = '<i class="bi bi-camera-video me-1"></i> Join Now';
+                        footer.appendChild(joinButton);
                     }
-                    status.textContent =
-                        interviewStatus.charAt(0).toUpperCase() +
-                        interviewStatus.slice(1);
-                    body.append(
-                        title,
-                        company,
-                        date,
-                        time,
-                        type,
-                        details,
-                        note,
-                        status
-                    );
-                    card.appendChild(body);
+                    card.append(body, footer);
                     column.appendChild(card);
                     container.appendChild(column);
                 });
+                message.style.display = 'none';
             } catch (error) {
                 console.error('Interview error:', error);
-                message.textContent = error.message;
+                message.style.display = 'block';
+                message.textContent = error.message || 'Unable to load interviews.';
                 message.className = 'text-danger text-center py-4';
             }
         }
@@ -1060,81 +2730,168 @@
             selectedNotificationId = notificationId;
             markReadModal.show();
         }
-        // LOAD MY NOTIFICATION
+        // STORE NOTIFICATIONS
+        let allCandidateNotifications = [];
+        // LOAD NOTIFICATIONS
         async function loadNotifications() {
-            const container =
-                document.getElementById('notificationsContainer');
-            const message =
-                document.getElementById('notificationsMessage');
-            if (!container || !message) {
-                console.error('Notification HTML elements are missing.');
-                return;
-            }
+            const container = document.getElementById('notificationsContainer');
+            const message = document.getElementById('notificationsMessage');
+            const unreadCount = document.getElementById('unreadNotificationsCount');
+            if (!container || !message) return;
             container.innerHTML = '';
-            message.textContent = 'Loading notifications...';
+            message.style.display = 'block';
             message.className = 'text-center text-muted py-4';
+            message.textContent = 'Loading notifications...';
             try {
                 const data = await apiRequest('/api/notifications/');
-                const notifications = getRows(data);
-                if (notifications.length === 0) {
+                allCandidateNotifications = getRows(data);
+                const unread = allCandidateNotifications.filter(
+                    notification => !notification.is_read
+                ).length;
+                if (unreadCount) {
+                    unreadCount.textContent = unread;
+                }
+                if (allCandidateNotifications.length === 0) {
                     message.textContent = 'You have no notifications.';
                     return;
                 }
-                message.textContent = '';
-                notifications.forEach(notification => {
-                    const column = document.createElement('div');
-                    column.className = 'col-12';
-                    const card = document.createElement('div');
-                    card.className = 'card shadow-sm';
-                    const body = document.createElement('div');
-                    body.className = 'card-body';
-                    const title = document.createElement('h5');
-                    title.className = 'fw-bold';
-                    title.textContent = notification.title;
-                    const text = document.createElement('p');
-                    text.className = 'text-muted mb-2';
-                    text.textContent = notification.message;
-                    const date = document.createElement('small');
-                    date.className = 'text-muted';
-                    date.textContent = notification.created_at
-                        ? new Date(
-                            notification.created_at
-                        ).toLocaleString('en-IN')
-                        : '';
-                    const status = document.createElement('span');
-                    status.className = notification.is_read
-                        ? 'badge bg-secondary'
-                        : 'badge bg-primary';
-                    status.textContent = notification.is_read
-                        ? 'Read'
-                        : 'Unread';
-                    body.append(
-                        title,
-                        text,
-                        date,
-                        document.createElement('br'),
-                        status
-                    );
-
-                    if (!notification.is_read) {
-                        const button = document.createElement('button');
-                        button.className = 'btn btn-outline-primary btn-sm mt-3';
-                        button.textContent = 'Mark as Read';
-                        button.addEventListener('click', () => {
-                            openMarkReadModal(notification.id);
+                message.style.display = 'none';
+                // FILTER BUTTONS
+                document.querySelectorAll('.notification-filter').forEach(button => {
+                    button.onclick = function () {
+                        document.querySelectorAll('.notification-filter').forEach(btn => {
+                            btn.classList.remove('active');
                         });
-                        body.appendChild(button);
-                    }
-                    card.appendChild(body);
-                    column.appendChild(card);
-                    container.appendChild(column);
+                        this.classList.add('active');
+                        renderNotifications(this.dataset.filter || 'all');
+                    };
                 });
+                renderNotifications('all');
             } catch (error) {
                 console.error('Notification error:', error);
-                message.textContent = error.message;
-                message.className =
-                    'text-danger text-center py-4';
+                message.style.display = 'block';
+                message.textContent = error.message || 'Unable to load notifications.';
+                message.className = 'text-danger text-center py-4';
             }
+        }
+        // DISPLAY NOTIFICATIONS
+        function renderNotifications(filter = 'all') {
+            const container = document.getElementById('notificationsContainer');
+            const message = document.getElementById('notificationsMessage');
+            if (!container || !message) return;
+            container.innerHTML = '';
+            let filteredNotifications = allCandidateNotifications;
+            if (filter === 'unread') {
+                filteredNotifications = allCandidateNotifications.filter(
+                    notification => !notification.is_read
+                );
+            }
+            if (filter === 'read') {
+                filteredNotifications = allCandidateNotifications.filter(
+                    notification => notification.is_read
+                );
+            }
+            if (filteredNotifications.length === 0) {
+                message.style.display = 'block';
+                message.className = 'text-center text-muted py-4';
+                message.textContent = filter === 'unread'
+                    ? 'You have no unread notifications.'
+                    : filter === 'read'
+                        ? 'You have no read notifications.'
+                        : 'You have no notifications.';
+                return;
+            }
+            message.style.display = 'none';
+            filteredNotifications.forEach(notification => {
+                const type = (
+                    notification.notification_type ||
+                    notification.type ||
+                    ''
+                ).toLowerCase();
+                // ICON AND COLOUR
+                let iconClass = 'bi-bell';
+                let iconType = 'default';
+                if (type.includes('scheduled')) {
+                    iconClass = 'bi-calendar-check';
+                    iconType = 'scheduled';
+                }
+                else if (type.includes('updated')) {
+                    iconClass = 'bi-calendar-event';
+                    iconType = 'updated';
+                }
+                else if (type.includes('cancelled')) {
+                    iconClass = 'bi-calendar-x';
+                    iconType = 'cancelled';
+                }
+                else if (type.includes('completed')) {
+                    iconClass = 'bi-check-circle';
+                    iconType = 'completed';
+                }
+                // CARD
+                const card = document.createElement('div');
+                card.className = 'notification-card';
+                if (!notification.is_read) {
+                    card.classList.add('unread');
+                }
+                // ICON
+                const iconBox = document.createElement('div');
+                iconBox.className = `notification-icon ${iconType}`;
+                const icon = document.createElement('i');
+                icon.className = `bi ${iconClass}`;
+                iconBox.appendChild(icon);
+                // CONTENT
+                const content = document.createElement('div');
+                content.className = 'notification-content';
+                const heading = document.createElement('div');
+                heading.className = 'd-flex align-items-center gap-2 flex-wrap mb-2';
+                const title = document.createElement('h6');
+                title.className = 'notification-title mb-0';
+                title.textContent = notification.title || 'Notification';
+                const readLabel = document.createElement('span');
+                if (notification.is_read) {
+                    readLabel.className = 'notification-read-label';
+                    readLabel.textContent = 'Read';
+                } else {
+                    readLabel.className = 'notification-unread-label';
+                    readLabel.textContent = 'Unread';
+                }
+                heading.append(title, readLabel);
+                // MESSAGE
+                const description = document.createElement('p');
+                description.className = 'notification-description';
+                description.textContent = notification.message || 'No additional details.';
+                // DATE
+                const date = document.createElement('small');
+                date.className = 'notification-date';
+                if (notification.created_at) {
+                    const dateValue = new Date(notification.created_at);
+                    date.textContent = !isNaN(dateValue.getTime())
+                        ? dateValue.toLocaleString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                        : 'Date not available';
+                } else {
+                    date.textContent = 'Date not available';
+                }
+                content.append(heading, description, date);
+                // MARK AS READ BUTTON
+                if (!notification.is_read) {
+                    const action = document.createElement('button');
+                    action.className = 'notification-action';
+                    action.innerHTML = '<i class="bi bi-check2 me-1"></i> Mark as Read';
+                    action.addEventListener('click', () => {
+                        openMarkReadModal(notification.id);
+                    });
+                    card.append(iconBox, content, action);
+                } else {
+                    card.append(iconBox, content);
+                }
+                container.appendChild(card);
+            });
         }
         // CONFIRM MARK NOTIFICATION AS READ
         const confirmMarkReadBtn = document.getElementById('confirmMarkReadBtn');
@@ -1162,7 +2919,6 @@
                                 })
                             }
                         );
-
                         if (response.status === 401) {
                             localStorage.removeItem('access_token');
                             localStorage.removeItem('refresh_token');
@@ -1174,7 +2930,6 @@
                         console.log('Status Text:', response.statusText);
                         const errorData = await response.json().catch(() => ({}));
                         console.log('API Response:', errorData);
-
                         if (!response.ok) {
                             throw new Error(
                                 errorData.detail ||
@@ -1203,9 +2958,8 @@
             loadLatestJobs();
             loadApplicationsCount();
             loadSavedJobsCount();
+            loadInterviewCount();
         }
     </script>
-
 </body>
-
 </html>

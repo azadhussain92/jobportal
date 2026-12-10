@@ -40,7 +40,20 @@ class ApplyJobAPIView(generics.CreateAPIView):
     permission_classes = [IsAuthenticated, IsCandidate]
 
     def perform_create(self, serializer):
-        serializer.save(candidate=self.request.user)
+        application = serializer.save(candidate=self.request.user)
+
+        from notifications.models import Notification
+
+        Notification.objects.create(
+            recipint=application.job.recruiter,
+            application=application,
+            notification_type='application_received',
+            title='New Job Application',
+            message=(
+                f"{application.candidate.username} applied for "
+                f"{application.job.title}."
+            )
+        )
 
 #This API allows candidates to see all jobs they have applied for.
 class MyApplicationsAPIView(generics.ListAPIView):
@@ -146,7 +159,6 @@ class JobFilterAPIView(generics.ListAPIView):
             queryset = queryset.filter(job_type__iexact=job_type)
         return queryset
 
-
 class JobListAPIView(generics.ListAPIView):
 
     serializer_class = JobSerializer
@@ -154,23 +166,60 @@ class JobListAPIView(generics.ListAPIView):
     pagination_class = JobPagination
 
     def get_queryset(self):
+
         queryset = Job.objects.filter(is_active=True)
-        # CATEGORY FILTER
+
+        # Search by job title or company
+        title = self.request.query_params.get('title')
+
+        if title:
+            from django.db.models import Q
+
+            queryset = queryset.filter(
+                Q(title__icontains=title) |
+                Q(company_name__icontains=title)
+            )
+
+        # Location filter
+        location = self.request.query_params.get('location')
+
+        if location:
+            queryset = queryset.filter(
+                location__icontains=location
+            )
+
+        # Category filter
         category = self.request.query_params.get('category')
+
         if category:
             queryset = queryset.filter(category=category)
+
+        # Job type filter
+        job_type = self.request.query_params.get('job_type')
+
+        if job_type:
+            queryset = queryset.filter(job_type=job_type)
+
+        # Sorting
         sort_by = self.request.query_params.get('sort', 'newest')
+
         if sort_by == 'newest':
             queryset = queryset.order_by('-created_at')
+
         elif sort_by == 'oldest':
             queryset = queryset.order_by('created_at')
+
         elif sort_by == 'salary_high':
             queryset = queryset.order_by('-salary')
+
         elif sort_by == 'salary_low':
             queryset = queryset.order_by('salary')
+
         else:
             queryset = queryset.order_by('-created_at')
+
         return queryset
+
 
 # Update your existing JobSearchAPIView:
 class JobSearchAPIView(generics.ListAPIView):
@@ -184,27 +233,69 @@ class JobSearchAPIView(generics.ListAPIView):
         location = self.request.query_params.get('location')
         min_salary = self.request.query_params.get('min_salary')
         max_salary = self.request.query_params.get('max_salary')
-        job_type = self.request.query_params.get('job_tpye')
+        # job_type = self.request.query_params.get('job_tpye')
+        job_type = self.request.query_params.get('job_type')
 
         if title:
             queryset = queryset.filter(title__icontains=title)
         if location:
             queryset = queryset.filter(location__icontains=location)
         if min_salary:
+            # queryset = queryset.filter(min_salary__icontains=min_salary)
             queryset = queryset.filter(min_salary__icontains=min_salary)
         if max_salary:
+            # queryset = queryset.filter(max_salary__icontains=max_salary)
             queryset = queryset.filter(max_salary__icontains=max_salary)
+
         if job_type:
             queryset = queryset.filter(job_type__icontains=job_type)
         return queryset
 
 # Save Job and Unsave Job APIs.
 class SaveJobAPIView(generics.CreateAPIView):
-    serializer_class = SavedJobSerializer
-    permission_classes = [IsAuthenticated,IsCandidate]
 
-    def perform_create(self, serializer):
-        serializer.save(candidate=self.request.user)
+    serializer_class = SavedJobSerializer
+    permission_classes = [IsAuthenticated, IsCandidate]
+
+    def create(self, request, *args, **kwargs):
+
+        job_id = request.data.get('job')
+
+        if not job_id:
+            return Response(
+                {'detail': 'Job ID is required.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        job = Job.objects.filter(
+            id=job_id,
+            is_active=True
+        ).first()
+
+        if not job:
+            return Response(
+                {'detail': 'Job not found or inactive.'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        saved_job, created = SavedJob.objects.get_or_create(
+            candidate=request.user,
+            job=job
+        )
+
+        if not created:
+            return Response(
+                {'detail': 'You have already saved this job.'},
+                status=status.HTTP_200_OK
+            )
+
+        serializer = self.get_serializer(saved_job)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED
+        )
+
 
 # Create the Unsave Job API
 class UnsaveJobAPIView(generics.DestroyAPIView):
@@ -227,6 +318,11 @@ def job_list_page(request):
 
 def job_detail_page(request, pk):
     return render(request, 'jobs/job_detail.html', {
+        'job_id': pk
+    })
+
+def apply_job_page(request, pk):
+    return render(request, 'jobs/apply_job.html', {
         'job_id': pk
     })
 

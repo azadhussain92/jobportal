@@ -1,71 +1,325 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | JobPortal</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            min-height: 100%;
+        }
         body {
             min-height: 100vh;
-            background: #f1f5f9;
+            margin: 0;
             font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #d8e8ff);
             display: flex;
             flex-direction: column;
         }
         .navbar {
-            padding: 16px 0;
+            background: linear-gradient(90deg, #ffffff, #edf4ff);
+            padding: 13px 0;
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.12);
+        }
+        .navbar .container {
+            max-width: 1200px;
         }
         .navbar-brand {
-            font-size: 25px;
+            font-size: 27px;
             font-weight: 800;
-            color: #2563eb !important;
+            color: #1555d9 !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand i {
+            margin-right: 7px;
+        }
+        .nav-btn {
+            border-radius: 9px;
+            padding: 9px 18px;
+            font-weight: 600;
+            font-size: 14px;
         }
         .register-wrapper {
             flex: 1;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 15px;
+            padding: 35px 20px;
         }
         .register-card {
-            background: white;
             width: 100%;
-            max-width: 520px;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+            max-width: 1100px;
+            min-width: 0;
+            min-height: 650px;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 42% 58%;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(37, 99, 235, 0.16);
         }
-        .register-icon {
-            width: 65px;
-            height: 65px;
-            background: #eff6ff;
-            color: #2563eb;
-            border-radius: 15px;
+        .welcome-panel {
+            background: linear-gradient(145deg,
+                    #1684ff 0%,
+                    #0754d4 55%,
+                    #0738a9 100%);
+            color: white;
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+        }
+        /* Background circles */
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            top: -130px;
+            right: -120px;
+        }
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 50%;
+            bottom: -130px;
+            left: -100px;
+        }
+        .welcome-content,
+        .welcome-footer {
+            position: relative;
+            z-index: 2;
+        }
+        /* Left heading */
+        .welcome-content h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .welcome-content p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #e0edff;
+            margin-bottom: 15px;
+        }
+        /* JOB ILLUSTRATION */
+        .illustration {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            margin-top: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        /* Job paper */
+        .job-paper {
+            position: absolute;
+            left: 27%;
+            top: 20px;
+            width: 145px;
+            height: 175px;
+            background: #ffffff;
+            color: #1648ae;
+            padding: 15px;
+            border-radius: 6px;
+            transform: rotate(-5deg);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        .job-paper h3 {
+            font-size: 25px;
+            font-weight: 900;
+            text-align: center;
+            margin: 0 0 10px;
+        }
+        .paper-line {
+            height: 7px;
+            background: #b9d4ff;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+        .paper-line.short {
+            width: 65%;
+        }
+        .search-icon {
+            position: absolute;
+            left: 22px;
+            bottom: 2px;
+            font-size: 55px;
+            color: #173e91;
+        }
+        /* Plant */
+        .plant {
+            position: absolute;
+            left: 5px;
+            bottom: 15px;
             font-size: 30px;
-            margin: 0 auto 18px;
+            color: #20d49b;
         }
+        .plant-pot {
+            width: 35px;
+            height: 25px;
+            background: #e9a66b;
+            border-radius: 3px 3px 10px 10px;
+            margin-left: 5px;
+        }
+        /* Person */
+        .person-illustration {
+            position: absolute;
+            right: 12px;
+            bottom: 15px;
+            color: #172e68;
+        }
+        .person-illustration>i {
+            font-size: 105px;
+            color: #f4b18b;
+        }
+        .laptop {
+            background: #172e68;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 30px;
+            text-align: center;
+            margin-top: -15px;
+        }
+        /* LEFT PANEL BENEFITS */
+        .welcome-footer {
+            margin-top: 15px;
+        }
+        .welcome-content {
+            padding-top: 70px;
+        }
+        .welcome-footer {
+            margin-bottom: 30px;
+        }
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #ffffff;
+        }
+        .benefit i {
+            width: 29px;
+            height: 29px;
+            min-width: 29px;
+            background: #10c995;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        /* =====================================
+   RIGHT FORM PANEL
+===================================== */
+        .form-panel {
+            width: 100%;
+            min-width: 0;
+            background: #ffffff;
+            padding: 35px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-panel form {
+            width: 100%;
+            min-width: 0;
+        }
+        /* FORM HEADING */
+        .form-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .form-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #eaf2ff;
+            color: #075be7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 15px;
+        }
+        .form-heading h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+        .form-heading p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+        /* FORM LABELS */
         .form-label {
-            font-weight: 600;
+            display: block;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 7px;
+            font-size: 14px;
         }
-        .form-control, .form-select {
-            padding: 11px;
-            border-radius: 8px;
+         /* INPUT FIELDS */
+        .form-control,
+        .form-select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid #d7dfed;
+            border-radius: 9px;
+            background-color: #ffffff;
+            font-size: 14px;
+            color: #334155;
+            transition: all 0.2s ease;
         }
-        .btn-primary {
-            background: #2563eb;
+        .form-control:focus,
+        .form-select:focus {
             border-color: #2563eb;
-            padding: 12px;
-            font-weight: 600;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            outline: none;
         }
-        .btn-primary:hover {
-            background: #1d4ed8;
+         /* INPUT ICONS */
+        .input-group-icon {
+            position: relative;
+            width: 100%;
+            min-width: 0;
         }
+        .input-group-icon>i:first-child {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .input-group-icon .form-control,
+        .input-group-icon .form-select {
+            padding-left: 42px;
+        }
+        /* PASSWORD TOGGLE */
         .password-wrapper {
             position: relative;
         }
@@ -74,197 +328,466 @@
         }
         .password-toggle {
             position: absolute;
-            right: 14px;
+            right: 15px;
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
             color: #64748b;
+            font-size: 18px;
+            z-index: 3;
         }
+        .password-toggle:hover {
+            color: #2563eb;
+        }
+        /* REGISTER BUTTON */
+        .register-btn {
+            width: 100%;
+            background: linear-gradient(90deg,#1267f5,#0646d5);
+            border: none;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .register-btn:hover {
+            background: linear-gradient(90deg,#0754d4,#0738a9);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.25);
+            color: #ffffff;
+        }
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        /* LOGIN LINK */
+        .login-link {
+            color: #1555d9;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .login-link:hover {
+            text-decoration: underline;
+        }
+        /* OR DIVIDER */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #64748b;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        /* MESSAGE */
+        #message {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+        /* FOOTER */
         footer {
             background: #101827;
             color: #cbd5e1;
-            padding: 18px;
+            padding: 17px;
             text-align: center;
+        }
+        /* SMALL LAPTOP */
+        @media (max-width: 1000px) and (min-width: 768px) {
+            .register-card {
+                grid-template-columns: 40% 60%;
+            }
+            .welcome-panel {
+                padding: 35px 25px;
+            }
+            .welcome-content h1 {
+                font-size: 34px;
+            }
+            .form-panel {
+                padding: 35px 30px;
+            }
+            .illustration {
+                height: 230px;
+            }
+            .job-paper {
+                left: 20%;
+            }
+            .person-illustration {
+                right: 0;
+            }
+        }
+        /* TABLET AND MOBILE */
+        @media (max-width: 767px) {
+            .register-wrapper {
+                padding: 20px 12px;
+            }
+            .register-card {
+                max-width: 550px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 15px;
+            }
+            .welcome-panel {
+                padding: 30px 25px;
+            }
+            .welcome-content h1 {
+                font-size: 32px;
+            }
+            .welcome-content p {
+                font-size: 15px;
+            }
+            .illustration {
+                height: 210px;
+            }
+            .job-paper {
+                left: 30%;
+            }
+            .welcome-footer {
+                margin-top: 15px;
+            }
+            .form-panel {
+                padding: 35px 25px;
+            }
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+        /* SMALL MOBILE */
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 21px;
+            }
+            .nav-btn {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+            .welcome-panel {
+                padding: 25px 20px;
+            }
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+            .illustration {
+                height: 190px;
+            }
+            .job-paper {
+                width: 120px;
+                height: 155px;
+                left: 25%;
+            }
+            .person-illustration>i {
+                font-size: 80px;
+            }
+            .form-panel {
+                padding: 28px 18px;
+            }
+            .form-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+            }
+            .form-heading h2 {
+                font-size: 24px;
+            }
+            .benefit {
+                font-size: 14px;
+            }
+        }
+        /* EXTRA SMALL MOBILE */
+        @media (max-width: 360px) {
+            .navbar-brand {
+                font-size: 18px;
+            }
+            .nav-btn {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+            .welcome-content h1 {
+                font-size: 25px;
+            }
+            .form-panel {
+                padding: 25px 14px;
+            }
         }
     </style>
 </head>
 <body>
-<!-- NAVBAR -->
-<nav class="navbar bg-white shadow-sm">
-    <div class="container">
-        <a class="navbar-brand" href="/">
-            <i class="bi bi-briefcase-fill"></i> JobPortal
-        </a>
-        <a href="/" class="btn btn-outline-primary">
-            <i class="bi bi-house"></i> Home
-        </a>
-    </div>
-</nav>
-<!-- REGISTER FORM -->
-<div class="register-wrapper">
-    <div class="register-card">
-        <div class="text-center">
-            <div class="register-icon">
-                <i class="bi bi-person-plus"></i>
-            </div>
-            <h2 class="fw-bold">Create Your Account</h2>
-            <p class="text-muted">
-                Join JobPortal and explore new opportunities.
-            </p>
-        </div>
-        <!-- MESSAGE -->
-        <div id="message" class="alert d-none" role="alert"></div>
-        <form id="registerForm">
-            {% csrf_token %}
-            <!-- USERNAME -->
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-                <input type="text"id="username"class="form-control"placeholder="Enter your username"required>
-            </div>
-            <!-- EMAIL -->
-            <div class="mb-3">
-                <label class="form-label">Email Address</label>
-                <input type="email"id="email"class="form-control"placeholder="Enter your email"required>
-            </div>
-            <!-- PHONE -->
-            <div class="mb-3">
-                <label class="form-label">Phone Number</label>
-                <input type="tel"id="phone"class="form-control"placeholder="Enter your phone number">
-            </div>
-            <!-- ROLE -->
-            <div class="mb-3">
-                <label class="form-label">Register As</label>
-                <select id="role" class="form-select" required>
-                    <option value="">Select your role</option>
-                    <option value="candidate">Candidate</option>
-                    <option value="recruiter">Recruiter</option>
-                </select>
-
-            </div>
-            <!-- PASSWORD -->
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <div class="password-wrapper">
-                    <input type="password"id="password"class="form-control"placeholder="Create a password"required>
-                    <i class="bi bi-eye password-toggle"id="togglePassword"></i>
-                </div>
-            </div>
-            <!-- CONFIRM PASSWORD -->
-            <div class="mb-4">
-                <label class="form-label">Confirm Password</label>
-                <div class="password-wrapper">
-                    <input type="password"id="confirmPassword"class="form-control"placeholder="Confirm your password"required>
-                    <i class="bi bi-eye password-toggle"id="toggleConfirmPassword"></i>
-                </div>
-            </div>
-            <button type="submit"id="registerButton"class="btn btn-primary w-100">
-                <i class="bi bi-person-plus"></i>
-                Create Account
-            </button>
-        </form>
-
-        <div class="text-center mt-4">
-            <p class="text-muted mb-0">
-                Already have an account?
-                <a href="/login/"class="text-primary fw-bold text-decoration-none">
-                    Login
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand text-decoration-none" href="/">
+                <i class="bi bi-briefcase-fill"></i> JobPortal
+            </a>
+            <div class="d-flex gap-2">
+                <a href="/" class="btn btn-outline-primary nav-btn">
+                    <i class="bi bi-house"></i> Home
                 </a>
-            </p>
+                <a href="{% url 'login_page' %}" class="btn btn-primary nav-btn">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            </div>
         </div>
-    </div>
-</div>
-<!-- FOOTER -->
-<footer>
-    <small>© 2026 JobPortal. All Rights Reserved.</small>
-</footer>
-
-<script>
-    // SHOW / HIDE PASSWORD
-    function setupPasswordToggle(inputId, toggleId) {
-        const password = document.getElementById(inputId);
-        const toggle = document.getElementById(toggleId);
-        toggle.addEventListener('click', function() {
-            if (password.type === 'password') {
-                password.type = 'text';
-                this.classList.replace('bi-eye', 'bi-eye-slash');
-            } else {
-                password.type = 'password';
-                this.classList.replace('bi-eye-slash', 'bi-eye');
-            }
-        });
-    }
-    setupPasswordToggle('password', 'togglePassword');
-    setupPasswordToggle('confirmPassword', 'toggleConfirmPassword');
-    // REGISTER API
-    document.getElementById('registerForm').addEventListener(
-        'submit',
-        async function(event) {
-            event.preventDefault();
-            const message = document.getElementById('message');
-            const button = document.getElementById('registerButton');
-            const username = document.getElementById('username').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const role = document.getElementById('role').value;
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            message.className = 'alert d-none';
-
-            // CHECK PASSWORD
-
-            if (password !== confirmPassword) {
-                message.className = 'alert alert-danger';
-                message.textContent = 'Passwords do not match.';
-                return;
-            }
-            button.disabled = true;
-            button.textContent = 'Creating Account...';
-            try {
-                const response = await fetch("{% url 'register_api' %}", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': document.querySelector(
-                            '[name=csrfmiddlewaretoken]'
-                        ).value
-                    },
-                    body: JSON.stringify({
-                        username: username,
-                        email: email,
-                        phone: phone,
-                        role: role,
-                        password: password
-                    })
-                });
-
-                const data = await response.json();
-                if (!response.ok) {
-                    const errors = Object.entries(data)
-                        .map(([field, value]) => {
-                            return field + ': ' +
-                                (Array.isArray(value) ? value.join(', ') : value);
-                        })
-                        .join(' | ');
-                    throw new Error(
-                        errors || 'Registration failed.'
-                    );
+    </nav>
+    <!-- REGISTRATION -->
+    <main class="register-wrapper">
+        <div class="register-card">
+            <!-- LEFT PANEL -->
+            <div class="welcome-panel">
+                <div class="welcome-content">
+                    <h1>Create Your Account</h1>
+                    <p>
+                        Join JobPortal and explore new opportunities.
+                        Build your career with the right opportunities.
+                    </p>
+                    <div class="illustration">
+                        <div class="job-paper">
+                            <h3>JOBS</h3>
+                            <div class="paper-line"></div>
+                            <div class="paper-line"></div>
+                            <div class="paper-line short"></div>
+                            <i class="bi bi-search search-icon"></i>
+                        </div>
+                        <div class="plant">
+                            <i class="bi bi-flower1"></i>
+                            <i class="bi bi-flower1"></i>
+                            <div class="plant-pot"></div>
+                        </div>
+                        <div class="person-illustration">
+                            <i class="bi bi-person-fill"></i>
+                            <div class="laptop">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-footer">
+                    <div class="benefit">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Find your dream job</span>
+                    </div>
+                    <div class="benefit">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Connect with top employers</span>
+                    </div>
+                    <div class="benefit">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Grow your career</span>
+                    </div>
+                </div>
+            </div>
+            <!-- RIGHT PANEL -->
+            <div class="form-panel">
+                <div class="form-heading">
+                    <div class="form-icon">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Enter your details to get started.</p>
+                </div>
+                <!-- MESSAGE -->
+                <div id="message" class="alert d-none" role="alert"></div>
+                <!-- REGISTER FORM -->
+                <form id="registerForm">
+                    {% csrf_token %}
+                    <!-- USERNAME -->
+                    <div class="mb-3">
+                        <label class="form-label" for="username">
+                            Username
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="bi bi-person"></i>
+                            <input type="text" id="username" class="form-control" placeholder="Enter your username"
+                                autocomplete="username" required>
+                        </div>
+                    </div>
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        <label class="form-label" for="email">
+                            Email Address
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email"
+                                autocomplete="email" required>
+                        </div>
+                    </div>
+                    <!-- PHONE -->
+                    <div class="mb-3">
+                        <label class="form-label" for="phone">
+                            Phone Number
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="bi bi-telephone"></i>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number"
+                                autocomplete="tel">
+                        </div>
+                    </div>
+                    <!-- ROLE -->
+                    <div class="mb-3">
+                        <label class="form-label" for="role">
+                            Register As
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="bi bi-briefcase"></i>
+                            <select id="role" class="form-select" required>
+                                <option value="">Select your role</option>
+                                <option value="candidate">Candidate</option>
+                                <option value="recruiter">Recruiter</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- PASSWORD -->
+                    <div class="mb-3">
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+                        <div class="password-wrapper input-group-icon">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" id="password" class="form-control" placeholder="Create a password"
+                                autocomplete="new-password" required>
+                            <i class="bi bi-eye password-toggle" id="togglePassword" role="button"
+                                aria-label="Show password" tabindex="0"></i>
+                        </div>
+                    </div>
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="mb-4">
+                        <label class="form-label" for="confirmPassword">
+                            Confirm Password
+                        </label>
+                        <div class="password-wrapper input-group-icon">
+                            <i class="bi bi-lock-fill"></i>
+                            <input type="password" id="confirmPassword" class="form-control"
+                                placeholder="Confirm your password" autocomplete="new-password" required>
+                            <i class="bi bi-eye password-toggle" id="toggleConfirmPassword" role="button"
+                                aria-label="Show confirm password" tabindex="0"></i>
+                        </div>
+                    </div>
+                    <!-- SUBMIT -->
+                    <button type="submit" id="registerButton" class="btn register-btn w-100">
+                        <i class="bi bi-person-plus me-2"></i>
+                        Create Account
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </form>
+                <div class="divider">OR</div>
+                <div class="text-center">
+                    <span class="text-muted">
+                        Already have an account?
+                    </span>
+                    <a href="{% url 'login_page' %}" class="login-link ms-1">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <small>© 2026 JobPortal. All Rights Reserved.</small>
+    </footer>
+    <script>
+        // SHOW / HIDE PASSWORD
+        function setupPasswordToggle(inputId, toggleId) {
+            const password = document.getElementById(inputId);
+            const toggle = document.getElementById(toggleId);
+            function changeVisibility() {
+                if (password.type === 'password') {
+                    password.type = 'text';
+                    toggle.classList.replace('bi-eye', 'bi-eye-slash');
+                } else {
+                    password.type = 'password';
+                    toggle.classList.replace('bi-eye-slash', 'bi-eye');
                 }
-                message.className = 'alert alert-success';
-                message.textContent = 'Registration successful! Redirecting to login...';
-                setTimeout(function() {
-                    window.location.href = "{% url 'login_page' %}";
-                }, 1500);
-            } catch(error) {
-                message.className = 'alert alert-danger';
-                message.textContent = error.message;
-            } finally {
-                button.disabled = false;
-                button.innerHTML = '<i class="bi bi-person-plus"></i> Create Account';
             }
+            toggle.addEventListener('click', changeVisibility);
+            toggle.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    changeVisibility();
+                }
+            });
         }
-    );
-
-</script>
-
+        setupPasswordToggle('password', 'togglePassword');
+        setupPasswordToggle('confirmPassword', 'toggleConfirmPassword');
+        // REGISTER API
+        document.getElementById('registerForm').addEventListener(
+            'submit',
+            async function (event) {
+                event.preventDefault();
+                const message = document.getElementById('message');
+                const button = document.getElementById('registerButton');
+                const username = document.getElementById('username').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const role = document.getElementById('role').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                message.className = 'alert d-none';
+                message.textContent = '';
+                // PASSWORD VALIDATION
+                if (password !== confirmPassword) {
+                    message.className = 'alert alert-danger';
+                    message.textContent = 'Passwords do not match.';
+                    return;
+                }
+                button.disabled = true;
+                button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+                try {
+                    const response = await fetch("{% url 'register_api' %}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': document.querySelector(
+                                '[name=csrfmiddlewaretoken]'
+                            ).value
+                        },
+                        body: JSON.stringify({
+                            username: username,
+                            email: email,
+                            phone: phone,
+                            role: role,
+                            password: password
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) {
+                        const errors = Object.entries(data)
+                            .map(([field, value]) => {
+                                return field + ': ' +
+                                    (Array.isArray(value)
+                                        ? value.join(', ')
+                                        : typeof value === 'object'
+                                            ? JSON.stringify(value)
+                                            : value);
+                            })
+                            .join(' | ');
+                        throw new Error(errors || 'Registration failed.');
+                    }
+                    message.className = 'alert alert-success';
+                    message.textContent =
+                        'Registration successful! Redirecting to login...';
+                    setTimeout(function () {
+                        window.location.href = "{% url 'login_page' %}";
+                    }, 1500);
+                } catch (error) {
+                    message.className = 'alert alert-danger';
+                    message.textContent = error.message;
+                } finally {
+                    button.disabled = false;
+                    button.innerHTML =
+                        '<i class="bi bi-person-plus me-2"></i>' +
+                        'Create Account' +
+                        '<i class="bi bi-arrow-right ms-2"></i>';
+                }
+            }
+        );
+    </script>
 </body>
 </html>

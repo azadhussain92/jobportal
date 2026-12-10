@@ -73,7 +73,7 @@ class CandidateInterviewListAPIView(generics.ListAPIView):
         ).select_related(
             'application__candidate',
             'application__job',
-            'recruiter'
+            'recruiter' 
         ).order_by('-interview_date', '-interview_time')
 
 
@@ -94,6 +94,7 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
             'application__job'
         )
 
+
     def perform_update(self, serializer):
 
         interview = self.get_object()
@@ -108,52 +109,46 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
         updated_interview = serializer.save()
 
         details_changed = (
-        old_date != updated_interview.interview_date or
-        old_time != updated_interview.interview_time or
-        old_type != updated_interview.interview_type or
-        old_link != updated_interview.metting_link or
-        old_location != updated_interview.location
-        )
+            old_date != updated_interview.interview_date or
+            old_time != updated_interview.interview_time or
+            old_type != updated_interview.interview_type or
+            old_link != updated_interview.metting_link or
+            old_location != updated_interview.location
+         )
+
+        status_changed = old_status != updated_interview.status
+
+        # No changes: do not create notification
+        if not details_changed and not status_changed:
+            return
 
         candidate = updated_interview.application.candidate
         job_title = updated_interview.application.job.title
 
         # Interview cancelled
-        if (
-            updated_interview.status == 'cancelled'
-            and old_status != 'cancelled'
-        ):
+        if updated_interview.status == 'cancelled' and status_changed:
 
             Notification.objects.create(
                 recipint=candidate,
                 interview=updated_interview,
                 notification_type='interview_cancelled',
                 title='Interview Cancelled',
-                message=(
-                    f"Your interview for {job_title} "
-                    f"has been cancelled."
-                )
+                message=f"Your interview for {job_title} has been cancelled."
             )
 
         # Interview completed
-        elif (
-            updated_interview.status == 'completed'
-            and old_status != 'completed'
-        ):
+        elif updated_interview.status == 'completed' and status_changed:
 
             Notification.objects.create(
                 recipint=candidate,
                 interview=updated_interview,
                 notification_type='interview_completed',
                 title='Interview Completed',
-                message=(
-                    f"Your interview for {job_title} "
-                    f"has been completed."
-                )
-            )
+                message=f"Your interview for {job_title} has been completed."
+         )
 
-        # Interview details or status updated
-        elif details_changed or old_status != updated_interview.status:
+        # Other interview changes
+        else:
 
             Notification.objects.create(
                 recipint=candidate,
@@ -162,6 +157,6 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
                 title='Interview Updated',
                 message=(
                     f"Your interview for {job_title} "
-                    f"has been updated. Please check the new details."
+                    "has been updated. Please check the new details."
                 )
             )
