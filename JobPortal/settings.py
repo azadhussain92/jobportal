@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     # 'applications',
     'interviews',
     'notifications',
+    'resume_enhancer',
 ]
 
 MIDDLEWARE = [
@@ -101,6 +102,12 @@ DATABASES = {
 AUTH_USER_MODEL = 'accounts.User'
 
 
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 

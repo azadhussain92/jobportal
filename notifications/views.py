@@ -13,8 +13,14 @@ class NotificationListAPIView(generics.ListAPIView):
 
     def get_queryset(self):
         return Notification.objects.filter(
-            recipint = self.request.user
-        ).select_related('interview').order_by('-created_at')
+            recipint=self.request.user
+        ).exclude(
+            notification_type='application_received'
+        ).select_related(
+            'interview',
+            'application',
+            'application__job'
+        ).order_by('-created_at')
 
 class MarkNotificationReadAPIView(generics.UpdateAPIView):
 
@@ -31,11 +37,21 @@ class MarkNotificationReadAPIView(generics.UpdateAPIView):
 class RecruiterNotificationAPIView(generics.ListAPIView):
     serializer_class = RecruiterNotificationSerializer
     permission_classes = [IsAuthenticated, IsRecruiter]
-    
+
     def get_queryset(self):
         return Notification.objects.filter(
-            Q(application__job__recruiter=self.request.user) |
-            Q(interview__recruiter=self.request.user)
+            recipint=self.request.user
+        ).filter(
+            Q(notification_type='application_received') |
+            Q(
+                interview__recruiter=self.request.user,
+                notification_type__in=[
+                    'interview_scheduled',
+                    'interview_updated',
+                    'interview_cancelled',
+                    'interview_completed',
+                ]
+            )
         ).select_related(
             'recipint',
             'application__candidate',

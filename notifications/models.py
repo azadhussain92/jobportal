@@ -9,6 +9,10 @@ class Notification(models.Model):
     ('interview_cancelled', 'Interview Cancelled'),
     ('interview_completed', 'Interview Completed'),
     ('application_received', 'New Application'),
+    ('application_reviewed', 'Application Reviewed'),
+    ('application_shortlisted', 'Application Shortlisted'),
+    ('application_rejected', 'Application Rejected'),
+    ('application_accepted', 'Application Accepted'),
 ]
 
     recipint = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='notifications')

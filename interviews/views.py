@@ -15,11 +15,8 @@ class CreateInterviewAPIView(generics.CreateAPIView):
 
     serializer_class = InterviewSerializer
     permission_classes = [IsAuthenticated, IsRecruiter]
-
     def perform_create(self, serializer):
-
         application = serializer.validated_data['application']
-
         # Check job ownership
         if application.job.recruiter != self.request.user:
             raise PermissionDenied(
@@ -49,9 +46,7 @@ class RecruiterInterviewListAPIView(generics.ListAPIView):
 
     serializer_class = InterviewSerializer
     permission_classes = [IsAuthenticated, IsRecruiter]
-
     def get_queryset(self):
-
         return Interview.objects.filter(
             recruiter=self.request.user
         ).select_related(
@@ -65,9 +60,7 @@ class CandidateInterviewListAPIView(generics.ListAPIView):
 
     serializer_class = InterviewSerializer
     permission_classes = [IsAuthenticated, IsCandidate]
-
     def get_queryset(self):
-
         return Interview.objects.filter(
             application__candidate=self.request.user
         ).select_related(
@@ -82,32 +75,23 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
 
     serializer_class = InterviewSerializer
     permission_classes = [IsAuthenticated, IsRecruiter]
-
     http_method_names = ['put', 'patch', 'head', 'options']
-
     def get_queryset(self):
-
         return Interview.objects.filter(
             recruiter=self.request.user
         ).select_related(
             'application__candidate',
             'application__job'
         )
-
-
     def perform_update(self, serializer):
-
         interview = self.get_object()
-
         old_date = interview.interview_date
         old_time = interview.interview_time
         old_type = interview.interview_type
         old_status = interview.status
         old_link = interview.metting_link
         old_location = interview.location
-
         updated_interview = serializer.save()
-
         details_changed = (
             old_date != updated_interview.interview_date or
             old_time != updated_interview.interview_time or
@@ -115,19 +99,14 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
             old_link != updated_interview.metting_link or
             old_location != updated_interview.location
          )
-
         status_changed = old_status != updated_interview.status
-
         # No changes: do not create notification
         if not details_changed and not status_changed:
             return
-
         candidate = updated_interview.application.candidate
         job_title = updated_interview.application.job.title
-
         # Interview cancelled
         if updated_interview.status == 'cancelled' and status_changed:
-
             Notification.objects.create(
                 recipint=candidate,
                 interview=updated_interview,
@@ -138,7 +117,6 @@ class UpdateInterviewAPIView(generics.UpdateAPIView):
 
         # Interview completed
         elif updated_interview.status == 'completed' and status_changed:
-
             Notification.objects.create(
                 recipint=candidate,
                 interview=updated_interview,

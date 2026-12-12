@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import PostJobAPIView,JobListAPIView,JobDetailAPIview,JobUpdateAPIView,JobDeleteAPIView,ApplyJobAPIView,MyApplicationsAPIView,RecruiterApplicationsAPIView,ApplicationStatusUpdateAPIView,CandidateApplicationStatusAPIView,AdminJobListAPIView,AdminDeleteJobAPIView,AdminApplicationListAPIview,JobSerchAPIview,RecruiterJobListAPIView
-from .views import JobFilterAPIView,SaveJobAPIView,UnsaveJobAPIView,MySavedJobAPIview
+from .views import JobFilterAPIView,SaveJobAPIView,UnsaveJobAPIView,MySavedJobAPIview,RecruiterParsedResumeAPIView,RecruiterCandidateRankingAPIView
 
 
 urlpatterns = [
@@ -22,6 +22,14 @@ urlpatterns = [
     path('filter/',JobFilterAPIView.as_view(),name='job_filter'),
     path('save-job/',SaveJobAPIView.as_view(),name='save_job'),
     path('unsave-job/<int:pk>/',UnsaveJobAPIView.as_view(),name='unsave_job'),
-    path('my-saved-jobs/',MySavedJobAPIview.as_view(),name='my_saved_jobs')
+    path('my-saved-jobs/',MySavedJobAPIview.as_view(),name='my_saved_jobs'),
     # path('jobs/', job_list_page, name='job_list_page'),
+
+    path(
+        'recruiter/parsed-resume/<int:application_id>/',
+        RecruiterParsedResumeAPIView.as_view(),
+        name='recruiter-parsed-resume'
+    ),
+    path('recruiter/<int:job_id>/candidate-ranking/',RecruiterCandidateRankingAPIView.as_view(),name='candidate-ranking'),
+
 ]

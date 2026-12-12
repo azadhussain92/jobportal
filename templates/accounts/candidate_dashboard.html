@@ -1409,6 +1409,10 @@
             <i class="bi bi-calendar-check"></i>
             My Interviews
         </a>
+        <a href="#" data-section="resumeEnhancer">
+            <i class="bi bi-stars"></i>
+            AI Resume Enhancer
+        </a>
         <a href="#" data-section="notifications">
             <i class="bi bi-bell"></i>
             Notifications
@@ -1569,6 +1573,138 @@
                 Loading jobs...
             </div>
             <div class="row g-4" id="latestJobsContainer"></div>
+        </section>
+        <section id="resumeEnhancer" class="section">
+            <!-- PAGE HEADER -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-heading-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-1">AI Resume Enhancer</h4>
+                        <p class="text-muted mb-0">
+                            Improve your resume with AI and make it more ATS-friendly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- LEFT: UPLOAD RESUME -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <h5 class="fw-bold mb-2">
+                            <i class="bi bi-cloud-arrow-up text-primary me-2"></i>
+                            Upload Your Resume
+                        </h5>
+                        <p class="text-muted small mb-4">
+                            Upload your existing resume in PDF format for AI analysis.
+                        </p>
+                        <div
+                            class="border border-2 border-primary border-opacity-25 rounded-4 bg-light p-4 text-center mb-4">
+                            <input type="file" id="resumeFile" class="d-none" accept=".pdf,application/pdf">
+                            <label for="resumeFile" class="w-100 py-3" style="cursor: pointer;">
+                                <i class="bi bi-file-earmark-pdf text-primary fs-1"></i>
+                                <h6 class="fw-semibold mt-3 mb-2">
+                                    Click to upload your resume
+                                </h6>
+                                <p class="text-muted small mb-3">
+                                    PDF format only · Maximum file size 2 MB
+                                </p>
+                                <span id="selectedResumeName" class="text-primary fw-semibold small">
+                                    No file selected
+                                </span>
+                            </label>
+                        </div>
+                        <br><br><br><br>
+                        <button type="button" id="enhanceResumeButton" class="btn btn-primary rounded-3 py-3 w-100">
+                            <i class="bi bi-stars me-2"></i>
+                            Enhance My Resume with AI
+                        </button>
+                        <div id="resumeEnhancerMessage" class="mt-3"></div>
+                    </div>
+                </div>
+                <!-- RIGHT: AI FEATURES -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-magic text-primary me-2"></i>
+                            What AI Will Improve
+                        </h5>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-spellcheck"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Grammar & Spelling</h6>
+                                <p class="text-muted small mb-0">
+                                    Correct grammar and improve sentence quality.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-file-text"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Professional Summary</h6>
+                                <p class="text-muted small mb-0">
+                                    Create a professional summary based on your experience.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-key"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">ATS Keywords</h6>
+                                <p class="text-muted small mb-0">
+                                    Identify relevant keywords from the target job description.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Resume Analysis</h6>
+                                <p class="text-muted small mb-0">
+                                    Find strengths and areas that need improvement.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ATS SCORE INFO -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-speedometer2 text-success me-2"></i>
+                            ATS Resume Score
+                        </h5>
+                        <p class="text-muted small mb-3">
+                            Get an analysis of your resume structure, relevant skills,
+                            keywords and readability.
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-semibold">Your Resume Score</span>
+                            <span id="atsResumeScore" class="badge bg-secondary-subtle text-secondary p-2">
+                                Not analyzed
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- AI RESULT SECTION -->
+            <div id="resumeEnhancerResults" class="mt-4" style="display:none;">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-clipboard-check text-success me-2"></i>
+                        AI Resume Analysis Results
+                    </h5>
+                    <div id="resumeEnhancerResultContent"></div>
+                </div>
+            </div>
         </section>
         <!-- MY APPLICATIONS SECTION -->
         <section id="applications" class="section">
@@ -2951,6 +3087,86 @@
                     }
                 }
             );
+        }
+        // Click to upload your resume
+        document.getElementById("resumeFile").addEventListener("change", function () {
+            const file = this.files[0];
+            const name = document.getElementById("selectedResumeName");
+            if (!file) {
+                name.textContent = "No file selected";
+                return;
+            }
+            if (file.type !== "application/pdf") {
+                alert("Please select a PDF file.");
+                this.value = "";
+                name.textContent = "No file selected";
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Maximum file size is 2 MB.");
+                this.value = "";
+                name.textContent = "No file selected";
+                return;
+            }
+            name.textContent = file.name;
+        });
+        document.getElementById("enhanceResumeButton").addEventListener("click", async function () {
+            const file = document.getElementById("resumeFile").files[0];
+            const message = document.getElementById("resumeEnhancerMessage");
+            const results = document.getElementById("resumeEnhancerResults");
+            const resultContent = document.getElementById("resumeEnhancerResultContent");
+            if (!file) {
+                message.innerHTML = '<div class="alert alert-warning">Please upload your resume.</div>';
+                return;
+            }
+            const formData = new FormData();
+            formData.append("resume", file);
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Analyzing Resume...';
+            message.innerHTML = "";
+            try {
+                const response = await fetch("/api/resume/enhance/", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + localStorage.getItem("access_token")
+                    },
+                    body: formData
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || "Resume analysis failed.");
+                }
+                message.innerHTML = `
+            <div class="alert alert-success">
+                Resume analyzed successfully!
+            </div>
+        `;
+                resultContent.innerHTML = `
+            <div class="border rounded-3 p-3">
+                <h6 class="fw-bold">AI Resume Suggestions</h6>
+                <div style="white-space: pre-wrap;">${escapeHTML(data.enhanced_resume)}</div>
+            </div>
+        `;
+                results.style.display = "block";
+                // Display ATS Score
+                const scoreElement = document.getElementById("atsResumeScore");
+                scoreElement.textContent = data.ats_score + "/100";
+                scoreElement.className = "badge bg-success-subtle text-success p-2";
+            } catch (error) {
+                message.innerHTML = `
+            <div class="alert alert-danger">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+            } finally {
+                this.disabled = false;
+                this.innerHTML = '<i class="bi bi-stars me-2"></i> Enhance My Resume with AI';
+            }
+        });
+        function escapeHTML(value) {
+            const div = document.createElement("div");
+            div.textContent = value;
+            return div.innerHTML;
         }
         // LOAD DASHBOARD DATA
         if (token) {

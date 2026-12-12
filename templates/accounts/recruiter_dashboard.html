@@ -2181,23 +2181,19 @@
                             </p>
                         </div>
                     </div>
-                    <button class="btn btn-primary rounded-3 px-4 py-2" onclick="showSection('postJob')">
-                        <i class="bi bi-plus-lg me-2"></i>
-                        Post New Job
-                    </button>
-                </div>
-                <!-- SEARCH AND FILTERS -->
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-                    <div class="position-relative" style="min-width:250px; max-width:350px;">
-                        <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
-                        <input type="text" id="jobSearchInput" class="form-control rounded-3 ps-5"
-                            placeholder="Search job title...">
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                        <div class="position-relative" style="min-width:250px; max-width:350px;">
+                            <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
+                            <input type="text" id="jobSearchInput" class="form-control rounded-3 ps-5"
+                                placeholder="Search job title...">
+                        </div>
+                        <select id="jobStatusFilter" class="form-select rounded-3" style="width:180px;">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
                     </div>
-                    <select id="jobStatusFilter" class="form-select rounded-3" style="width:180px;">
-                        <option value="all">All Status</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                    </select>
                 </div>
                 <!-- JOB TABLE -->
                 <div class="table-responsive">
@@ -2391,133 +2387,345 @@
         </section>
         <!-- APPLICATIONS -->
         <section id="applications" class="section">
-            <!-- APPLICATIONS HEADER -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                    <!-- LEFT SIDE -->
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="section-heading-icon">
-                            <i class="bi bi-file-earmark-check"></i>
+            <!-- APPLICATIONS LIST VIEW -->
+            <div id="applicationsListView">
+                <!-- APPLICATIONS HEADER -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-heading-icon">
+                                <i class="bi bi-file-earmark-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Candidate Applications</h4>
+                                <p class="text-muted mb-0">
+                                    Manage candidates, review applications and track hiring progress.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary p-3">
+                            Candidates
+                        </span>
+                    </div>
+                </div>
+                <!-- SUMMARY CARDS -->
+                <div class="application-stats">
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon blue">
+                            <i class="bi bi-people-fill"></i>
                         </div>
                         <div>
-                            <h4 class="fw-bold mb-1">Candidate Applications</h4>
-                            <p class="text-muted mb-0">
-                                Manage candidates, review applications and track hiring progress.
+                            <p>Total Applications</p>
+                            <h3 id="totalApplicationsManage">0</h3>
+                        </div>
+                    </div>
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon orange">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <div>
+                            <p>Pending</p>
+                            <h3 id="pendingApplications">0</h3>
+                        </div>
+                    </div>
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon purple">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+                        <div>
+                            <p>Reviewed</p>
+                            <h3 id="reviewApplications">0</h3>
+                        </div>
+                    </div>
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon green">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div>
+                            <p>Shortlisted</p>
+                            <h3 id="shortlistedApplications">0</h3>
+                        </div>
+                    </div>
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon green">
+                            <i class="bi bi-patch-check-fill"></i>
+                        </div>
+                        <div>
+                            <p>Accepted</p>
+                            <h3 id="acceptedApplications">0</h3>
+                        </div>
+                    </div>
+                    <div class="application-stat-card">
+                        <div class="application-stat-icon orange">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </div>
+                        <div>
+                            <p>Rejected</p>
+                            <h3 id="rejectedApplications">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- CANDIDATE RANKING -->
+                <div class="applications-content-card mb-4">
+                    <div class="applications-toolbar">
+                        <div>
+                            <h5>
+                                <i class="bi bi-trophy-fill text-warning me-2"></i>
+                                Top Matching Candidates
+                            </h5>
+                            <p>Rank candidates based on their skills and job requirements.</p>
+                        </div>
+                        <div>
+                            <select id="rankingJobSelect" class="form-select">
+                                <option value="">Select Job Position</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="rankingMessage" class="text-center text-muted py-4">
+                        Select a job position to view candidate rankings.
+                    </div>
+                    <div class="table-responsive" id="rankingTableWrapper" style="display:none;">
+                        <table class="table align-middle applications-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Candidate</th>
+                                    <th>Job Position</th>
+                                    <th>Match Score</th>
+                                    <th>Matched Skills</th>
+                                    <th>Missing Skills</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rankingTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- END CANDIDATE RANKING -->
+                <!-- APPLICATIONS TABLE -->
+                <div class="applications-content-card">
+                    <div class="applications-toolbar">
+                        <div>
+                            <h5>All Applications</h5>
+                            <p>Review and manage candidate applications.</p>
+                        </div>
+                        <div class="application-filters">
+                            <div class="application-search">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="applicationSearch" placeholder="Search candidates...">
+                            </div>
+                            <select id="applicationStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="review">Reviewed</option>
+                                <option value="shortlisted">Shortlisted</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="accepted">Accepted</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle applications-table">
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Candidate</th>
+                                    <th>Job Position</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsTable">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        Loading applications...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- CANDIDATE RESUME REVIEW -->
+            <div id="candidateResumeReview" class="d-none">
+                <div class="container-fluid py-3">
+                    <div class="card bg-dark text-light border-secondary rounded-4 p-3 p-md-4">
+                        <!-- HEADER -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-semibold mb-0">
+                                Candidate Resume Review
+                            </h4>
+                            <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">
+                                AI Parsed
+                            </span>
+                        </div>
+                        <!-- CANDIDATE PROFILE -->
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center"
+                                    style="width:65px;height:65px;">
+                                    <i class="bi bi-person fs-2 text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold" id="reviewCandidateName">
+                                        Candidate Name
+                                    </h5>
+                                    <p class="text-light-emphasis mb-0" id="reviewJobTitle">
+                                        Job Position
+                                    </p>
+                                </div>
+                            </div>
+                            <span id="reviewApplicationStatus"
+                                class="badge rounded-pill bg-warning-subtle text-warning px-3 py-2">
+                                Pending
+                            </span>
+                        </div>
+                        <!-- CONTACT INFORMATION -->
+                        <h5 class="fw-semibold mb-3">
+                            Contact Information
+                        </h5>
+                        <div class="row g-2 mb-4">
+                            <div class="col-md-6">
+                                <div class="border border-secondary rounded-4 p-3 h-100">
+                                    <h6 class="mb-2">
+                                        <i class="bi bi-envelope me-2"></i>
+                                        Email
+                                    </h6>
+                                    <p class="text-light-emphasis mb-0" id="reviewCandidateEmail">
+                                        Candidate email
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="border border-secondary rounded-4 p-3 h-100">
+                                    <h6 class="mb-2">
+                                        <i class="bi bi-telephone me-2"></i>
+                                        Phone
+                                    </h6>
+                                    <p class="text-light-emphasis mb-0" id="reviewCandidatePhone">
+                                        Candidate phone
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- CANDIDATE JOB MATCH -->
+                        <div class="card bg-dark text-light border-secondary rounded-4 p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">
+                                    <i class="bi bi-bullseye me-2"></i>
+                                    Job Match Analysis
+                                </h5>
+                                <span id="reviewMatchStatus" class="badge bg-success">
+                                    Good Match
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <h2 id="reviewMatchScore" class="fw-bold text-success mb-0">
+                                    0%
+                                </h2>
+                                <div class="flex-grow-1">
+                                    <div class="progress" style="height: 10px;">
+                                        <div id="reviewMatchProgress" class="progress-bar bg-success" role="progressbar"
+                                            style="width: 0%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3">Matched Skills</h6>
+                            <div id="reviewMatchedSkills" class="mb-3">
+                                <span class="text-secondary">No matched skills.</span>
+                            </div>
+                            <h6 class="fw-bold">Missing Skills</h6>
+                            <div id="reviewMissingSkills">
+                                <span class="text-secondary">No missing skills.</span>
+                            </div>
+                        </div>
+                        <!-- TECHNICAL SKILLS -->
+                        <h5 class="fw-semibold mb-3">
+                            Technical Skills
+                        </h5>
+                        <div id="reviewTechnicalSkills" class="d-flex flex-wrap gap-2 mb-4">
+                        </div>
+                        <!-- PROFESSIONAL SUMMARY -->
+                        <h5 class="fw-semibold mb-3">
+                            Professional Summary
+                        </h5>
+                        <div class="p-3 mb-4">
+                            <p class="text-light-emphasis mb-0" id="reviewProfessionalSummary">
+                                No professional summary available.
                             </p>
                         </div>
-                    </div>
-                    <!-- RIGHT SIDE -->
-                    <span class="badge bg-primary-subtle text-primary p-3">
-                        Candidates
-                    </span>
-                </div>
-            </div>
-            <!-- SUMMARY CARDS -->
-            <div class="application-stats">
-                <!-- TOTAL APPLICATIONS -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon blue">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <div>
-                        <p>Total Applications</p>
-                        <h3 id="totalApplicationsManage">0</h3>
-                    </div>
-                </div>
-                <!-- PENDING -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon orange">
-                        <i class="bi bi-clock-fill"></i>
-                    </div>
-                    <div>
-                        <p>Pending</p>
-                        <h3 id="pendingApplications">0</h3>
-                    </div>
-                </div>
-                <!-- REVIEWED -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon purple">
-                        <i class="bi bi-eye-fill"></i>
-                    </div>
-                    <div>
-                        <p>Reviewed</p>
-                        <h3 id="reviewApplications">0</h3>
-                    </div>
-                </div>
-                <!-- SHORTLISTED -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon green">
-                        <i class="bi bi-check-circle-fill"></i>
-                    </div>
-                    <div>
-                        <p>Shortlisted</p>
-                        <h3 id="shortlistedApplications">0</h3>
-                    </div>
-                </div>
-                <!-- ACCEPTED -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon green">
-                        <i class="bi bi-patch-check-fill"></i>
-                    </div>
-                    <div>
-                        <p>Accepted</p>
-                        <h3 id="acceptedApplications">0</h3>
-                    </div>
-                </div>
-                <!-- REJECTED -->
-                <div class="application-stat-card">
-                    <div class="application-stat-icon orange">
-                        <i class="bi bi-x-circle-fill"></i>
-                    </div>
-                    <div>
-                        <p>Rejected</p>
-                        <h3 id="rejectedApplications">0</h3>
-                    </div>
-                </div>
-            </div>
-            <!-- APPLICATIONS TABLE -->
-            <div class="applications-content-card">
-                <div class="applications-toolbar">
-                    <div>
-                        <h5>All Applications</h5>
-                        <p>Review and manage candidate applications.</p>
-                    </div>
-                    <div class="application-filters">
-                        <div class="application-search">
-                            <i class="bi bi-search"></i>
-                            <input type="text" id="applicationSearch" placeholder="Search candidates...">
+                        <!-- WORK EXPERIENCE -->
+                        <h5 class="fw-semibold mb-3">
+                            Work Experience
+                        </h5>
+                        <div id="reviewWorkExperience" class="mb-4">
                         </div>
-                        <select id="applicationStatusFilter">
-                            <option value="">All Status</option>
-                            <option value="pending">Pending</option>
-                            <option value="review">Reviewed</option>
-                            <option value="shortlisted">Shortlisted</option>
-                            <option value="rejected">Rejected</option>
-                            <option value="accepted">Accepted</option>
-                        </select>
+                        <!-- EDUCATION -->
+                        <h5 class="fw-semibold mb-3">
+                            Education
+                        </h5>
+                        <div id="reviewEducation" class="mb-4">
+                        </div>
+                        <!-- ORIGINAL RESUME -->
+                        <h5 class="fw-semibold mb-3">
+                            Original Resume
+                        </h5>
+                        <div class="border border-secondary rounded-4 p-3 mb-4">
+                            <div class="d-flex justify-content-between align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-file-earmark-pdf-fill text-danger fs-3"></i>
+                                    <div>
+                                        <h6 class="mb-1" id="reviewResumeFileName">
+                                            Uploaded Resume.pdf
+                                        </h6>
+                                        <small class="text-light-emphasis">
+                                            Original candidate document
+                                        </small>
+                                    </div>
+                                </div>
+                                <a id="reviewResumeDownload" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-download me-2"></i>
+                                    View Original Resume
+                                </a>
+                            </div>
+                        </div>
+                        <hr class="border-secondary">
+                        <!-- RECRUITER DECISION -->
+                        <h6 class="fw-semibold mb-3">
+                            Recruiter Decision
+                        </h6>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <button type="button" id="reviewShortlistBtn"
+                                    class="btn btn-success rounded-pill w-100">
+                                    Shortlist
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" id="reviewRejectBtn"
+                                    class="btn btn-outline-danger rounded-pill w-100">
+                                    Reject
+                                </button>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" id="reviewAcceptBtn" class="btn btn-light rounded-pill w-100">
+                                    Accept Candidate
+                                </button>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="button" class="btn btn-outline-secondary" onclick="backToApplications()">
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Back to Applications
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="table-responsive">
-                    <table class="table align-middle applications-table">
-                        <thead>
-                            <tr>
-                                <th>Application ID</th>
-                                <th>Candidate</th>
-                                <th>Job Position</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="applicationsTable">
-                            <tr>
-                                <td colspan="5" class="text-center py-4">
-                                    Loading applications...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
             </div>
+            <!-- END CANDIDATE RESUME REVIEW -->
         </section>
     </main>
     <!-- INTERVIEW SUCCESS MODAL -->
@@ -2728,7 +2936,6 @@
             return results;
         }
         // LOAD RECRUITER JOBS
-        // SEARCH EVENT
         async function loadJobs() {
             const table = document.getElementById('jobsTable');
             table.textContent = 'Loading jobs...';
@@ -2736,6 +2943,34 @@
                 const jobs = await getAllRows(
                     "{% url 'recruiter_jobs' %}"
                 );
+                // POPULATE CANDIDATE RANKING JOB DROPDOWN
+                const rankingJobSelect = document.getElementById('rankingJobSelect');
+                if (rankingJobSelect) {
+                    rankingJobSelect.replaceChildren();
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = 'Select Job Position';
+                    defaultOption.selected = true;
+                    rankingJobSelect.appendChild(defaultOption);
+                    jobs.forEach(job => {
+                        const option = document.createElement('option');
+                        option.value = job.id;
+                        option.textContent = job.title || 'Untitled Job';
+                        rankingJobSelect.appendChild(option);
+                    });
+                    // LOAD CANDIDATE RANKING ON JOB SELECTION
+                    rankingJobSelect.onchange = function () {
+                        const jobId = this.value;
+                        if (jobId) {
+                            window.loadCandidateRanking(jobId);
+                        } else {
+                            document.getElementById('rankingTableWrapper').style.display = 'none';
+                            document.getElementById('rankingMessage').textContent =
+                                'Select a job position to view candidate rankings.';
+                            document.getElementById('rankingMessage').style.display = 'block';
+                        }
+                    };
+                }
                 // DASHBOARD STATISTICS
                 const activeCount = jobs.filter(
                     job => job.is_active !== false
@@ -2917,6 +3152,65 @@
                 console.error(error);
             }
         }
+        window.loadCandidateRanking = async function (jobId) {
+            const message = document.getElementById('rankingMessage');
+            const wrapper = document.getElementById('rankingTableWrapper');
+            const tbody = document.getElementById('rankingTableBody');
+            message.textContent = 'Loading candidate rankings...';
+            message.style.display = 'block';
+            wrapper.style.display = 'none';
+            tbody.replaceChildren();
+            try {
+                const data = await apiRequest(
+                    `/api/jobs/recruiter/${jobId}/candidate-ranking/`
+                );
+                const candidates = data.ranked_candidates || [];
+                if (candidates.length === 0) {
+                    message.textContent = 'No candidates have applied for this job.';
+                    return;
+                }
+                candidates.forEach(candidate => {
+                    const row = tbody.insertRow();
+                    row.insertCell().textContent = `#${candidate.rank}`;
+                    row.insertCell().textContent = candidate.candidate_name;
+                    row.insertCell().textContent = candidate.job_title;
+                    // MATCH SCORE
+                    const scoreCell = row.insertCell();
+                    const score = document.createElement('strong');
+                    score.textContent = `${candidate.match_score}%`;
+                    const progress = document.createElement('div');
+                    progress.className = 'progress mt-2';
+                    progress.style.height = '8px';
+                    const bar = document.createElement('div');
+                    bar.className = 'progress-bar bg-success';
+                    bar.style.width = `${candidate.match_score}%`;
+                    progress.appendChild(bar);
+                    scoreCell.append(score, progress);
+                    // MATCHED SKILLS
+                    row.insertCell().textContent =
+                        (candidate.matched_skills || []).join(', ') || 'None';
+                    // MISSING SKILLS
+                    row.insertCell().textContent =
+                        (candidate.missing_skills || []).join(', ') || 'None';
+                    // VIEW RESUME
+                    const actionCell = row.insertCell();
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'btn btn-sm btn-outline-primary';
+                    button.textContent = 'View Resume';
+                    button.addEventListener('click', () => {
+                        viewApplicationResume(candidate.application_id);
+                    });
+                    actionCell.appendChild(button);
+                });
+                message.style.display = 'none';
+                wrapper.style.display = 'block';
+            } catch (error) {
+                wrapper.style.display = 'none';
+                message.textContent = error.message || 'Unable to load rankings.';
+                console.error('Ranking error:', error);
+            }
+        };
         // LOAD APPLICATIONS
         async function loadApplications() {
             const table = document.getElementById('applicationsTable');
@@ -3058,6 +3352,16 @@
                             { value: 'rejected', label: 'Rejected' },
                             { value: 'accepted', label: 'Accepted' }
                         ];
+                        const viewButton = document.createElement('button');
+                        viewButton.type = 'button';
+                        viewButton.className = 'btn btn-sm btn-primary mb-2';
+                        viewButton.innerHTML =
+                            '<i class="bi bi-file-earmark-person me-1"></i> View Resume';
+                        viewButton.disabled = !application.resume;
+                        viewButton.addEventListener('click', function () {
+                            viewApplicationResume(application.id);
+                        });
+                        actionCell.appendChild(viewButton);
                         statuses.forEach(item => {
                             const option = document.createElement('option');
                             option.value = item.value;
@@ -3453,7 +3757,6 @@
                         }
                     );
                     message.className = 'text-success mt-3';
-                    // message.textContent = 'Interview scheduled successfully!';
                     const successModal = new bootstrap.Modal(
                         document.getElementById("interviewSuccessModal")
                     );
@@ -3468,6 +3771,198 @@
                     console.error('Interview Error:', error);
                 }
             });
+        let currentResumeApplicationId = null;
+        function showCandidateResumeReview() {
+            document.getElementById('applicationsListView').classList.add('d-none');
+            document.getElementById('candidateResumeReview').classList.remove('d-none');
+        }
+        function backToApplications() {
+            document.getElementById('candidateResumeReview').classList.add('d-none');
+            document.getElementById('applicationsListView').classList.remove('d-none');
+        }
+        async function viewApplicationResume(applicationId) {
+            currentResumeApplicationId = applicationId;
+            showCandidateResumeReview();
+            document.getElementById('reviewCandidateName').textContent = 'Loading...';
+            document.getElementById('reviewJobTitle').textContent = 'Loading...';
+            try {
+                const data = await apiRequest(
+                    `/api/jobs/recruiter/parsed-resume/${applicationId}/`
+                );
+                const resume = data.parsed_resume || {};
+                const candidate = data.candidate || {};
+                // JOB MATCH ANALYSIS
+                const match = data.skill_match || {};
+                const score = Number(match.match_score || 0);
+                document.getElementById('reviewMatchScore').textContent =
+                    `${score}%`;
+                const progress = document.getElementById('reviewMatchProgress');
+                progress.style.width = `${score}%`;
+                progress.setAttribute('aria-valuenow', score);
+                const matchStatus = document.getElementById('reviewMatchStatus');
+                if (score >= 75) {
+                    matchStatus.textContent = 'Strong Match';
+                    matchStatus.className = 'badge bg-success';
+                } else if (score >= 50) {
+                    matchStatus.textContent = 'Good Match';
+                    matchStatus.className = 'badge bg-warning text-dark';
+                } else {
+                    matchStatus.textContent = 'Low Match';
+                    matchStatus.className = 'badge bg-danger';
+                }
+                // Matched Skills
+                const matchedElement = document.getElementById('reviewMatchedSkills');
+                matchedElement.innerHTML = '';
+                if (match.matched_skills && match.matched_skills.length > 0) {
+                    match.matched_skills.forEach(skill => {
+                        matchedElement.innerHTML += `
+            <span class="badge bg-success me-2 mb-2">
+                ${skill}
+            </span>
+        `;
+                    });
+                } else {
+                    matchedElement.innerHTML =
+                        '<span class="text-secondary">No matched skills.</span>';
+                }
+                // Missing Skills
+                const missingElement = document.getElementById('reviewMissingSkills');
+                missingElement.innerHTML = '';
+                if (match.missing_skills && match.missing_skills.length > 0) {
+                    match.missing_skills.forEach(skill => {
+                        missingElement.innerHTML += `
+            <span class="badge bg-danger me-2 mb-2">
+                ${skill}
+            </span>
+        `;
+                    });
+                } else {
+                    missingElement.innerHTML =
+                        '<span class="text-secondary">No missing skills.</span>';
+                }
+                // Candidate details
+                document.getElementById('reviewCandidateName').textContent =
+                    data.candidate_name || data.candidate_username || 'Candidate';
+                document.getElementById('reviewJobTitle').textContent =
+                    data.job_title || 'Job Application';
+                document.getElementById('reviewApplicationStatus').textContent =
+                    data.application_status || 'Pending';
+                document.getElementById('reviewCandidateEmail').textContent =
+                    resume.email || candidate.email || data.candidate_email || data.email || 'Not provided';
+                document.getElementById('reviewCandidatePhone').textContent =
+                    resume.phone || candidate.phone || data.candidate_phone || data.phone || 'Not provided';
+                console.log('FULL API DATA:', data);
+                // Technical skills
+                const skillsElement = document.getElementById('reviewTechnicalSkills');
+                skillsElement.innerHTML = '';
+                if (Array.isArray(resume.skills) && resume.skills.length > 0) {
+                    resume.skills.forEach(skill => {
+                        const badge = document.createElement('span');
+                        badge.className = 'badge bg-primary me-2 mb-2';
+                        badge.textContent = skill;
+                        skillsElement.appendChild(badge);
+                    });
+                } else {
+                    skillsElement.textContent = 'No skills found.';
+                }
+                // Professional summary
+                document.getElementById('reviewProfessionalSummary').textContent =
+                    resume.professional_summary || 'No professional summary available.';
+                // Work experience
+                renderReviewCards(
+                    'reviewWorkExperience',
+                    resume.experience,
+                    'No work experience found.'
+                );
+                // Education
+                renderReviewCards(
+                    'reviewEducation',
+                    resume.education,
+                    'No education details found.'
+                );
+                // ORIGINAL RESUME
+                const resumeLink = document.getElementById('reviewResumeDownload');
+                const resumeFileName = document.getElementById('reviewResumeFileName');
+                const resumeUrl = data.resume || data.original_resume || data.resume_url;
+                if (resumeUrl) {
+                    const fullResumeUrl = resumeUrl.startsWith('http')
+                        ? resumeUrl
+                        : `${window.location.origin}${resumeUrl}`;
+                    resumeLink.href = fullResumeUrl;
+                    resumeLink.classList.remove('disabled');
+                    resumeLink.style.display = 'inline-block';
+                    resumeFileName.textContent = decodeURIComponent(
+                        fullResumeUrl.split('/').pop().split('?')[0]
+                    );
+                } else {
+                    resumeLink.removeAttribute('href');
+                    resumeLink.style.display = 'none';
+                    resumeFileName.textContent = 'Resume not available';
+                }
+            } catch (error) {
+                console.error('Resume loading error:', error);
+                console.error('Error details:', error.message);
+                alert('Resume API failed. Check F12 Console and Network tab.');
+            }
+        }
+        function renderReviewCards(elementId, items) {
+            const container = document.getElementById(elementId);
+            if (!container) return;
+            if (!items || items.length === 0) {
+                container.innerHTML = `
+            <p class="text-secondary">No information available.</p>
+        `;
+                return;
+            }
+            container.innerHTML = items.map(item => `
+        <div class="border border-secondary rounded-3 p-3 mb-3 text-light">
+            ${Object.entries(item).map(([key, value]) => `
+                <p class="text-light mb-2">
+                    <strong>${key.replace(/_/g, ' ')}:</strong>
+                    ${value || 'Not provided'}
+                </p>
+            `).join('')}
+        </div>
+    `).join('');
+        }
+        async function updateReviewStatus(newStatus) {
+            if (!currentResumeApplicationId) {
+                alert('Application ID not found.');
+                return;
+            }
+            try {
+                await apiRequest(
+                    `/api/jobs/application-status/${currentResumeApplicationId}/`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+                alert(`Application ${newStatus} successfully!`);
+                await loadApplications();
+                if (typeof loadJobs === 'function') {
+                    await loadJobs();
+                }
+                backToApplications();
+            } catch (error) {
+                console.error('Status update error:', error);
+                alert('Unable to update application status.');
+            }
+        }
+        document.getElementById('reviewShortlistBtn').addEventListener('click', function () {
+            updateReviewStatus('shortlisted');
+        });
+        document.getElementById('reviewRejectBtn').addEventListener('click', function () {
+            updateReviewStatus('rejected');
+        });
+        document.getElementById('reviewAcceptBtn').addEventListener('click', function () {
+            updateReviewStatus('accepted');
+        });
         // Update interview status
         async function updateInterviewStatus(id, newStatus) {
             try {

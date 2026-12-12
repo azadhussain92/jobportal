@@ -33,6 +33,9 @@ urlpatterns = [
     # path('applications/',include('applications.urls')),
     path('api/interviews/',include('interviews.urls')),
     path('api/notifications/',include('notifications.urls')),
+    path("api/resume/", include("resume_enhancer.urls")),
+
+
     path('api/token/refresh/',TokenRefreshView.as_view()),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/',SpectacularSwaggerView.as_view(url_name='schema'),name='swagger-ui'),
@@ -41,10 +44,9 @@ urlpatterns = [
     path('apply-job/<int:pk>/', apply_job_page, name='apply_job_page'),
     # Edit Job Page
     path('edit-job/<int:pk>/', edit_job_page, name='edit_job_page'),
+    
 
 ]
-if settings.DEBUG:
-    urlpatterns += static(
-        settings.MEDIA_URL,
-        document_root=settings.MEDIA_ROOT
-    )
+
+
+if settings.DEBUG:urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
