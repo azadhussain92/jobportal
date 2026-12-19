@@ -191,3 +191,4 @@ GitHub: [azadhussain92](https://github.com/azadhussain92)
 ---
 
 ⭐ If you find this project useful, consider giving it a star on GitHub.
+[![Architecture diagram of azadhussain92/jobportal](https://gitdiagram.com/azadhussain92/jobportal/diagram.png)](https://gitdiagram.com/azadhussain92/jobportal?utm_source=readme&utm_medium=picture)
